@@ -438,6 +438,14 @@ if a safe fixture/fresh-context witness cannot fit. Further extraction stays uns
 **Why this state:** Reusable practice merits evaluation, not a selected tool,
 mandatory premium-model workflow or immediate skill implementation.
 
+**Bounded follow-up — 007-0059:** The separately authorized
+[starter and fictional case](maintenance/recovery-starter/README.md) now have a
+[first-response recovery witness](maintenance/recovery-starter/REPORT.md) and
+[independent evaluation/review record](maintenance/recovery-starter/REVIEWS.md).
+The witness uses fresh child contexts with shared filesystem access; it is
+exploratory, not a contamination-controlled portability test. Opportunity10 stays
+EXPLORE. No real second-repository trial or generalized framework is selected.
+
 **Success signal:** Another authorized project preserves equivalent quality and
 human authority with measured coordination/maintenance burden and accessible routing.
 
