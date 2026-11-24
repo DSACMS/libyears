@@ -1237,6 +1237,15 @@ remains closed. Recommend one existing metrics-associated evidence witness befor
 selecting a reader; [independent review](discovery/sbom-plural-view-gaps-review.md)
 records the evidence gate. State remains EXPLORE; no implementation selected.
 
+**007-0061 standard GitHub workflow:** [Bounded exports](discovery/github-sbom-export-gaps.md)
+acquire metrics SPDX2.3: its seven PyPI entries remain non-exact; two exact npm
+inventory versions match existing development/transitive lock evidence. Four
+exports remain queued at the recorded polling ceiling; OASim returns404, not an
+empty inventory. A local SPDX2.3/npm inventory specification is a bounded candidate,
+subject to human value/scope selection; the partial sample selects no ecosystem
+winner or implementation. [Fresh review](discovery/github-sbom-export-gaps-review.md)
+records provenance and claim limits. Prior local-only results remain historical.
+
 ### 24. Explicit trust bundle preparation
 
 **State:** EXPLORE; no helper or automatic discovery selected.
