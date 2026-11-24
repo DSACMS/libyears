@@ -1229,6 +1229,14 @@ view without false joins, hidden defaults, duplicate totals or rewritten existin
 fields. **Stop condition:** A conceptual analogy is treated as implementation or
 public-namespace authority. No universal aggregate/analyzer is implied.
 
+**007-0060 bounded exploration:** [Current gap comparison](discovery/sbom-plural-view-gaps.md)
+finds no available associated SBOM witness for the five authorized representative
+checkouts within disclosed bounds. Retained PyPI SPDX records supply real independent
+inventory candidates, not versions for those checkouts. Completed Maven/SBOM work
+remains closed. Recommend one existing metrics-associated evidence witness before
+selecting a reader; [independent review](discovery/sbom-plural-view-gaps-review.md)
+records the evidence gate. State remains EXPLORE; no implementation selected.
+
 ### 24. Explicit trust bundle preparation
 
 **State:** EXPLORE; no helper or automatic discovery selected.
