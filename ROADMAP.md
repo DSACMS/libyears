@@ -73,9 +73,9 @@ An evidence-backed problem or learning opportunity is required.
 | [Portfolio orchestration](#6-portfolio-orchestration) | DEFER | Multi-project workflow | Separate tool / future product exploration |
 | [Ecosystem analyzer boundary](#8-ecosystem-analyzer-boundary) | EXPLORE | Architecture evidence | Bounded maintainability investigation |
 | [Dependency-metadata providers](#9-dependency-metadata-providers) | EXPLORE | Evidence sources | Provider landscape investigation |
-| [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE | Methodology | Cross-project evidence and distribution study |
+| [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
-| [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | EXPLORE | Evidence/output semantics | Separate future selection |
+| [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
 
 ### 3. Project-root discovery/listing
 
@@ -290,7 +290,8 @@ claims, or requires an unapproved dependency/trust/semantic change.
 
 ### 10. Human-centered agentic-development harness
 
-**State:** EXPLORE
+**State:** EXPLORE; initial documentation extraction and methodology reconciliation
+are published. Broader usefulness and distribution remain open.
 
 **Area:** Methodology
 
@@ -382,9 +383,13 @@ while lost007-0014 remains missing; smaller continuation prompts can refer to du
 contracts but no matched prompt/resource or cross-project study proves savings.
 The [Maven/SBOM retrospective](specs/007-maven-dependency-age/retrospective.md#durable-recovery-and-resource-observations)
 adds evidence within this repository, not portable harness/SKILL implementation.
-State remains EXPLORE, with no extraction or distribution work authorized.
+At that retrospective boundary, state remained EXPLORE, with no extraction or
+distribution work authorized. The subsequent completed slices are recorded below.
 
 #### One bounded portability loop to consider next
+
+Historical recommendation; the completed 007-0059 follow-up and subsequent
+Indelegible extraction below supersede its unstarted status, not its claim limits.
 
 **Recommendation only; opportunity10 remains EXPLORE.** For the human's remaining
 roughly four-hour window, the smallest plausible shipping slice is one reviewed,
@@ -444,7 +449,32 @@ mandatory premium-model workflow or immediate skill implementation.
 [independent evaluation/review record](maintenance/recovery-starter/REVIEWS.md).
 The witness uses fresh child contexts with shared filesystem access; it is
 exploratory, not a contamination-controlled portability test. Opportunity10 stays
-EXPLORE. No real second-repository trial or generalized framework is selected.
+EXPLORE. That run selected no real second-repository trial or generalized framework.
+
+**Current reconciliation — 2026-12-04:** The initial extraction shipped as
+[Indelegible's documentation harness](https://github.com/DSACMS/indelegible/blob/f54a4e1a085ce1f33c025d2b9ec05bdc2adbc7dc/README.md).
+Its current AGENTS.md carries the small-task path, lifecycle, review, actors and
+recovery guidance; templates supply optional artifact outlines. Methodology
+reconciliation is complete in main's ancestry (`d4d6e8f`, `0ec762b`), including
+source/reference boundaries and deferred Agent Skills packaging. This is a
+completed documentation adaptation in a second repository, not a demonstrated
+interrupted product-task execution or general portability result.
+
+Local read-only inspection finds clean Indelegible main at
+`f54a4e1a085ce1f33c025d2b9ec05bdc2adbc7dc`, matching the last human-verified
+published main supplied for this reconciliation. The human reports the preservation
+branch retired locally and remotely; local refs contain only main/origin-main,
+and the historical full edition at `832da47760ba993f202e22a6f0e7a2803b80959c`
+remains in main's ancestry. Current guidance no longer depends on that branch.
+No fresh remote verification was performed and no completed review is reopened.
+
+**Remaining opportunity and deferrals:** Real-task usefulness, net coordination
+and maintenance burden, attention savings and broader portability remain unproven;
+synthetic recovery reports do not establish execution safety or isolation.
+Under the human's current reconciliation direction, skills extraction remains
+deferred pending coordination with a teammate; the team exercise is still deferred.
+Outbound-review skills are a future candidate, not selected work. Initial extraction
+does not complete opportunity10 or authorize skills creation or another experiment.
 
 **Success signal:** Another authorized project preserves equivalent quality and
 human authority with measured coordination/maintenance burden and accessible routing.
@@ -1219,7 +1249,9 @@ complete scope from a partially understood Gemfile.
 
 ### 23. Plural dependency-age views across ecosystems
 
-**State:** EXPLORE; no sibling contract or implementation selected.
+**State:** DEFER; deeper cross-repository SBOM exploration remains tabled under
+the human's 2026-12-04 reconciliation direction. No sibling contract or
+implementation is selected; earlier EXPLORE dispositions below remain historical.
 **Opportunity:** Investigate independent declared and retained-evidence age views
 outside Feature007. **Evidence:** Human007-0002 selects plural Maven views; the
 [applicability table](specs/007-maven-dependency-age/discovery.md#methodology-and-prospective-applicability)
@@ -1245,6 +1277,14 @@ empty inventory. A local SPDX2.3/npm inventory specification is a bounded candid
 subject to human value/scope selection; the partial sample selects no ecosystem
 winner or implementation. [Fresh review](discovery/github-sbom-export-gaps-review.md)
 records provenance and claim limits. Prior local-only results remain historical.
+
+**Restart after reconciliation:** The Maven/SBOM chapter and initial harness
+extraction are complete; neither selects the next product task. The records above
+establish no selected unfinished product task. Human selection must name the next
+bounded product outcome and SDD stage. The SPDX2.3/npm inventory reader remains
+only a candidate, not permission to resume the tabled exploration or implement it.
+Recover actual HEAD and working state before continuing; do not reopen completed
+reviews or start skills work by inference.
 
 ### 24. Explicit trust bundle preparation
 
