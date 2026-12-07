@@ -76,6 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
+| [Python fresh-resolution fallback](#25-python-fresh-resolution-fallback) | SELECTED (Feature 009 specification) | Python preview / explicit disclosure | Bounded specification and review |
 
 ### 3. Project-root discovery/listing
 
@@ -1278,13 +1279,16 @@ subject to human value/scope selection; the partial sample selects no ecosystem
 winner or implementation. [Fresh review](discovery/github-sbom-export-gaps-review.md)
 records provenance and claim limits. Prior local-only results remain historical.
 
-**Restart after reconciliation:** The Maven/SBOM chapter and initial harness
+**Historical restart after reconciliation:** The Maven/SBOM chapter and initial harness
 extraction are complete; neither selects the next product task. The records above
-establish no selected unfinished product task. Human selection must name the next
+establish no selected unfinished product task at that boundary. Human selection must name the next
 bounded product outcome and SDD stage. The SPDX2.3/npm inventory reader remains
 only a candidate, not permission to resume the tabled exploration or implement it.
 Recover actual HEAD and working state before continuing; do not reopen completed
 reviews or start skills work by inference.
+
+The later 2026-12-07 selection below starts Feature009 only; it does not reopen
+this tabled SBOM exploration.
 
 ### 24. Explicit trust bundle preparation
 
@@ -1301,6 +1305,34 @@ composition, permissions and validation into durable private output.
 auto-discovery, retained certificate identity/material, or a new environment/config
 route without human authority. Existing Python defaults differ from Maven's isolated
 trust policy; documentation does not unify those policies. No helper implemented.
+
+### 25. Python fresh-resolution fallback
+
+**State:** SELECTED on2026-12-07 for Feature009 specification and fresh independent
+review only; planning, implementation and new live resolution are not authorized.
+
+**Opportunity:** An ordinary scan of an unpinned Python checkout can show an
+inspectable fresh-resolution age preview, while declarations retain direct scope.
+**Evidence:** Human-supplied metrics demo and retained local capture show0/7
+ordinary versus7/7 after an explicit wheel-only pip dry-run snapshot, displayed1.17
+libyears. These are historical observations, not fixed acceptance expectations or
+installed/deployed claims. Relevant history supports a new capability rather than
+regression of earlier automatic resolution.
+
+**Human decision:** Require explicit project-scoped acceptance for disclosure of
+direct and resolver-discovered transitive names to public PyPI. Thereafter attempt
+the eligible fallback automatically. Without acceptance retain static results and
+explain enablement; always provide a static-only override. Preserve exact pins,
+explicit snapshots, direct counts and independent ecosystems. No source builds,
+installation, target code execution, private endpoints or unbounded resolution.
+
+**Success signal:** Reviewed contract and later separately authorized ordinary
+real-checkout validation with visible preview basis, coverage and remaining gaps.
+**Stop condition:** Missing disclosure authority or preventive execution/transport
+controls; an always-declining implementation is not evidence of useful completion.
+**References:** [Specification](specs/009-python-fresh-resolution/spec.md),
+[evidence and regression classification](specs/009-python-fresh-resolution/evidence.md),
+[review disposition](specs/009-python-fresh-resolution/reviews.md).
 
 ## How Opportunities Move
 
