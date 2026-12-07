@@ -1308,8 +1308,11 @@ trust policy; documentation does not unify those policies. No helper implemented
 
 ### 25. Python fresh-resolution fallback
 
-**State:** SELECTED on2026-12-07 for Feature009 specification and fresh independent
-review only; planning, implementation and new live resolution are not authorized.
+**State:** SELECTED on2026-12-07; specification reviewed. The later009-0002 grant
+authorizes a bounded technical planning/architecture-review pass. Its
+[feasibility disposition](specs/009-python-fresh-resolution/plan.md) is
+**ARCHITECTURE BLOCKED**: no complete supported pip source/effect/resource boundary
+is substantiated. Implementation and new live resolution remain unauthorized.
 
 **Opportunity:** An ordinary scan of an unpinned Python checkout can show an
 inspectable fresh-resolution age preview, while declarations retain direct scope.
@@ -1333,6 +1336,12 @@ controls; an always-declining implementation is not evidence of useful completio
 **References:** [Specification](specs/009-python-fresh-resolution/spec.md),
 [evidence and regression classification](specs/009-python-fresh-resolution/evidence.md),
 [review disposition](specs/009-python-fresh-resolution/reviews.md).
+
+**Next gate:** Separately authorize the plan's narrow offline containment spike
+on one named existing report1-capable pip/native-OS configuration, then fresh
+architecture review. Redirect-only and helper-level probes do not establish a
+supported resolver. No always-declining implementation, weakened spec, task graph,
+target access or resumed SBOM exploration is selected.
 
 ## How Opportunities Move
 

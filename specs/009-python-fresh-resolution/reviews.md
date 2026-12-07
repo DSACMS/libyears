@@ -109,3 +109,95 @@ filesystem/resource controls and safe durable project acceptance. Return to huma
 review if that cannot provide useful bounded previews; do not relax the boundary
 or ship an always-declining feature as complete. No plan/tasks, implementation,
 new live resolver run, publication, push or release is authorized by this closure.
+
+## Run009-0002 — Technical planning and architecture feasibility
+
+The human authorizes a roughly30-minute closing pass for technical planning,
+one fresh independent architecture review, relevant local tooling/code inspection,
+bounded read-only official references and controlled offline feasibility checks.
+Stop before production implementation, live resolution, target checkout access,
+package installation or publication. An architecture block is a valid outcome;
+do not weaken the approved spec or present always-declining resolution as viable.
+
+Actual starting HEAD is `58f85df33263f64536a35b7bf67aba21bdd19ce4`; tracked
+staged/unstaged state is empty and the two untracked human demo files are preserved.
+The original009-0001 ordered44-field handoff, completed artifact hash/word count
+and actual boundary are validated before a once-only append to the canonical
+ledger. Original bytes and the previous ledger prefix remain in durable local
+storage. Human-supplied860s runtime/session/model/provider/high/agent/context/account
+display enrich only009-0001, preserving its unknown runtime confounding and
+original runtime qualification. Credits_before remains unknown; no current-run
+credit continuity is invented from an unconfirmed boundary or prior account period.
+Current009-0002 is left unappended for later reconciliation.
+
+Frozen feasibility candidate `plan.md` SHA-256:
+`4b53abf4111182fd58d867940bcd067534ea35f9d74c590363b817112db7d133`.
+Raw probe scripts/results, selected installed-pip source copies/hashes, ledger
+reconciliation and the exact frozen plan are retained in the local observation
+directory under009-0002. The approved spec and evidence bytes remain unchanged.
+
+A fresh non-author architecture reviewer is commissioned with fork_turns=none,
+no model/effort overrides and read-only scope. Actual child model/effort/resource
+telemetry is unavailable; shared filesystem is not enforced file isolation. The
+review must challenge the blocked conclusion, inspect decisive raw call paths and
+support assumptions, distinguish native/helper/source evidence and verify the
+smallest next experiment. Approval of a blocked feasibility record would not be
+approval of an executable architecture or implementation.
+
+### Independent architecture review — COMPLETE / APPROVE blocked record
+
+The fresh reviewer verifies the plan/spec digests at entry and exit and completes
+the assigned feasibility-record audit. **APPROVE the blocked architecture record;
+executable architecture NOT APPROVED.** No material finding requires correction
+to the frozen plan, whose bytes remain unchanged.
+
+Coverage includes the entire plan/spec, historical evidence/review and governing
+review rules; raw controlled probe scripts/results; retained pip call paths and
+all five source bindings against the currently selected installed pip22.3; and
+the relevant Maven/NuGet transport/supervision mechanisms. Ledger reconciliation
+is outside this focused architecture audit and is verified by the parent.
+
+The reviewer corroborates redirect dispatch through send rather than request;
+the separate local-candidate branch and exact-netloc/explicit-port distinction;
+and the per-file versus aggregate FSIZE limitation. The positive send test is one
+interception witness, not complete transport/TLS/DNS containment. The local-file
+test is a helper/callback witness, not a demonstrated resolver-reachable exploit.
+Existing supervisors control owned direct workers, not arbitrary pip effects or
+the required aggregate limits. Native/source/mock support distinctions are sound.
+
+Additional source-only corroboration: official pip25.3
+[session initialization/user-agent code](https://github.com/pypa/pip/blob/25.3/src/pip/_internal/network/session.py)
+can search for and execute rustc for version information. The parent independently
+verifies that source path without invoking it. Startup/optional-helper containment
+therefore needs explicit accounting even with a closed environment. No such helper
+execution, modern-pip execution or production support claim is made here.
+
+Private integration remains a possible experiment; private-API instability and
+audit-hook caveats do not prove impossibility for trusted installed tooling. The
+review approves the narrow next experiment as a feasibility gate, not permission
+to implement or relax the spec. One named existing report1-capable pip/native-OS
+configuration, paired source/effect mediation and hard aggregate controls must
+be established before a separately authorized offline wheel-graph dry run.
+Successful containment still leaves P4's deferred planning obligations.
+
+**Parent disposition: ARCHITECTURE BLOCKED; review COMPLETE.** No supported
+resolver configuration or implementation-ready plan is established. There is no
+pending architecture review checkpoint from this pass. The remaining uncertainty
+is feasibility of complete preventive source/effect/resource mediation on a useful
+supported configuration. Do not create tasks or begin production implementation.
+
+### Closing checks and restart
+
+Parent checks validate original handoff preservation, exact prior-ledger prefix,
+one009-0001 row with the supplied enrichment, unique44-field rows and current009-0002
+absence; all frozen raw evidence bindings; approved spec/evidence and frozen plan
+identities; unchanged demo/capture bytes; documentation links/anchors and whitespace.
+Current-content GitLeaks8.30.1 scans only the four scoped changed files; final
+committed-history/security/scope results are retained in the durable current handoff.
+No full product suite is warranted for these documentation/observation changes.
+Controlled helper probes, not a resolver run, supply the offline feasibility evidence.
+
+The local current handoff and restart note retain the exact P5 open question and
+next gate. Raw source/probe records stay in Git-directory local storage; the two
+human demo files stay untracked. No target checkout/config/trust/credential access,
+live resolution, package installation, runtime change, push or publication occurred.

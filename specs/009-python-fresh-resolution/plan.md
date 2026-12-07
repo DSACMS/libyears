@@ -1,0 +1,256 @@
+# Feature 009 — Architecture feasibility disposition
+
+## P0 — Disposition and authority
+
+**ARCHITECTURE BLOCKED. No implementation-ready plan or supported resolver
+configuration is established.** The approved [specification](spec.md) is unchanged.
+The reason is missing evidence for a combined preventive boundary around pip,
+not an assertion that such a boundary is impossible. An always-declining resolver
+would not satisfy this feature's useful-result requirement.
+
+Run009-0002 is a closing, approximately30-minute planning/review pass, starting
+2026-12-07T21:51:27Z at verified HEAD
+`58f85df33263f64536a35b7bf67aba21bdd19ce4`. The human authorizes technical planning,
+one fresh architecture review, relevant local tooling inspection, bounded official
+reference retrieval and controlled offline feasibility probes. No production
+implementation, live resolution, target checkout access, package installation or
+publication. Experimental code and raw captures remain outside tracked files.
+Read the final review disposition in [reviews.md](reviews.md).
+
+Staged/unstaged tracked state started empty; untracked demo.sh and
+libyears-demo.txt remain human-owned and excluded. The original009-0001 handoff
+was located through the documented helper, validated and reconciled once, with
+human-supplied telemetry attributed and original runtime qualifications preserved.
+Neither missing prior credits_before nor current credits_before is inferred:
+there is no supported no-intervening-work confirmation for this account boundary.
+
+## P1 — Decisive question
+
+Can a trusted pip subprocess be forced to obtain **every** candidate through an
+admitted source path, make **every** network request through controlled verified
+transport, and keep **all** file reads/writes and resource consumption within S4,
+while still completing useful full wheel-only resolution?
+
+Two layers are necessary:
+
+1. **Semantic admission before source effects.** Admitted roots alone cannot
+   authorize every index link, redirect or transitive Requires-Dist reference.
+   A gate must reject local/directory/VCS/sdist/foreign candidates before any
+   stat/open/download/preparation, including candidates introduced by metadata.
+2. **Complete effects mediation.** An approved URL must also have pinned public
+   destination addressing, verified TLS, bounded request/body behavior and no
+   alternate socket/file/process path. Child scratch and memory/CPU need hard
+   aggregate limits, not occasional monitoring or per-file substitutes.
+
+The installed tooling and existing workers do not provide this combined boundary.
+No public pip CLI flag or supported interception API was identified in the
+inspected documentation that establishes it. A version-pinned private integration
+is not ruled out, but its completeness must be demonstrated rather than inferred.
+
+## P2 — Evidence actually obtained
+
+Raw evidence is repository-associated local state, located with
+`python3 tools/observation_handoff.py directory`, under `009-0002/`. It is not
+committed. It includes the probe script, JSON results, copies/digests of the
+five inspected installed pip source files and the reconciliation record.
+
+The native environment inspected is **macOS/darwin, CPython3.11.0, pip22.3**,
+selected by the running interpreter's installed distribution metadata. No other
+interpreter, target virtualenv, package cache, pip config, credentials or trust
+store was searched. Pip22.3 cannot qualify for the spec's stable report1 contract.
+It is a call-path witness only, never a proposed supported production version.
+
+### E1 — Redirect admission must occur below request()
+
+A controlled adapter returns one synthetic302 from an approved public origin to
+a reserved off-policy `.invalid` origin. No actual adapter opens a socket.
+In pip22.3's vendored Requests:
+
+| Probe | Adapter deliveries | Result |
+| --- | --- | --- |
+| Origin check in Session.request | Initial approved request and redirected foreign request | Initial-request guard misses the redirect. |
+| Origin check in Session.send | Initial request only | The synthetic redirect is refused before adapter delivery. |
+
+DNS/socket entry points were patched to fail the probe if called; observed calls0.
+This demonstrates where a redirect check must operate for that call path, not
+production transport containment. Calling an adapter/connection directly or using
+another session still needs prevention; the positive send test proves neither
+DNS pinning nor coverage of all pip execution paths. No HTTP/TLS server was run.
+
+### E2 — HTTP mediation cannot govern local candidate preparation
+
+Calling the installed pip `unpack_url` helper with a controlled file-URL wheel
+link reaches its local branch without the HTTP downloader. A supplied hash-check
+test double reads only the probe's own temporary sentinel file. The sentinel is
+not a real wheel; no distribution is installed, built, imported or resolved.
+This is a helper-level separation-of-paths witness, not an exploit of an admitted
+ordinary scan. It proves a network-only guard leaves the local-candidate path
+unaddressed if such a link reaches preparation.
+
+The installed dependency constructor rejects a synthetic transitive file URL
+when its parent's netloc is exactly files.pythonhosted.org. With explicit
+`:443`, it constructs the local link instead. Both parent forms have the same
+hostname and HTTPS port under the spec's origin policy. Nothing is fetched or
+opened by that constructor probe. This is a narrow exact-netloc predicate result,
+not proof that public PyPI serves such a dependency or that a complete resolver
+run reaches the helper. It prevents treating pip's built-in origin veto as the
+complete source-admission boundary without further qualification.
+
+### E3 — Per-file size is not aggregate scratch enforcement
+
+A separate native controlled child sets RLIMIT_FSIZE to4096 bytes, then creates
+two3072-byte files successfully:6144 bytes total. This is intentionally tiny and
+deleted immediately. Thus RLIMIT_FSIZE cannot implement S4's512MiB total scratch
+write limit. Polling directory size after writes likewise would not be a hard
+pre-consumption cap. No CPU/memory exhaustion or actual512MiB allocation was run.
+
+Native inspection finds RLIMIT_CPU/AS/RSS/FSIZE, O_NOFOLLOW and descriptor-relative
+open symbols on this interpreter. Symbol presence is **not** enforcement proof
+for1GiB memory,60 CPU seconds across a tree, descendant prevention, aggregate
+disk use or120s lifecycle plus cleanup. No such positive native claim is made.
+
+### E4 — Supported-pip source comparison and primary references
+
+Read-only official pip25.3 source inspection finds the same distinct
+[candidate preparation branches](https://github.com/pypa/pip/blob/25.3/src/pip/_internal/operations/prepare.py)
+and the same parent-netloc-conditioned
+[transitive URL check](https://github.com/pypa/pip/blob/25.3/src/pip/_internal/req/constructors.py).
+Its [session implementation](https://github.com/pypa/pip/blob/25.3/src/pip/_internal/network/session.py)
+also has local-file adapter support. These are source-based observations, not
+execution of25.3 or a claim that all private APIs remain identical. No release
+range is certified from this comparison.
+
+Pip's [programmatic-use guidance](https://pip.pypa.io/en/stable/user_guide/#using-pip-from-your-program)
+treats its internals as changeable implementation details and recommends subprocess
+CLI use. That makes a private integration a version-specific maintenance obligation,
+not categorically impossible. Subprocess launch alone supplies no containment.
+
+Python's [audit-hook guidance](https://docs.python.org/3.11/library/sys.html#sys.addaudithook)
+explicitly warns against treating Python-level audit hooks as a sandbox. This
+feature trusts installed pip; a warning about malicious code alone does not prove
+the trusted-code design fails. Hooks could be defense in depth, but no complete
+trusted call-path/native-extension mediation was established here.
+
+[resource](https://docs.python.org/3.11/library/resource.html) is platform-dependent
+and defines FSIZE per file. Its existence cannot supply a portable aggregate
+resource contract. [Linux Landlock](https://docs.kernel.org/userspace-api/landlock.html)
+offers filesystem restrictions and version-dependent port-based network controls;
+port443 permission alone does not select approved hostnames/public IPs or constrain
+HTTP redirects. [Windows jobs](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)
+offer process-group controls, not by themselves the required source/URL policy.
+Those references identify candidate primitives, not tested support. Apple App
+Sandbox documentation was retrieved but its accessible page required JavaScript;
+no usable native CLI containment evidence was obtained from it. No entitlement,
+sandbox profile, firewall, cgroup or host policy was inspected or changed.
+
+## P3 — Candidate designs and why none is approved
+
+| Candidate | Decisive gap |
+| --- | --- |
+| Ordinary pip CLI with a clean environment, wheel-only dry run and report checks | No demonstrated pre-effect destination/source interception. Report checks happen after effects. Flags do not enforce aggregate resources or filesystem access. |
+| Private Session.request wrapper | Refuted for redirects by E1. |
+| Private Session.send/adapter wrapper | E1 shows redirect refusal in one path, but E2 bypasses transport; direct adapters/native connections, DNS rebinding, local/private addresses and all sources remain unproved. |
+| Version-pinned transport **and** candidate/metadata guards inside a trusted launcher | A plausible experiment, not substantiated architecture. Must establish exhaustive ingress before path stat/open/VCS/build and all effect paths, startup/config/auth reads, aggregate budgets and supported release signatures. No safe release range or such closure proof exists. |
+| Child denied direct network plus an anonymous-pipe request broker in the parent | Separates authority without a new listening server, but requires demonstrated native denial and safe pip transport integration. Broker must validate every candidate/redirect and DNS result, pin the connected public IP while verifying the approved hostname, and bound all requests/bytes. Filesystem candidate admission and aggregate writes remain separate requirements. Not prototyped or approved. |
+
+A kernel filesystem allowlist alone cannot tell an authorized runtime module read
+from an unauthorized candidate read of a file under that same allowed tree. A
+semantic source gate is still required. Conversely, trusting a Python wrapper
+alone requires an exact-release proof that pip never reaches an unguarded effect
+path. Neither the trusted-pip assumption nor a mock success supplies that proof.
+No hostile-pip threat model or new generic sandbox framework is introduced.
+
+Existing Libyears reuse is limited and concrete:
+
+- Maven's owned HTTP client validates public addresses and connects to the selected
+  address with hostname TLS. Its fixed Maven host/path grammar and trust policy
+  cannot be copied as a PyPI adapter or installed beneath pip without design/tests.
+- Maven/NuGet supervisors supply examples of isolated interpreter launch, protocol
+  validation, deadlines, process cleanup and private scratch. They supervise owned
+  handlers; they do not restrict arbitrary child file/network effects or establish
+  Feature009's aggregate scratch/memory/process-tree limits. No sibling changes.
+- Existing Python discovery, snapshot precedence, conservative compatibility,
+  registry-date policy and typed sibling results remain reusable only after a
+  validated preview proposal exists. They supply no resolver containment.
+
+## P4 — Support claims and deferred design
+
+| Environment | Established | Not established / disposition |
+| --- | --- | --- |
+| Current macOS/CPython3.11/pip22.3 | Native isolated offline helper probes; tiny FSIZE witness; primitive presence | Report1 ineligible; no complete native controls; no production resolver support. |
+| Any OS with pip25.3 | Official source comparison only | Not executed; no verified integration, resources, support range or useful yield. |
+| Linux | Official Landlock capability descriptions | No native witness or delegated quota/cgroup prerequisites checked; no supported configuration claimed. |
+| Windows | Official job-object descriptions | No native process/security/ACL/resource witness; no supported configuration claimed. |
+
+All platforms retain the existing static product. Future inability to enforce a
+required control must yield resolver_boundary_unavailable before resolution;
+that refusal contract is not an acceptable substitute for establishing at least
+one practical useful resolver configuration before implementation closure.
+
+Because P1 remains open, do not decompose or approve the remainder as implementable
+work. Preserve these exact next design obligations instead:
+
+| Spec area | Required after decisive controls are substantiated |
+| --- | --- |
+| S1/S3 precedence and intake | Admit one stable declaration snapshot, preserve stronger pins/explicit snapshot outcomes; pass generated roots only and recheck original bytes. No target access was performed here. |
+| S2 acceptance/revocation | Fix OS state locations and private atomic storage/locking. Bind receipt to canonical directory plus selected source; moves/copies/worktrees differ, ordinary edits/path reuse retain specified permission, revoke prevents future stale reuse. Do not substitute Git identity or content hashes. Verify concurrent updates cannot resurrect revoked state. |
+| S4 trusted execution/trust | Select only the running interpreter's trusted installed pip in a supported closed range. Close environment/config/credential/cache/import and process escape paths; choose isolated scratch and verified shared trust without exposing paths. Startup reads and optional helper subprocesses require proof too. |
+| S4 resources/cleanup | Demonstrate every fixed cap as consumed, including aggregate bytes/writes/memory/CPU, no tool descendants, termination/reaping and cleanup failure. Define native capability probe/refusal and safe receipt mutation failure. |
+| S5 proposal | Report1 whole-proposal validation, identity/context/origin/root consistency, no automatic snapshot provenance laundering. Then retain proposed evidence separately from date-lookup success. |
+| S6 integration | Add the separate resolver adapter/result to Python orchestration; preserve sibling source results. Use shared typed facts for visible ordinary preview/mixed aggregate labels and schema4 JSON. No source-population inflation or duplicate totals. |
+
+## P5 — Exact open question and smallest resolving experiment
+
+**Open question:** On one explicitly identified, already available pip release
+supporting report1 and one native OS, can a closed trusted launcher mediate every
+source ingress and external effect, with hard aggregate budgets, without replacing
+pip's resolver, installing tooling, creating a server/container or broadening S4?
+
+The next gate is **separately authorized offline containment feasibility work**,
+then a fresh architecture review. Specify an existing interpreter/pip installation
+and native OS; do not discover alternate environments or install/upgrade pip by
+inference. The spec need not change merely to authorize that bounded experiment.
+
+The smallest useful slice must pair a source gate with transport/effect mediation;
+another standalone URL parser or happy-path report converter would not answer P1:
+
+1. Pin exact pip/interpreter/source signatures. Trace startup, requirement creation,
+   candidate preparation, metadata iteration, every session/adapter/redirect and
+   native file/socket/subprocess path. State the trusted code assumptions and each
+   enforceable interception point before running a resolver operation.
+2. With controlled local data and no real network, exercise named transitive
+   constraints plus foreign/file/VCS/sdist/relative links, explicit-port variants,
+   redirected URLs, direct-adapter calls, private/rebinding address results and
+   target/config/import canaries. Prove forbidden effects are denied before they
+   occur, using instrumentation independent of the proposed guard. Distinguish
+   deliberate helper invocation from resolver-reachable paths.
+3. Demonstrate the native aggregate resource and filesystem mechanisms, including
+   multiple small files, memory outside Python allocations, descendant attempts,
+   timeout/interrupt, report/log overflow and cleanup. Abort the spike if no hard
+   primitive can implement an S4 cap. Do not replace prevention with polling.
+4. Only after those controls pass, and under an explicit grant for that operation,
+   attempt one fully offline synthetic wheel-graph dry run that proposes direct
+   selections without installation/build/source effects. The current pass did not
+   run such a resolver, install an eligible pip or produce report1.
+
+A successful spike still requires a complete plan for the deferred P4 obligations,
+native support/refusal witnesses and independent architecture approval. If the
+smallest mechanism requires spec changes, new tooling/runtime dependencies or
+unavailable OS privileges, record the exact human decision instead of implementing
+around it. This pass selects no weaker policy or additional platform prerequisite.
+
+After approved architecture, task graph and separately authorized implementation,
+the later real-input gate uses the motivating metrics checkout: obtain its
+project-scoped disclosure acceptance, run the ordinary command and inspect direct
+population, preview attribution, M/N and remaining gaps. Historical7/7 and1.17 are
+not expected constants. That target and live resolver were not accessed here.
+
+## P6 — Closing boundary
+
+No tasks.md or production code is created. Keep the approved spec/evidence and
+historical specification review unchanged. Save raw experiment/source bindings,
+the current44-key handoff and concise restart note in durable local handoff
+storage. Commit only warranted plan/review/roadmap and the prior observation append
+after proportionate documentation/provenance/security checks. Current009-0002 is
+left for later reconciliation. Stop tonight at architecture blocked unless the
+independent review establishes a different supported disposition within scope.
