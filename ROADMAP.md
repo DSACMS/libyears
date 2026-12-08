@@ -1314,6 +1314,12 @@ authorizes a bounded technical planning/architecture-review pass. Its
 **ARCHITECTURE BLOCKED**: no complete supported pip source/effect/resource boundary
 is substantiated. Implementation and new live resolution remain unauthorized.
 
+Run 009-0003 stopped at the offline experiment's prerequisite. The current
+macOS arm64 / CPython 3.11.0 installation has pip 22.3, whose serializer emits
+report format 0. The next gate requires a named, already installed interpreter
+and pip pair on a native OS that supports report format 1, followed by the
+offline controls in [plan P5](specs/009-python-fresh-resolution/plan.md#p5--exact-open-question-and-smallest-resolving-experiment).
+
 **Opportunity:** An ordinary scan of an unpinned Python checkout can show an
 inspectable fresh-resolution age preview, while declarations retain direct scope.
 **Evidence:** Human-supplied metrics demo and retained local capture show0/7

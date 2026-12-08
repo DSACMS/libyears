@@ -201,3 +201,56 @@ The local current handoff and restart note retain the exact P5 open question and
 next gate. Raw source/probe records stay in Git-directory local storage; the two
 human demo files stay untracked. No target checkout/config/trust/credential access,
 live resolution, package installation, runtime change, push or publication occurred.
+
+## Run 009-0003 — Offline containment prerequisite
+
+**PREREQUISITE UNAVAILABLE.** Starting HEAD matched
+`6d357ae59eff357ecf31d4a689b79b705bd69a94`. There were no staged or unstaged
+tracked changes. The two untracked demo files were preserved.
+
+The only in-scope installed pair was CPython 3.11.0 and pip 22.3 on macOS
+26.7.3 (Darwin 25.6.0, arm64). Native runtime inspection identified the OS and
+interpreter. Read-only distribution metadata identified pip 22.3. Read-only
+inspection of its installed `pip/_internal/models/installation_report.py`
+(SHA-256 `69dd5aaeab71ad2141bd69e6ea646a986d761cb577a5965c65c1eb9531488aa5`)
+showed `InstallationReport.to_dict()` emitting the literal version string `"0"`.
+[S5](spec.md#s5--report-and-selection-acceptance) requires `"1"`. The prior
+pip 25.3 source comparison identifies no installed alternate. The experiment
+stopped at this prerequisite under the grant.
+
+| P5 obligation | Enforcing layer and observation in this run |
+| --- | --- |
+| Prevent prohibited destination or redirect contact and disallowed candidate opens | No transport or candidate gate exercised. No new enforcement evidence. |
+| Constrain filesystem and process effects | No native boundary exercised. No new enforcement evidence. |
+| Hard total scratch cap, bounded shutdown and cleanup | No quota or lifecycle mechanism exercised. No new enforcement evidence. |
+| Offline synthetic wheel graph | Skipped at the prerequisite; no report or selections were generated. |
+
+This run used source inspection and native version observations. The earlier
+mocked redirect checks, helper-level local-file checks and per-file limit result
+remain historical evidence under [009-0002](#run009-0002--technical-planning-and-architecture-feasibility).
+No alternate environment search, installation, upgrade, live resolver request or
+metrics checkout access occurred.
+
+The original 009-0002 handoff was located with the observation helper, matched
+against its retained prepared copy and validated against the frozen plan and
+completion commit. The ledger appends exactly one row enriched with human-supplied
+status. The earlier ledger bytes, original runtime qualification and unknown
+runtime confounding are preserved. The missing no-intervening-work confirmation
+leaves `credits_before` blank. The 009-0003 handoff is recorded separately.
+
+### Independent review — COMPLETE for the prerequisite decision
+
+One fresh read-only reviewer independently matched the frozen plan and approved
+spec digests, reproduced the OS/interpreter and pip metadata readings, and
+matched the installed serializer hash and version `"0"` by reading its source.
+The reviewer checked the Feature 009 artifacts and original restart note for
+a documented installed alternate. The review confirmed that P5.1 established
+only the identity and serializer of the ineligible pair. Full effect-path
+tracing and the tests in P5.2–P5.4 remain open. No material finding changed the
+prerequisite disposition. The executable architecture remains unapproved.
+
+The next gate is to identify an existing trusted interpreter and pip pair on a
+named native OS with confirmed report format 1 support, then run P5's preventive
+source, transport, filesystem, process and hard aggregate resource checks. The
+one offline synthetic resolution may follow only if those checks pass. Even a
+successful run returns to technical planning and fresh architecture review.
