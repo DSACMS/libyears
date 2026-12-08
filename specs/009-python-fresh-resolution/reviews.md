@@ -275,3 +275,53 @@ demonstrate all required controls before attempting the synthetic wheel graph.
 The ledger appends the original 009-0003 handoff with 167 seconds from the
 supplied transcript. Prior ledger bytes and the original handoff are preserved.
 The later credit-helper test supplies no 009-0003 telemetry.
+
+## Run 009-0005 — Dedicated pip and native scratch preflight
+
+**CONTAINMENT BLOCKED.** Starting HEAD matched
+`416c8d8f8a1855bfa65bbe88aec0071193114865`. The three untracked baseline files
+were preserved byte for byte.
+
+One-time setup used the existing Python framework executable to create the
+dedicated experiment venv outside the checkout. The pinned `pip-25.3-py3-none-any.whl`
+matched the size and SHA-256 from [official PyPI release metadata](https://pypi.org/pypi/pip/25.3/json).
+The wheel digest is `9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd`.
+The download used Libyears' verified TLS trust selection and direct HTTPS to
+PyPI and its artifact host. Installation used the verified local wheel with
+index and dependency access disabled. The dedicated venv contains only the pip
+distribution. Its launch path and prefix select its own pip 25.3 on CPython
+3.11.0, macOS 26.7.3 (Darwin 25.6.0 arm64). Its serializer matched the wheel's
+source bytes and emitted format `"1"` for an empty install list in an isolated call to
+`InstallationReport([]).to_dict()`. That call establishes serializer eligibility.
+The venv and its setup provenance remain available.
+
+| P5 obligation | Layer and evidence |
+| --- | --- |
+| Destination and redirect enforcement | Installed-source inspection showed that a prepared redirect re-enters `Session.send`, which selects an adapter and sends. A closed transport and direct-adapter coverage remain undemonstrated. No socket or DNS probe ran. |
+| Admission before local candidate effects | Installed-source inspection showed distinct local-file and VCS preparation branches outside HTTP transport. The transitive URL check depends on the parent link's netloc. No candidate was opened for P5 and no preventive source gate was exercised. |
+| Filesystem and process containment | No complete confinement layer was exercised. Installed source contains configuration loading and optional tool spawning. The native probe used one inert child and owned scratch. |
+| Hard aggregate scratch writes | Darwin's native `RLIMIT_FSIZE` stopped one file at 4,096 bytes with `EFBIG` on further growth. Two 3,072-byte files coexisted, totaling 6,144 bytes. Two 3,072-byte writes through the same truncated filename also succeeded, totaling 6,144 bytes written with 3,072 bytes remaining. This scaled witness rules out this per-file control as the S4 aggregate write limit. No qualifying aggregate enforcement was established for the tested launch path. |
+| Bounded shutdown and cleanup | The parent killed and reaped one sleeping child within the five-second allowance. The scratch directory was removed and its absence checked. Descendant shutdown, total lifecycle limits, cancellation, overflow and cleanup-failure paths remain untested. |
+
+The hard aggregate write budget stopped P5 before the remaining containment
+checks and the offline synthetic wheel graph. A storage-capacity bound alone
+would leave repeated writes unaccounted for. No target or live resolver traffic
+was used. The next gate is an authorized candidate mechanism or native platform
+that can enforce S4's 512 MiB total scratch-write budget before consumption,
+including writes to multiple files and rewrites. Then rerun P5's preventive
+source, transport, filesystem, process and lifecycle controls before the single
+offline graph. Success returns to technical planning and independent architecture
+review.
+
+### Independent review — COMPLETE / APPROVE for the bounded disposition
+
+One fresh read-only reviewer matched the approved spec and plan digests, inspected
+the frozen setup and installed pip evidence, and reproduced the native preflight
+capture byte for byte. The reviewer confirmed that the scratch result supports
+the stop for the tested mechanism. The setup's HTTPS and wheel verification came
+from the original run and its receipt. The reviewer used only local evidence and
+made no architecture approval. Process-tree CPU and memory limits and complete
+report validation remain open alongside the containment checks above.
+
+The ledger appends the original 009-0004 handoff once. Its runtime and credit
+fields remain blank. The failed credit-helper call was documented in the notes.
