@@ -117,3 +117,101 @@ No package manager/resolver, live measurement, target environment, home config,
 trust store or credential search was used in this specification run. No changes
 to the unrelated demo/capture, runtime, tests, public changelog or prior approved
 ecosystem contracts are needed at this stage.
+
+## Run 009-0006 — Scratch budget decision proposal
+
+**Proposed human decision.** Cap the space a preview can occupy on disk at any
+instant. Keep 512 MiB as the proposed per-scan ceiling and accept that the
+attempt can write more bytes over time by reusing that space. This protects the
+caller from a preview accumulating a large temporary footprint and consuming
+space needed by other work. It gives up the current ceiling on cumulative
+write activity. The approved S4 still governs while this proposal is pending.
+
+### Origin of the current limit
+
+The recorded human selection was a bounded wheel-only preview, automatic for
+eligible scans after project-scoped direct and transitive disclosure acceptance,
+with static results otherwise and a static-only override. The retained selection
+contains no separate choice of 512 MiB or of how to count rewrites. The number
+and wording first appear in the frozen 009-0001 v1 specification (SHA-256
+`f6c87db4083b88544cd37feabc12f61971a164e962e8d171001a0700cedf2398`):
+`| Scratch writes | 512MiB total, including downloads, report and captured logs |`.
+The reviewed correction changed only S2 and AC04. The S4 row was committed
+verbatim in `58f85df33263f64536a35b7bf67aba21bdd19ce4`. S4 also requires the
+limits to bound live consumption and requires refusal if hard enforcement is
+unavailable. The retained record gives no measured sizing rationale. See the
+[selection above](#human-selection-and-limits) and the
+[specification review](reviews.md#frozen-candidate-v2-and-focused-verification--complete--approve).
+
+The architecture review of [E3](plan.md#e3--per-file-size-is-not-aggregate-scratch-enforcement)
+in 009-0002 confirmed that a per-file cap permits several files to exceed the
+aggregate. That witness also fails a simultaneous-space budget of the same
+size. The later [009-0005 review](reviews.md#run-009-0005--dedicated-pip-and-native-scratch-preflight)
+applied the cumulative reading of **writes total** to truncation and rewrite.
+Two successful writes totaled 6,144 bytes while retaining 3,072. Under a lifetime
+budget, freeing space does not restore spent write bytes. The spec does not use
+the word “rewrite” or define physical device-write accounting. Counting the
+second write follows from the reviewed lifetime reading of S4. Neither run
+established an aggregate enforcement mechanism.
+
+### Resource tradeoff
+
+An enforced lifetime write limit bounds aggregate scratch bytes written during
+the attempt, including replacements and deleted output. An enforced occupancy
+limit bounds space held concurrently, including overlapping downloads and
+outputs. It can recycle released space while the preview is active. The
+256 MiB HTTP response budget limits input from the network, but local copies,
+rewrites, and work during backtracking can add disk activity without more HTTP.
+The 120-second lifecycle, up to five additional seconds for forced termination
+and cleanup, and 60 aggregate CPU seconds constrain duration and compute. They
+do not bound bytes written, I/O contention, or storage wear. Cleanup releases
+scratch and deals with leftovers. A directory-size check after writes permits
+transient overshoot and may miss storage still held by an open, unlinked file.
+[Apple `unlink(2)`](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/unlink.2.html)
+
+Use 512 MiB as the proposed ceiling to carry forward the existing nominal
+limit while changing the resource it measures. For scale, a single stored copy
+of 256 MiB of responses plus an 8 MiB report and two 1 MiB diagnostic streams
+totals 266 MiB before other temporary files, copies, or filesystem overhead.
+This arithmetic does not establish sufficient headroom. Once containment is
+demonstrated, measure allocated peaks on the authorized offline graph and during
+a bounded backtracking case before claiming useful headroom. Whether repeated
+local writes require a separate quantitative limit remains a human risk decision.
+
+### Exact proposed S4 replacement
+
+Replace the scratch resource row with:
+
+> | Scratch space occupied | 512 MiB per scan at any instant, across all resolver scratch, including downloads, generated inputs, temporary files, the report and captured logs on disk |
+
+After the table, add:
+
+> Place all on-disk scratch for the attempt, including supervisor output, in one
+> private allocation domain with a hard capacity enforced before allocation.
+> The limit covers data and filesystem overhead attributable to that domain,
+> including space still held by open files after unlink. Reuse is permitted
+> once space is released. Refuse before resolution if the domain cannot enforce
+> the limit or if any scratch writer can allocate outside it. An allocation
+> failure under this limit terminates the attempt and follows the existing
+> reaping, cleanup and proposal-discard rules.
+
+### Smallest offline witness and next gate
+
+Use the proposed native allocation mechanism with a small cap and synthetic
+files. Account for initial overhead and the allocation unit. In one trial,
+fill the domain with two files, keeping each below the cap. Unlink one while
+holding it open. An allocation that would exceed the cap must be refused while
+the file still occupies space, even though a directory listing hides it. Verify
+that the attempt stops and scratch is removed. In a fresh trial, free space by
+closing and deleting a file, then write again. The writes should succeed with
+aggregate lifetime bytes above the cap and peak occupancy within it. Verify the
+enforcing allocator's refusal and allocation accounting apart from any directory
+listing. Demonstrate the cap at the proposed production size and verify all
+scratch writers share it before claiming support.
+
+The next gate is explicit human approval of the changed risk and ceiling, then
+a focused specification revision and review before a separately authorized P5
+experiment. Destination and redirect enforcement, source admission, filesystem
+and process containment, other resource caps and cleanup remain P5 obligations.
+The synthetic wheel graph still requires all P5 controls to pass. This decision
+pass ran no resolver, changed no venv, and supplied no new containment evidence.
