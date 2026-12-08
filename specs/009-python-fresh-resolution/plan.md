@@ -3,7 +3,9 @@
 ## P0 — Disposition and authority
 
 **ARCHITECTURE BLOCKED. No implementation-ready plan or supported resolver
-configuration is established.** The approved [specification](spec.md) is unchanged.
+configuration is established.** The approved [specification](spec.md) was
+unchanged during the original feasibility pass. Run 009-0007 revises the
+scratch contract and updates the open P5 gate below.
 The reason is missing evidence for a combined preventive boundary around pip,
 not an assertion that such a boundary is impossible. An always-declining resolver
 would not satisfy this feature's useful-result requirement.
@@ -100,8 +102,10 @@ complete source-admission boundary without further qualification.
 
 A separate native controlled child sets RLIMIT_FSIZE to4096 bytes, then creates
 two3072-byte files successfully:6144 bytes total. This is intentionally tiny and
-deleted immediately. Thus RLIMIT_FSIZE cannot implement S4's512MiB total scratch
-write limit. Polling directory size after writes likewise would not be a hard
+deleted immediately. Thus RLIMIT_FSIZE could not implement the then-approved
+S4 total scratch-write limit. The same simultaneous allocation also exceeds
+an occupancy cap scaled to4096 bytes. Polling directory size after writes
+likewise would not be a hard
 pre-consumption cap. No CPU/memory exhaustion or actual512MiB allocation was run.
 
 Native inspection finds RLIMIT_CPU/AS/RSS/FSIZE, O_NOFOLLOW and descriptor-relative
@@ -151,7 +155,7 @@ sandbox profile, firewall, cgroup or host policy was inspected or changed.
 | Private Session.request wrapper | Refuted for redirects by E1. |
 | Private Session.send/adapter wrapper | E1 shows redirect refusal in one path, but E2 bypasses transport; direct adapters/native connections, DNS rebinding, local/private addresses and all sources remain unproved. |
 | Version-pinned transport **and** candidate/metadata guards inside a trusted launcher | A plausible experiment, not substantiated architecture. Must establish exhaustive ingress before path stat/open/VCS/build and all effect paths, startup/config/auth reads, aggregate budgets and supported release signatures. No safe release range or such closure proof exists. |
-| Child denied direct network plus an anonymous-pipe request broker in the parent | Separates authority without a new listening server, but requires demonstrated native denial and safe pip transport integration. Broker must validate every candidate/redirect and DNS result, pin the connected public IP while verifying the approved hostname, and bound all requests/bytes. Filesystem candidate admission and aggregate writes remain separate requirements. Not prototyped or approved. |
+| Child denied direct network plus an anonymous-pipe request broker in the parent | Separates authority without a new listening server, but requires demonstrated native denial and safe pip transport integration. Broker must validate every candidate/redirect and DNS result, pin the connected public IP while verifying the approved hostname, and bound all requests/bytes. Filesystem candidate admission and aggregate scratch occupancy remain separate requirements. Not prototyped or approved. |
 
 A kernel filesystem allowlist alone cannot tell an authorized runtime module read
 from an unauthorized candidate read of a file under that same allowed tree. A
@@ -195,7 +199,7 @@ work. Preserve these exact next design obligations instead:
 | S1/S3 precedence and intake | Admit one stable declaration snapshot, preserve stronger pins/explicit snapshot outcomes; pass generated roots only and recheck original bytes. No target access was performed here. |
 | S2 acceptance/revocation | Fix OS state locations and private atomic storage/locking. Bind receipt to canonical directory plus selected source; moves/copies/worktrees differ, ordinary edits/path reuse retain specified permission, revoke prevents future stale reuse. Do not substitute Git identity or content hashes. Verify concurrent updates cannot resurrect revoked state. |
 | S4 trusted execution/trust | Select only the running interpreter's trusted installed pip in a supported closed range. Close environment/config/credential/cache/import and process escape paths; choose isolated scratch and verified shared trust without exposing paths. Startup reads and optional helper subprocesses require proof too. |
-| S4 resources/cleanup | Demonstrate every fixed cap as consumed, including aggregate bytes/writes/memory/CPU, no tool descendants, termination/reaping and cleanup failure. Define native capability probe/refusal and safe receipt mutation failure. |
+| S4 resources/cleanup | Demonstrate every fixed cap as consumed, including aggregate transfer bytes, scratch occupancy, memory and CPU, plus no tool descendants, termination/reaping and cleanup failure. Define native capability probe/refusal and safe receipt mutation failure. |
 | S5 proposal | Report1 whole-proposal validation, identity/context/origin/root consistency, no automatic snapshot provenance laundering. Then retain proposed evidence separately from date-lookup success. |
 | S6 integration | Add the separate resolver adapter/result to Python orchestration; preserve sibling source results. Use shared typed facts for visible ordinary preview/mixed aggregate labels and schema4 JSON. No source-population inflation or duplicate totals. |
 
@@ -206,10 +210,13 @@ supporting report1 and one native OS, can a closed trusted launcher mediate ever
 source ingress and external effect, with hard aggregate budgets, without replacing
 pip's resolver, installing tooling, creating a server/container or broadening S4?
 
-The next gate is **separately authorized offline containment feasibility work**,
-then a fresh architecture review. Specify an existing interpreter/pip installation
-and native OS; do not discover alternate environments or install/upgrade pip by
-inference. The spec need not change merely to authorize that bounded experiment.
+The next gate is to identify a candidate native allocation mechanism for a named
+OS and existing report1-eligible interpreter/pip pair, and obtain **separate
+authorization for offline containment feasibility work** on that configuration.
+Run 009-0007 changes only the scratch contract. The 512 MiB cap is on space
+occupied at any instant. Reuse after release is allowed and can cause I/O
+contention. Do not discover alternate environments or install/upgrade pip by
+inference. Fresh architecture review follows the feasibility work.
 
 The smallest useful slice must pair a source gate with transport/effect mediation;
 another standalone URL parser or happy-path report converter would not answer P1:
@@ -224,10 +231,17 @@ another standalone URL parser or happy-path report converter would not answer P1
    target/config/import canaries. Prove forbidden effects are denied before they
    occur, using instrumentation independent of the proposed guard. Distinguish
    deliberate helper invocation from resolver-reachable paths.
-3. Demonstrate the native aggregate resource and filesystem mechanisms, including
-   multiple small files, memory outside Python allocations, descendant attempts,
-   timeout/interrupt, report/log overflow and cleanup. Abort the spike if no hard
-   primitive can implement an S4 cap. Do not replace prevention with polling.
+3. Demonstrate the native aggregate resource and filesystem mechanisms. For
+   scratch, run the S7 AC11 offline witness through the proposed allocator:
+   enforce the small cap across multiple files, refuse excess allocation before
+   consumption while an unlinked file is open, and prove reuse after release in
+   a separate trial. Account for initial overhead and allocation granularity,
+   verify the refusal triggers bounded reaping, discard and cleanup, and use
+   allocator accounting. Demonstrate enforcement at 512 MiB for all scratch
+   writers, including the supervisor, before claiming support. Also exercise
+   memory outside Python allocations, descendant attempts, timeout/interrupt,
+   report/log overflow and cleanup. Abort the spike if a hard S4 control is
+   unavailable. Do not replace prevention with polling.
 4. Only after those controls pass, and under an explicit grant for that operation,
    attempt one fully offline synthetic wheel-graph dry run that proposes direct
    selections without installation/build/source effects. The current pass did not

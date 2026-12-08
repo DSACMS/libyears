@@ -325,3 +325,60 @@ report validation remain open alongside the containment checks above.
 
 The ledger appends the original 009-0004 handoff once. Its runtime and credit
 fields remain blank. The failed credit-helper call was documented in the notes.
+
+## Run 009-0007 — Scratch occupancy contract
+
+The human approved this decision as written:
+
+> Replace the 512 MiB cumulative scratch-write budget with a hard
+> 512 MiB cap on scratch space occupied at any one time. Count space
+> still held by open files after unlinking. Accept that repeated writes
+> within the cap can still cause I/O contention. Keep the existing
+> transfer, CPU, elapsed-time, and cleanup limits.
+
+S4 requires the allocation mechanism to refuse excess space before consumption.
+Its shared private allocation domain includes supervisor output, filesystem
+overhead and space held by open, unlinked files. AC11 and P5 require a scaled
+offline refusal-and-reuse witness through the enforcing mechanism. If the hard
+control is unavailable, the existing pre-resolution refusal applies. Destination,
+source, filesystem, process and other resource and cleanup controls still apply.
+
+The prior specification and plan are retained at
+`44c95b3fa77b862c7d196a4577dcd69adce89ca2`. The
+[009-0006 proposal](evidence.md#run-009-0006--scratch-budget-decision-proposal)
+and the prior probe and review findings above remain historical evidence. In
+particular, the per-file limit allowed two files to exceed the scaled cap
+together. The cumulative rewrite result describes the earlier contract.
+
+The ledger reconciles 009-0006 once from its durable handoff. The supplied
+cumulative credit reading was 6.034409999847412 of 1440.00 used at
+2026-12-08T18:57:48.863816+00:00, before the final response. The reported reset
+was 2027-01-01T00:00:00+00:00. Its failed start marker leaves helper-measured
+elapsed time unavailable.
+
+### Independent focused review — COMPLETE / APPROVE
+
+One fresh read-only non-author context (no parent history or model/effort
+overrides requested) verified these frozen SHA-256 digests:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `71d7c831737b1f31a37af1cfd3789a87f4bc764282062eb1b77514c62ec84232` |
+| plan.md | `b57bdd0f4cf6a7f7fd3251e55202e35c98af6f99b4df786bba92fa13a091284a` |
+| evidence.md (unchanged) | `4873c568d52158678d8f3fb6525fa214eddb72631fd31c2d66f375455e71d808` |
+
+The reviewer verified fidelity to the human decision, preventive refusal,
+shared allocation accounting, reuse after release, both scaled offline trials,
+production-size evidence before claiming support, and preservation of all other
+boundary requirements. No material findings. Reviewer model, effort and resource
+telemetry were unavailable. The focused review approves the revised contract
+and witness design. Architecture remains blocked. No native mechanism was
+selected or implemented, no resolver environment changed, and neither P5
+nor live resolution ran.
+
+Next gate: identify one candidate native allocation mechanism on a named OS
+with an existing report1-eligible interpreter/pip pair and obtain separate
+authorization for the [P5 offline containment work](plan.md#p5--exact-open-question-and-smallest-resolving-experiment).
+Demonstrate the cap and the remaining preventive controls before a separately
+granted offline wheel graph. Feasibility evidence then returns to technical
+planning and fresh independent architecture review.

@@ -239,9 +239,20 @@ Fixed per-scan limits, with no automatic retries or ceiling expansion:
 | Process resources | 60 CPU seconds and 1GiB memory across the resolver process tree; no package/tool grandchildren |
 | Resolver HTTP | 256 requests including redirects; 15s per request; no retries; 256MiB total response bytes |
 | Individual responses | 8MiB index/metadata; 128MiB wheel |
-| Scratch writes | 512MiB total, including downloads, report and captured logs |
+| Scratch space occupied | 512 MiB per scan at any instant, across all resolver scratch, including downloads, generated inputs, temporary files, the report and captured logs on disk |
 | Report/entries | 8MiB JSON; 2,000 install entries; nesting depth32 |
 | Diagnostic streams | 1MiB stdout and 1MiB stderr, captured privately, never streamed raw |
+
+Place all on-disk scratch for the attempt, including supervisor output, in one
+private allocation domain with a hard capacity. The enforcing mechanism must
+refuse any allocation that would exceed the cap before the extra space is
+consumed. The cap covers data and filesystem overhead attributable to the
+domain, including space still held by open files after unlinking. Reuse is
+permitted once space is released. Repeated writes within the cap can still
+cause I/O contention. Refuse with `resolver_boundary_unavailable` before
+resolution if the domain cannot enforce the cap or if any scratch writer can
+allocate outside it. A capacity refusal during the attempt triggers the
+limit-failure handling below.
 
 Limits include transitive/backtracking work and must bound live consumption, not
 only inspect it after completion. Existing registry-measurement budgets remain
@@ -386,11 +397,24 @@ Assertions must check no forbidden action before/after a refusal, not only statu
 | 08 | Adversarial ambient pip/global/site/user/env/proxy/credential/cache/import settings cannot alter execution or be inspected for authority; target modules and .venv are never loaded; installed packages do not affect proposal. |
 | 09 | Direct and transitive VCS/path/sdist/foreign URLs, private addresses, redirect escapes and source-build attempts are blocked **before contact/open/execution**; approved wheel metadata/download access is bounded; no install/build/process escape. |
 | 10 | Missing/unsupported pip, unavailable platform controls/trust, nonzero child, no compatible wheel, resolution conflict and transport failure preserve static/sibling results and report sanitized reason; no retry or source downgrade. |
-| 11 | Exercise every fixed budget at its limit and overflow, including streaming bytes/scratch/CPU/memory/tree lifetime/logs and redirects/backtracking; termination/reaping, cancellation and cleanup paths; no partial evidence or cache reuse. |
+| 11 | Exercise every fixed budget at its limit and overflow, including streaming bytes/scratch occupancy/CPU/memory/tree lifetime/logs and redirects/backtracking; termination/reaping, cancellation and cleanup paths; no partial evidence or cache reuse. Verify the scratch-specific witness below. |
 | 12 | Report1 acceptance, report0/unknown refusal, missing/wrong fields/types, duplicate JSON/identity keys, malformed/oversized/truncated reports, inconsistent context/origin/root sets, flag semantics and incompatible selections; zero proposal leakage from any whole rejection. |
 | 13 | Transitives ignored for N/ages; same-name normalization; proposed versions retained with basis when a direct date/registry lookup fails; preserved PyPI date policy, exact zero and365.25-day arithmetic. |
 | 14 | Ordinary/verbose/JSON agree on evidence, status, M/N and mixed aggregates; schema4/basis explicit; exact and explicit-snapshot rows retain semantics; unknown/unavailable/empty coverage and independent sibling views unchanged. |
 | 15 | Source/installed environment unchanged; no target scratch, raw report/log/credential/trust-path disclosure; all cleanup outcomes observable; unsafe state mutation exit1 and cleanup failure exit2 preserve stated output. |
+
+For AC11, exercise the proposed enforcement mechanism offline with a small cap
+and synthetic files. Account for allocation units and filesystem overhead. In
+one trial, occupy the domain with multiple files, each below the cap. Unlink
+one while keeping it open. With its space still charged, require the mechanism
+to refuse an allocation that would exceed the cap before the excess is
+consumed. Verify termination, reaping, proposal discard and scratch cleanup.
+In a separate trial, unlink an open file, close it to release the space, and
+verify that subsequent writes succeed with cumulative writes above the cap and
+occupancy within it. Use the enforcing allocator's refusal and accounting as
+evidence. Polling directory size after writes does not satisfy this witness.
+Before claiming platform support, demonstrate enforcement at 512 MiB and verify
+that every scratch writer shares the same allocation domain.
 
 Future platform verification must demonstrate native controls on supported Linux,
 macOS and Windows, including deterministic capability-refusal witnesses. Platforms
