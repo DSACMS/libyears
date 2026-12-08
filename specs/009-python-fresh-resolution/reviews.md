@@ -254,3 +254,24 @@ named native OS with confirmed report format 1 support, then run P5's preventive
 source, transport, filesystem, process and hard aggregate resource checks. The
 one offline synthetic resolution may follow only if those checks pass. Even a
 successful run returns to technical planning and fresh architecture review.
+
+## Run 009-0004 — Shell interpreter eligibility
+
+**PREREQUISITE UNAVAILABLE.** Starting HEAD matched
+`ba70de5f15c81da3f38e337dc10a92c01bbb9a21`. The shell's `python3` and
+`python` entries resolved to the same Python framework executable. The `python`
+entry uses a virtual environment. Its installed distribution metadata also
+reported pip 22.3 with CPython 3.11.0 on macOS 26.7.3 (Darwin 25.6.0, arm64).
+The reviewed serializer evidence from 009-0003 establishes format `"0"` for
+this release. S5 requires format `"1"`. The restart note identified no other
+approved installed candidate.
+
+The experiment stopped at interpreter eligibility. P5 containment and the
+offline wheel graph remain untested. The architecture remains blocked.
+Resume when a trusted, already installed interpreter and pip pair with a
+format-1 serializer is explicitly identified on a named native OS. P5 must
+demonstrate all required controls before attempting the synthetic wheel graph.
+
+The ledger appends the original 009-0003 handoff with 167 seconds from the
+supplied transcript. Prior ledger bytes and the original handoff are preserved.
+The later credit-helper test supplies no 009-0003 telemetry.
