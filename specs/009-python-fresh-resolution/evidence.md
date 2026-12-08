@@ -215,3 +215,89 @@ experiment. Destination and redirect enforcement, source admission, filesystem
 and process containment, other resource caps and cleanup remain P5 obligations.
 The synthetic wheel graph still requires all P5 controls to pass. This decision
 pass ran no resolver, changed no venv, and supplied no new containment evidence.
+
+## Run 009-0008 — macOS scratch-cap candidate
+
+**Candidate for a bounded offline witness: a fixed-size, kernel-backed macOS
+RAM disk formatted as HFS Plus.** Local read-only inspection confirmed macOS
+26.7.3 on Darwin arm64 and the built-in `hdiutil`, `diskutil`, `newfs_hfs`
+and `mount_hfs`. The intended resolver pair is the existing CPython 3.11.0 /
+pip 25.3 venv whose report-format eligibility was established in
+[009-0005](reviews.md#run-009-0005--dedicated-pip-and-native-scratch-preflight).
+This pass used that retained evidence and did not launch the venv.
+
+The installed `hdiutil(1)` documents a RAM device sized in 512-byte sectors
+and wired memory for in-kernel RAM attachments. A raw device of 1,048,576
+sectors provides at most 536,870,912 bytes (512 MiB) for the entire filesystem,
+including headers, catalog, allocation bitmap and file data. There is no
+host image file, sparse backing or external journal in the proposal. HFS Plus
+tracks data and metadata in its allocation bitmap and moves a last-unlinked,
+open file to its private metadata directory. Its blocks remain charged while
+the file is open and become reusable when the filesystem reclaims them after
+the final reference closes. A full filesystem can return `ENOSPC`, with
+possible short writes of the portion that fits. The device geometry and
+allocator enforce the ceiling, while filesystem counters only observe it.
+[macOS 26.7 hdiutil(1)](https://man.freebsd.org/cgi/man.cgi?apropos=0&manpath=macOS+26.7&query=hdiutil&sektion=1)
+· [Apple HFS Plus format](https://developer.apple.com/library/archive/technotes/tn/tn1150.html)
+· [unlink(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/unlink.2.html)
+· [write(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/write.2.html)
+
+The mount caps only allocations on that device. The proposed launcher must
+place working and temporary directories, generated inputs, downloads, reports
+and supervisor logs under the same mount and prevent writes through alternate
+paths or inherited descriptors by every scratch writer. Path settings are
+insufficient for that proof. The device may reserve up to its full size in
+wired host memory, with additional driver and filesystem memory overhead.
+It avoids a backing disk file but can create host memory pressure. P5 must
+verify host feasibility and enforce the separate 1 GiB resolver process-tree
+memory limit. Local docs establish the mechanism, while the installed build's
+kernel attachment, exact geometry, noninteractive permissions, reclaim timing
+and mount cleanup remain unverified.
+
+### Proposed scaled AC11 witness
+
+1. Under a separate grant, create two fresh 32 MiB devices, one per trial,
+   sequentially. Request `hdiutil attach -kernel -nomount -plist ram://65536`.
+   Verify the returned device is the newly attached RAM device of exactly
+   33,554,432 bytes before formatting only that device. Use built-in
+   `newfs_hfs` with 4096-byte allocation blocks and no external journal, then
+   mount with `nodev,nosuid,noexec,nobrowse` at a private mountpoint. Verify
+   mount identity and permissions. The launcher requires access to the device
+   and mountpoint for attach, format, mount and detach. Confirm it can do so
+   noninteractively on this build. Stop if kernel attach or any required
+   permission is unavailable. A separately approved human setup action would
+   establish a laboratory prerequisite only. Run the synthetic writer
+   unprivileged. The proposal uses OS utilities and standard-library Python.
+   [Apple mount(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/mount.2.html)
+2. Precreate empty files A, B and C on the mount. Record writable free bytes
+   from filesystem accounting after that setup and verify at least 24 MiB is
+   available. In both trials, let F be that free space rounded down to an
+   allocation block. Write and sync real sequential data of `floor(F/3)`
+   bytes rounded down to a block in each of A and B. Keep A's only descriptor
+   open and unlink A. Check its data remains readable and its allocated blocks
+   are still charged using descriptor and filesystem accounting. The size
+   for C in both trials is `floor(F/2)` bytes rounded down to a block. Verify
+   it exceeds writable free space while A is open with room to spare after
+   reclamation. No sparse seeks, pre-sizing or directory-size polling.
+3. In the refusal trial, write C in allocation-block increments with A still
+   open. Expect `ENOSPC` before completing C, allowing only an in-cap prefix.
+   Treat all-write success, a wrong-device error, or unrelated I/O failure as
+   failure to demonstrate the boundary. Verify the supervisor discards a
+   synthetic proposal, terminates and reaps the writer, closes its descriptors
+   and verifies unmount and detach. The geometry and the allocator's returned
+   counts and error establish refusal. Do not use a polled size to stop writes.
+4. In the fresh reuse trial, verify the same initial geometry and payload
+   lengths. Close A's last reference after unlink, verify returned free space
+   through filesystem accounting and complete the same C write and sync.
+   Delete the closed C and write it again to bring cumulative successful writes
+   above 32 MiB while occupied storage stays within the device. Verify the
+   same cleanup. Record usable capacity and overhead at each trial boundary.
+
+**Next gate.** Separately authorize the synthetic two-trial witness, including
+creation, formatting, private mounting and teardown of only the disposable RAM
+devices and any required OS-level approval. A pass qualifies the allocator
+alone at the tested size. Before a wheel graph, demonstrate the same control
+at 512 MiB across all scratch writers and complete the remaining P5 source,
+destination, filesystem, process, resource and cleanup checks. No device or
+mount was created, no witness or resolver ran, and the specification and plan
+remain as reviewed. No alternate OS was needed for candidate selection.
