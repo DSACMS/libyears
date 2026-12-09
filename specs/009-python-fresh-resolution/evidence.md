@@ -814,3 +814,69 @@ are observations and do not set the acceptance criteria.
 
 [Public Simple endpoint](https://pypi.org/simple/pandas/)
 · [Validated sidecar](https://files.pythonhosted.org/packages/9b/35/74442388c6cf008882d4d4bdfc4109be87e9b8b7ccd097ad1e7f006e2e95/pandas-2.3.3-cp311-cp311-macosx_11_0_arm64.whl.metadata)
+
+## Run 009-0019 — Isolated pandas preview stopped at a transitive sidecar
+
+**Static 0/1 measured. Preview stopped before selection and age comparison.**
+The scratch declaration contained only `pandas`, the bare declaration
+recorded in the historical metrics preview. The existing static path
+reported `non_exact_version` and made no age lookup. The metrics checkout
+was outside this run. Feature 009 stays **DEFER**.
+
+The scratch flow reused the 009-0017 provider's identity, preference and
+constraint handling with resolvelib 1.2.1 on retained CPython 3.11.0,
+macOS 26.7.3 arm64 and packaging 25.0. It used fresh Simple and Core Metadata
+responses because 009-0018 retained a summary without the response bytes.
+It tried higher stable versions first among compatible non-yanked wheels,
+ranking compatible tags within a version. It required a matching sidecar
+digest and name/version, evaluated dependency markers for this interpreter
+with no extras selected, and refused active URL or extras dependencies.
+The historical pandas version was not pinned. A complete graph would feed
+only its pandas pin into the existing in-process snapshot and PyPI age path.
+
+The first pandas candidate was **3.1.2**, from
+`pandas-3.1.2-cp311-cp311-macosx_11_0_arm64.whl`. Its listing and validated
+sidecar admitted Python 3.11. The sidecar required
+`numpy>=2.0.2; python_version < "3.14"` and `python-dateutil>=2.9.0` in
+this environment. The NumPy 2.4.6 sidecar also validated and declared no active
+dependencies here. The Simple response advertised the compatible non-yanked
+`python_dateutil-4.0.0-py3-none-any.whl` with `Requires-Python: >=3.11`
+and a sidecar SHA-256 of
+`39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907`.
+The sidecar GET passed TLS and HTTP status/framing admission and then failed
+the media-type check. The scratch diagnostic recorded the refusal without the
+returned media type. It stopped before the application read, hashed or parsed
+the sidecar body. There was no retry, fallback to an older candidate, final
+pandas version, accepted preview coverage or pandas age comparison.
+
+| Request | Representation bytes read |
+| --- | ---: |
+| pandas Simple JSON | 1,727,064 |
+| pandas 3.1.2 Core Metadata | 16,693 |
+| NumPy Simple JSON | 2,931,229 |
+| python-dateutil Simple JSON | 31,042 |
+| NumPy 2.4.6 Core Metadata | 6,608 |
+| python-dateutil 4.0.0 Core Metadata | Refused at response media type |
+
+The run used **6 of 16** new HTTPS requests. Each destination passed
+role-specific URL admission before DNS. The reader checked all returned
+addresses, dialed a checked numeric public IPv4 address and matched the peer
+before sending HTTP with hostname-verified TLS 1.3. The shared verifier used
+its existing pip-bundled CA fallback. Audit events counted six DNS lookups,
+six connections and six HTTP sends. The reader enforced 8 MiB for each
+Simple or age response, 256 KiB for each sidecar, a 12-second socket timeout
+and a 120-second live-attempt ceiling within the 20-minute run timebox.
+There were no redirects, retries, full wheels, builds, or installations.
+The 009-0017 offline proof still passed. A second offline fixture checked
+marker-aware traversal, refusal of out-of-scope dependency and age lookups
+and budget refusal before DNS.
+
+**Next gate, separately authorized.** First add an offline refusal witness
+that records a sanitized response media type before rejecting it. Then use
+the retained listing, wheel URL and advertised digest for at most one
+diagnostic GET of the same `python-dateutil` 4.0.0 sidecar. Record the type
+under the same verified transport and framing/size rules. If admitted,
+verify the digest and Core Metadata identity before considering further graph
+work. If refused again, keep the gap and decide how the prototype should
+treat unusable candidate metadata before another preview. The full metrics
+graph remains outside this gate.
