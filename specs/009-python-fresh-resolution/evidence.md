@@ -407,3 +407,15 @@ resolution. Libyears retains its existing disclosure policy and receives no
 broader consent. This supersedes the automatic proposal above. P5 containment
 work is closed for this slice. The earlier probes and RAM-disk proposal remain
 historical evidence. See the [replacement specification](spec.md).
+
+## Run 009-0011 — Static-first automatic preview selected
+
+The human selected one ordinary invocation with a zero-measured,
+missing-version Python fallback. This supersedes the external-only workflow
+from 009-0010 and retires its converter shipping slice. Eligible direct and
+transitive names may be queried on public PyPI by default. The authorized
+resolver hosts remain pypi.org and files.pythonhosted.org. The retained
+redirect and local-candidate findings explain why the venv, index setting and
+report validation do not suffice. The RAM-disk and general containment work
+remain closed. See the [current specification](spec.md) and
+[focused next gate](plan.md#current-disposition--static-first-automatic-preview).

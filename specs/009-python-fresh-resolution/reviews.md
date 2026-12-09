@@ -440,3 +440,48 @@ remain future work.
 Next gate is separate authority to ship the maintainer documentation and the
 standalone offline converter, with the specified synthetic check. Automatic
 pip execution and P5 containment are out of scope for that slice.
+
+## Run 009-0011 — Static-first automatic preview
+
+The human selected an automatic fallback for eligible Python input with zero
+measurements due to missing exact versions. Internal pins reuse the existing
+snapshot measurement path. Explicit snapshots and static-only use remain
+available. Default disclosure covers eligible direct and resolver-discovered
+transitive names to public PyPI, with the existing two-host boundary. The
+earlier explicit-only specification and converter proposal remain at the
+starting commit `0d8f04e0287b249392116e0e7f9041cf44664af5`. General P5
+containment and the RAM-disk experiment remain closed.
+
+### Initial independent focused review — COMPLETE / REVISE
+
+One fresh read-only non-author context matched the frozen specification
+(SHA-256 `02f64620b802edb00d5d18cc75ba613548d4a59eab0657e9ea85e620d25f2008`)
+and collateral hashes. It identified two gaps. The draft allowed either a
+redirect or a transitive URL witness, even though both routes need prevention.
+Its user-facing disclosure could omit notice of default direct and transitive
+name disclosure and private-name matches on public PyPI. The bounded correction
+requires both independent route witnesses, keeps the local-candidate and
+prelaunch refusal witnesses, and makes the disclosure and its verification
+explicit. The parent verified both findings against the frozen wording.
+
+### Fresh focused verification — COMPLETE / APPROVE
+
+A second fresh read-only non-author context matched the corrected freeze
+and verified both corrections and the surrounding scope. No material issue
+remained. Both review contexts requested no parent history or model or effort
+overrides. Actual reviewer model, effort and resource telemetry are unavailable.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `e04859f3c2d323c5ab8ef3a74991a4dc2e791b775c0aec95c0d1d8dd43fb4138` |
+| plan.md | `b1c06d3226598a17a637d5928bd24fd52b00610d31c9331c4c31ad8f9e942628` |
+| evidence.md | `43cb82e47db085cdc33a424e33d888ed859d701085737ec4f442159361cbf408` |
+| ROADMAP.md | `687043184fd229a7199fb42552e9fbb9326ce507484c9c617a6925d7c409c0d3` |
+
+Fifty-eight existing snapshot, scan, CLI and observation-handoff tests passed.
+Ledger, local links and whitespace checks passed. The review approves the
+specification and focused next gate. It supplies no feasibility evidence
+for the preventive mechanisms. The next work requires separate authority
+for the offline destination and source check on the dedicated venv. If a
+control is unavailable, the specified behavior is refusal before launch.
+No resolver or registry ran, and no implementation or setup was performed.

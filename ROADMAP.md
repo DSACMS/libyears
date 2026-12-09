@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Explicit Python fresh-resolution preview](#25-explicit-python-fresh-resolution-preview) | SELECTED (Feature 009) | Maintainer-run pip and the existing snapshot interface | Documentation and offline report conversion |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | SELECTED (Feature 009) | Static-first fallback for zero measured Python dependencies | Offline source and destination feasibility |
 
 ### 3. Project-root discovery/listing
 
@@ -1306,25 +1306,27 @@ auto-discovery, retained certificate identity/material, or a new environment/con
 route without human authority. Existing Python defaults differ from Maven's isolated
 trust policy; documentation does not unify those policies. No helper implemented.
 
-### 25. Explicit Python fresh-resolution preview
+### 25. Automatic Python fresh-resolution preview
 
-**State.** Selected in run 009-0010. A maintainer can run a wheel-only pip
-dry run externally for a trusted project, convert its report to pins, and
-pass those pins through `--resolved`. Ordinary scans retain static version
-discovery, the existing registry disclosure policy and the direct declaration
-population. The workflow labels the result **Fresh resolution preview**.
+**State.** Run 009-0011 selects an automatic wheel-only pip dry run when
+the static Python scan measures zero dependencies because eligible declarations
+lack exact versions. Exact pins and explicit `--resolved` stay ahead of the
+fallback. The preview uses internal pins and shows its basis. Direct scope
+still comes from declarations. The manual converter is retired as a shipping
+plan.
 
-**Evidence.** The retained metrics demo showed 0 of 7 measured from repository
-files and 7 of 7 with supplied preview pins, with 1.17 displayed libyears.
-These are historical observations. The preview describes a proposed fresh
-environment.
+**Disclosure.** Eligible names, including resolver-discovered transitive names,
+may be sent to public PyPI by default. Off-policy destinations and unsupported
+sources must be refused before contact or candidate effects. If the necessary
+controls are unavailable the scan preserves its static findings.
 
-**Next gate.** Separately authorize shipping the maintainer guide and the
-standalone offline report converter, with a synthetic check through
-`--resolved`. Automatic resolver execution is deferred. The P5 containment
-work is closed for this slice, including the dequeued RAM-disk proposal.
+**Next gate.** Separately authorize a focused offline source and destination
+feasibility check for the existing dedicated resolver venv. Preventive
+enforcement on that launch path remains unproved. The RAM-disk and general
+P5 containment investigations remain closed. The retained metrics demo's 0 of
+7 and 7 of 7 results are motivation.
 
-[Specification and workflow draft](specs/009-python-fresh-resolution/spec.md)
+[Specification](specs/009-python-fresh-resolution/spec.md)
 · [Planning disposition](specs/009-python-fresh-resolution/plan.md)
 · [Historical evidence](specs/009-python-fresh-resolution/evidence.md)
 · [Review record](specs/009-python-fresh-resolution/reviews.md)

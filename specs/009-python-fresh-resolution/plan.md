@@ -1,18 +1,28 @@
 # Feature 009 — Planning disposition
 
-## Current disposition — explicit preview
+## Current disposition — static-first automatic preview
 
-Run 009-0010 selects the [explicit preview workflow](spec.md). The next
-shipping slice is user documentation and a standalone offline converter,
-with a synthetic check through the existing `--resolved` path. There is no
-resolver integration, schema migration or runtime provisioning in this slice.
-Shipping requires separate execution authority.
+Run 009-0011 supersedes the explicit-only shipping plan. The
+[reviewed slice](spec.md) uses one automatic attempt on eligible zero-measured
+Python input. The existing dedicated CPython 3.11.0 / pip 25.3 venv and its
+report-format-1 evidence are the starting configuration. Internal pins reuse
+the existing snapshot measurement path. The standalone converter and manual
+handoff are retired as the shipping plan. Explicit `--resolved` remains.
 
-P5 containment work is **closed for this slice**. The RAM-disk experiment is
-off the queue. The earlier architecture work below and the prior automatic
-specification at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47` remain historical
-evidence. Reopening automatic execution would require a new explicit
-product decision and authorization.
+**Implementation gate.** Separately authorize a narrow offline feasibility
+check on that launch path. Show preventive enforcement of verified public
+PyPI destinations across redirects and transitive references, including
+preventing unsupported local/direct candidate effects outside transport.
+Use independent effect observation. Report-format support and an explicit
+index do not supply either control. If either mechanism is unavailable, the
+fallback declines before launch. If the evidence passes, return for technical
+planning and review before implementation. No mechanism is selected here.
+
+The old P5 general containment and RAM-disk work remain closed. The prior
+automatic specification remains at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`.
+The explicit preview contract and planning disposition remain at
+`0d8f04e0287b249392116e0e7f9041cf44664af5`. Earlier architecture records below
+are historical.
 
 ## Historical architecture feasibility disposition
 
@@ -222,7 +232,7 @@ work. Preserve these exact next design obligations instead:
 ## P5 — Exact open question and smallest resolving experiment
 
 **Historical.** This experiment belonged to the superseded automatic workflow.
-Run 009-0010 closes it for the explicit preview.
+Run 009-0010 closed it. Run 009-0011 leaves it closed.
 
 **Open question:** On one explicitly identified, already available pip release
 supporting report1 and one native OS, can a closed trusted launcher mediate every

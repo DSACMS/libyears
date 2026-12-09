@@ -1,123 +1,154 @@
-# Feature 009 — Explicit Python fresh-resolution preview
+# Feature 009 — Automatic static-first Python fresh-resolution preview
 
 ## Decision and scope
 
-The human selected the explicit maintainer workflow in run 009-0010. An
-ordinary Libyears scan continues to read source declarations and use its
-existing version evidence. A maintainer can choose to run pip externally for
-a trusted project, convert the dry-run report to exact pins, and supply those
-pins through `--resolved`. Libyears does not start pip, provision Python
-environments, persist resolver consent or change its registry disclosure.
-Automatic resolution is deferred. [Planning disposition](plan.md)
+Run 009-0011 selects one ordinary Libyears invocation. Discover and measure
+statically first. When a supported Python source yields zero measurements
+because its declarations lack exact versions, try one wheel-only dry run and
+feed validated pins internally to the existing Python snapshot measurement
+path. No user-managed conversion, pin file, consent receipt or per-run
+approval is required. The existing explicit `--resolved FILE` interface
+remains available. This is a specification for later implementation.
 
-The prior automatic-resolution specification at this same path
-is recoverable at Git commit `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`.
-The [evidence](evidence.md) retains the metrics observation and the earlier
-containment work. The ordinary scan measured 0 of 7 direct Python dependencies.
-With the supplied preview pins, the earlier scan measured 7 of 7 and displayed
-1.17 libyears. These historical numbers motivate the workflow.
+The [metrics demo](evidence.md#what-the-evidence-establishes) measured 0 of 7
+direct Python dependencies statically and 7 of 7 with externally supplied
+dry-run pins, displaying 1.17 libyears in that run. Those observations
+motivate the fallback. The earlier explicit workflow and converter proposal
+are recoverable at commit `0d8f04e0287b249392116e0e7f9041cf44664af5`.
+The RAM-disk and general containment work remain closed.
+[Planning disposition](plan.md)
 
-## Snapshot evidence
+## Static precedence and eligibility
 
-The repository's Python declarations define direct scope. Transitives can
-influence pip selection and appear in the supplied pins. Entries for names
-outside the declaration set never add rows, change the denominator or trigger
-PyPI lookup. Exact declarations keep their versions and attribution with
-matching or absent snapshot entries. A conflicting snapshot leaves that direct
-dependency unmeasurable under the existing conflict rule. Only supported
-nonexact declarations can use compatible supplied versions. Other ecosystem
-measurements, date lookup, coverage, arithmetic and JSON schema 3 follow the
-existing contract. [Resolved snapshot workflow](../../ECOSYSTEMS.md#resolved-snapshot-workflow)
+- `--no-python-resolution` suppresses resolver probes and launch. The explicit
+  `--resolved FILE` option also suppresses the fallback for the entire Python
+  source, even for partial, incompatible or empty snapshots. Existing snapshot
+  conflict, precedence and filesystem-error behavior still applies. Static-only
+  scans still make ordinary registry requests for measurable evidence.
+- Evaluate the trigger from the Python result alone. A supported, readable
+  declaration source must contain at least one eligible missing version and
+  have zero measured Python dependencies. For this first slice every admitted
+  declaration must lack an exact version. Any exact pin keeps the scan on the
+  static path, even if the pin's date or registry lookup fails. An empty or
+  undiscovered source, or a registry or date failure by itself, cannot trigger
+  pip. Independent ecosystem results do not affect the trigger.
+- Admit a stable copy of the existing direct Python declaration source (root
+  `requirements.txt` or the supported direct-file input). The first slice
+  accepts only distinct normalized bare names and names with simple
+  numeric-dotted minimums supported by the snapshot compatibility check.
+  Decline the entire fallback on duplicate identities, conflicts, includes,
+  unsupported syntax or evidence of direct URLs, local paths, VCS, editable
+  inputs, private or extra indexes or other nonpublic sources. Preserve
+  unchanged source discovery, original unmeasurable rows and the direct count.
+  Limit resolver input to 1 MiB and generate it from the admitted declarations
+  only. Never hand pip the checkout, its requirements path or its
+  configuration. If the declaration
+  bytes change before acceptance, discard the proposal.
 
-The example prints **Fresh resolution preview** and names the resolver context.
-It describes what pip would select at the time of the run, using the stated
-Python, platform and source settings. It supplies no evidence of what is
-installed, deployed or locked. The ordinary Python-only CLI output omits
-snapshot labels. Tables that show a source column use `snapshot` for these
-rows. Schema 3 JSON distinguishes `requirements_exact` from `resolved_snapshot`
-in `version_source`. The workflow supplies the preview label because identical
-pins can come from other sources.
+## Public comparison and preventive boundary
 
-## Offline converter
+Eligible named inputs may be queried on public PyPI by default, including
+names discovered through transitive metadata during resolution. A bare name
+can be private or match a public namesake. The preview assumes a public
+comparison for eligible names. It establishes no private package identity or
+acquisition history. Keep explicit private, local, URL-based and unsupported
+sources out of the preview and its PyPI comparisons. A dependency without an
+eligible public comparison has an unmeasurable reason and no age. Zero
+libyears is an actual comparison result.
 
-The next shipping slice is user documentation and a small standalone
-standard-library converter based on the retained demo's report-to-pins step.
-The demo is historical and local. Ship a reproducible conversion without
-making maintainers copy or maintain that demo. The converter accepts one local
-UTF-8 pip installation report (format `"1"`) and emits only newline-terminated
-`NAME==VERSION` entries on stdout. It runs without pip, subprocesses or network
-access. It neither reads declarations nor decides which names count.
+Authorize only verified HTTPS on the default HTTPS port to public
+`pypi.org` for index/metadata and `files.pythonhosted.org` for PyPI-linked
+wheel/metadata retrieval. No private or local address, proxy, extra index,
+TLS downgrade, user credentials or inherited resolver source settings.
+For every destination, including redirects and transitive links, check scheme,
+host and port before DNS lookup. Connect only to a checked public address and
+verify TLS before sending the request. Before pip opens or downloads a candidate
+or invokes a source/build/VCS helper, reject direct-reference and unsupported source
+semantics, including local candidates that never use HTTP. These requirements
+apply to resolver-reachable paths, including any helper paths enabled in the
+supported configuration.
 
-Validate the entire input before emitting pins. Refuse unreadable or malformed
-JSON, duplicate JSON keys, unsupported format and a missing or empty `install`
-list. Each entry needs string `metadata.name` and `metadata.version`.
-Names must match `[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?` in full.
-Versions must match `[0-9][A-Za-z0-9.!+_-]*` in full, the demo's literal
-token subset. Reject repeated names after the existing Python normalization.
-Each entry must have boolean `is_direct` set to false and a
-`download_info.archive_info` object, with no `dir_info` or `vcs_info`.
-Its `download_info.url` must be HTTPS to `files.pythonhosted.org` on the
-default HTTPS port without user info and with a path ending in `.whl`.
-Refuse the whole conversion on any unsupported entry. This is a conservative
-check of recorded artifact URLs.
-It gives no assurance about the report's producer, index policy, redirects or
-earlier network requests. Failure exits nonzero, emits a short diagnostic on
-stderr without copying report contents, and emits no pins on stdout.
-[pip report format](https://pip.pypa.io/en/stable/reference/installation-report/)
+A finished report is a second gate. It can reject evidence from an off-policy
+selection, but cannot undo contact. An index setting, a dedicated venv and
+wheel-only flags do not enforce the boundary, and an HTTP guard alone cannot
+deny local candidate preparation. If preventive destination **or** source
+control is unavailable for the selected resolver configuration, decline before
+launch with `resolver_boundary_unavailable`. If the control refuses a source
+or destination during a run, abort and discard the entire proposal. The
+current dedicated venv establishes report format eligibility. No preventive
+mechanism for this configuration has been demonstrated.
+[Redirect and source findings](plan.md#e1--redirect-admission-must-occur-below-request)
 
-## Maintainer workflow draft
+## Bounded attempt and snapshot reuse
 
-Use a trusted project, Python/pip installation and package sources, with
-requirements intended for public PyPI. Check the resolver configuration,
-including extra indexes, proxies and requirement source settings. Avoid
-private or mixed sources and requirements with direct references. Pip's
-wheel-only dry run can contact indexes and download artifacts. External pip
-can follow transitive URLs, redirects and local sources and reach metadata or
-build hooks with the caller's permissions. Report checks happen after these
-effects. The maintainer chooses and authorizes the external run and its access.
-Libyears supplies no PyPI-only network boundary for that subprocess. Static
-version discovery still permits Libyears' existing release-date requests
-for eligible direct names to public PyPI and existing sibling registry requests.
-[pip install](https://github.com/pypa/pip/blob/25.3/docs/html/cli/pip_install.rst)
+Begin with the separately provisioned CPython 3.11.0 / pip 25.3 resolver
+venv. Do not provision, upgrade, discover alternate pip installations or
+load project Python code during a scan. Run the trusted venv's pip outside the
+checkout, with generated requirements in private temporary storage, no
+ambient pip configuration, public PyPI as its sole index, normal verified
+TLS, and dry-run, ignore-installed, wheels-only, no-input and no-cache
+behavior. Never intentionally install target dependencies, run a build
+backend or execute target code. The venv separates Python packages. The
+resolver still runs with the caller's OS permissions.
 
-From the Libyears checkout, set `project` to an absolute project directory and
-`resolver_python` to the absolute path of the trusted Python executable with
-report-format-1 pip. Keep the requirements unchanged from the pip run through the scan.
-The planned converter path below is part of the shipping slice.
+Allow one joint attempt, without wrapper retries, under a 120-second wall
+timeout from launch. Stop and reap the owned child on timeout or cancellation.
+Clean up owned temporary files before accepting a proposal. On failure or
+incomplete cleanup, discard the proposal and report a sanitized reason.
+Keep raw reports, URLs and logs out of normal output. This slice uses
+temporary files and a timeout. It makes no claim of a hard scratch quota,
+general OS confinement or aggregate transfer, CPU or memory enforcement.
 
-```sh
-(
-  set -e
-  scratch=$(mktemp -d)
-  trap 'rm -f -- "$scratch/report.json" "$scratch/resolved.txt"; rmdir -- "$scratch"' EXIT
-  "$resolver_python" -m pip --disable-pip-version-check install \
-    --dry-run --ignore-installed --only-binary=:all: --no-input --no-cache-dir \
-    --index-url https://pypi.org/simple --report "$scratch/report.json" \
-    -r "$project/requirements.txt"
-  python3 tools/pip_report_to_pins.py "$scratch/report.json" > "$scratch/resolved.txt"
-  printf '\nFresh resolution preview (public PyPI requested)\n'
-  "$resolver_python" -c 'import platform; print(platform.python_version(), platform.system(), platform.machine())'
-  "$resolver_python" -m pip --version
-  python3 -m libyears "$project" --resolved "$scratch/resolved.txt"
-)
-```
+After successful exit, accept only a complete format-1 wheel report up to 8 MiB
+with unique normalized package identities, public wheel artifact origins,
+and one compatible selection for each admitted direct name. Refuse malformed,
+ambiguous, direct-URL or off-policy entries. Use the existing name
+normalization and compatibility checks. Pass only eligible direct pins to the
+existing snapshot measurement path with preview attribution. Transitively
+selected names never add dependencies, count toward coverage, or trigger
+Libyears age lookups unless independently declared in the target. The user
+supplies no intermediate file. Keep the current PyPI date policy and metric
+arithmetic. If no comparison can be made, preserve the static findings and
+report the reason. If comparison is partial after accepting the proposal,
+measure only completed comparisons and keep the remaining direct rows visible
+as unmeasurable. Sibling results remain available throughout.
 
-If pip or conversion fails, use the ordinary static invocation. The report can
-contain source details. Keep it private and delete it when finished.
+## Output and minimum verification
 
-## Small offline shipping check
+Label recovered ages and any Python or repository totals using them **Fresh
+resolution preview** in ordinary output. Show resolver Python, platform and
+pip version and the public index policy. User documentation and ordinary
+output accompanying a preview must disclose that eligible direct and
+transitive names may be sent to public PyPI by default and a private name can
+match a public namesake. The preview describes what pip would select in that
+environment at scan time. It does not establish installed, deployed or locked
+versions. An eligible but unavailable, refused or failed attempt leaves the
+static findings visible with a short reason.
 
-Use a synthetic format-1 report with a matching exact pin, one compatible
-selection for a nonexact direct declaration, and a report-only transitive.
-Convert it and run the existing `--resolved` CLI path with mocked PyPI dates.
-Check that the direct denominator stays at two, both direct rows can be
-measured, and the example prints its preview heading. Check schema 3 JSON
-for the exact row's `requirements_exact` and the preview row's
-`resolved_snapshot` attribution. Assert the transitive triggers no lookup.
-Change the reported exact version and check the existing conflict without
-losing the independent row. Exercise an unsupported report, a duplicate
-normalized identity and an off-policy or malformed entry after a valid
-entry. Each must exit nonzero with no pins and stop the example before
-the scan. The check requires no pip resolution or registry traffic.
-Delivery of the converter and published user documentation
-requires a separate shipping assignment.
+Use schema 4 when shipping the fallback because ordinary aggregates can now
+include preview ages. Keep the existing fields and summary arithmetic, use
+`version_source: "fresh_resolution_preview"` for recovered rows, and disclose
+preview participation in affected summaries and the same resolver context.
+Keep exact and explicit-snapshot attribution unchanged. Do not duplicate
+aggregates or expose a raw resolver report.
+
+Before implementation approval, commission only a focused, offline
+source/destination feasibility check on the named venv. Use controlled input
+and independent effect observation on the actual supported launch path.
+Exercise an off-policy redirect and a separate transitive remote URL before
+DNS or contact, and a transitive local candidate before open or execution.
+Verify that an allowed hostname only connects to a checked public address
+and sends the request after TLS verification, using offline observations of
+those decisions. Demonstrate refusal before launch when either control is
+unavailable. A mock report or after-the-fact filter is insufficient. The old
+general containment experiments are outside this gate.
+
+When implementing under a separate grant, use offline fixture reports and
+mocked registry dates to verify recovery from a zero-measured Python scan,
+unchanged direct count, no transitive age lookup, visible preview labels in
+human and JSON output, the user-facing disclosure, and a true zero comparison. Exercise exact pins,
+explicit snapshots, static-only, existing measurements and registry-only
+failure as no-launch cases. Check that refusal, timeout, malformed reports,
+missing comparisons and no boundary preserve the original findings, with
+no false zero. No fixed coverage or numeric total from the metrics demo is
+required.
