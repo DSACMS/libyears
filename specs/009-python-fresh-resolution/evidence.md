@@ -611,3 +611,57 @@ a maintained, supported mechanism for both preventive controls on the same
 launch path, followed by the existing focused offline witnesses if separately
 authorized. Until then the contract retains static findings and declines
 before launch. Pinned pip, RAM-disk and general containment work remain closed.
+
+## Run 009-0016 — uv trust decision
+
+**DEFER.** The proposed relaxation was presented for explicit approval. No
+approval was received before closeout. The approved preventive policy stays
+in force and the ordinary scan preserves its static findings. No stock uv
+launch or validation is queued. Resume policy review only on explicit
+acceptance of both effects below, or reconsider the feature on evidence of
+a maintained candidate that prevents both effects under the existing policy.
+
+### Proposed supported launch
+
+Keep one ordinary static-first scan. Try the preview only for an eligible
+Python source with zero measurements because exact versions are missing.
+Exact pins, explicit `--resolved` inputs and static-only mode take precedence.
+Use `uv pip compile` with a separately provisioned, qualified executable
+and explicit existing interpreter and platform. Pass only generated named
+requirements. Exclude the checkout and target configuration, direct URLs,
+paths, VCS, editables, includes, constraints, overrides, alternate indexes
+and find-links. Use private scratch, an allowlisted environment, `--no-config`,
+`--no-sources`, `--no-python-downloads`, no proxies or TLS exceptions, and
+empty credential state including an explicit empty netrc and uv credential
+directory. Disable keyring. Configure only `https://pypi.org/simple/` as the
+index. `--only-binary :all:` with no shared cache and no editable inputs
+avoids source builds on this path. Compile selects versions without installing
+packages. Keep one timed attempt and clean up the scratch files.
+
+### What the proposed trust would cover
+
+| Route | Preventive control, remaining effect and evidence after the run |
+| --- | --- |
+| Index and dependency sources | A fixed index, scrubbed environment and generated input prevent configured alternate sources. uv's documented rule refuses unadmitted direct dependency URLs from registry dependency metadata. Neither control governs the artifact links supplied by the index itself. A PEP 751 lock can establish recorded wheel origins for acceptance, with an optional index field. |
+| Artifact links and redirects | Normal certificate and hostname verification applies to HTTPS requests. The supported launch has no pre-contact restriction to the two approved hosts, HTTPS or the default port, and no checked-public-address binding. If an artifact link or redirect leads elsewhere, uv may resolve a different host, dial another port or a private or loopback address, or send an HTTP request. A request can disclose package names and URL data to the contacted endpoint. The lock can surface a nonpublic recorded link but does not record every destination or redirect. |
+| Registry wheel metadata | Generated input excludes user-supplied local paths. uv 0.13.13's registry wheel metadata path can open a wheel from an index-supplied `file:` URL with the scan user's filesystem permissions. The documented CLI offers no pre-open guard for this path. A recorded local origin can be refused after compile. Source inspection identified the branch. The tagged request builder uses the wheel file location directly when no proxy-index route is configured. No such file access from PyPI was observed. |
+
+Accepting ordinary PyPI delivery alone leaves both the redirect/address gap
+and the possible local wheel metadata read. Taking the supported uv path
+would require trusting uv and PyPI-supplied artifact links and delivery to
+avoid both unwanted requests and unwanted file reads. That explicitly gives
+up Libyears' prevention guarantee for those resolver effects. It would grant
+no alternate input sources or credentials. Libyears' own registry requests
+would retain their existing disclosure and destination policy.
+
+After a successful compile, require a bounded fresh `pylock.toml` with
+unambiguous compatible pins and attributable public wheel origins. Discard
+missing, malformed, conflicting or off-policy selections. The lock is
+selection evidence and cannot attest to the requests or files used en route.
+Use only direct pins in the existing measurement path. Label recovered ages
+**Fresh resolution preview** and disclose what uv would select for the
+stated interpreter and platform. Keep static findings on failure.
+
+[Prior uv evidence](#run-009-0015--uv-resolver-alternative)
+· [Tagged registry request builder](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client/registry_wheel_request.rs)
+· [Tagged local wheel metadata read](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client.rs#L1095-L1110)
