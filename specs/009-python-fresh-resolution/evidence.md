@@ -301,3 +301,100 @@ at 512 MiB across all scratch writers and complete the remaining P5 source,
 destination, filesystem, process, resource and cleanup checks. No device or
 mount was created, no witness or resolver ran, and the specification and plan
 remain as reviewed. No alternate OS was needed for candidate selection.
+
+## Run 009-0009 — Static-first preview proposal
+
+**Proposed replacement, pending human acceptance.** The approved
+[specification](spec.md) still governs. By human direction the RAM-disk
+witness is off the queue. The candidate, probe results and
+[architecture findings](plan.md#p2--evidence-actually-obtained) remain history.
+The motivating scan measured 0 of 7 direct Python declarations. A wheel-only
+pip dry run supplied versions that made 7 of 7 measurable through
+`--resolved`, with a displayed total of 1.17 libyears and no reported target
+dependency installation. These observations establish the use case.
+
+### Proposed behavior
+
+- Scan ordinary declarations statically first. An explicit `--resolved FILE`
+  settles the whole Python source's evidence path. Otherwise keep exact pins.
+  When a supported declaration still needs a version and the user has enabled
+  resolution for that trusted project and declaration file, try one joint
+  resolution including the exact pins. Keep the existing narrow named-input
+  subset. Decline directives, includes, paths, URLs and unsupported declarations
+  before launch. Reuse project-scoped enablement and revocation outside the
+  checkout and `--no-python-resolution` as the per-scan override. Static-only
+  scans can still make the existing registry metadata requests.
+- Use one explicitly provisioned, trusted resolver venv outside the checkout.
+  The existing CPython 3.11.0 / pip 25.3 venv is report-format-1 evidence for
+  the first candidate. Provisioning or upgrading it is a separate action.
+  Launch pip once outside the checkout in a private temporary working directory
+  with only generated requirements and a minimal environment. Request
+  `--dry-run`, `--ignore-installed`, wheels only, no cache, no prompts and a
+  report. Set public PyPI as the sole configured index with normal TLS
+  verification and no ambient pip configuration, extra indexes, credentials
+  or proxy settings deliberately supplied. The scan asks pip to resolve and
+  download wheels or metadata without installing target packages. Give the
+  child a 120-second wall timeout. On failure or cancellation, stop and reap
+  the child, discard the proposal and clean up owned scratch. If cleanup
+  fails, report it without accepting preview evidence.
+- Accept only a bounded, complete supported wheel report with valid public
+  origins and one consistent selection per admitted root, preserving exact
+  pins. Reject direct-URL or unexpected-source evidence, malformed reports
+  and changed input. Missing tooling, a failed or timed-out run or a rejected report
+  preserves static measurements, declared population and a short reason.
+  Label rows and totals that use a preview **Fresh resolution preview** and
+  show the resolver Python, platform and pip version. This is what that
+  environment would select at scan time. Declarations still define the
+  direct count. Transitives inform resolution, and installed/deployed evidence
+  and metric arithmetic keep their existing meanings. Reuse the existing
+  version-source field. Use a new JSON schema version only for the material
+  change that ordinary aggregates can include preview versions. Mark affected
+  aggregates and rows, with a small sanitized status/context entry and no
+  duplicate totals or raw pip diagnostics.
+
+### Trust and the human decision
+
+Enabling trusts the project maintainers, the disclosure suitability of its
+names and constraints, the provisioned Python/pip, and the package metadata
+pip consumes. The venv separates Python packages. Pip still executes with the
+caller's OS permissions. Temporary paths and wheel-only dry-run flags are
+operating settings. Pip's handling of transitive URLs, local paths, redirects
+and source metadata can reach other effects, including build hooks. Report
+validation happens after those effects. The proposal drops the old preventive
+source, no-build/code-execution, filesystem, credential-access and process-tree
+guarantees, the hard 512 MiB scratch cap, the hard transfer, request, CPU,
+memory and diagnostic-stream caps, and the whole-tree shutdown and cleanup
+deadline. Failures still preserve the static result.
+[pip 25.3 install](https://github.com/pypa/pip/blob/25.3/docs/html/cli/pip_install.rst)
+· [Python venv](https://docs.python.org/3.11/library/venv.html)
+· [Prior redirect and source findings](plan.md#e1--redirect-admission-must-occur-below-request)
+
+The existing opt-in covers direct and transitive names and constraints sent to
+public PyPI, with public artifact access under S4. An explicit index selects
+where pip starts. It cannot guarantee that redirects or transitive metadata
+only lead to PyPI before a request is sent. Choose one:
+
+1. **Keep PyPI-only disclosure.** Enable automatic previews only with a
+   separately established preventive boundary limiting pip to verified HTTPS
+   on the approved public PyPI and artifact destinations. Without that
+   boundary, scan statically and keep `--resolved` available.
+2. **Authorize the simpler pip subprocess.** Explicitly accept that pip may
+   contact other destinations reachable by the caller, including private or
+   local ones, and disclose names, constraints or other request data while
+   following links or redirects. Require a new, clearly named project-scoped
+   opt-in. Existing PyPI-only consent cannot enable it. The configured index
+   stays public PyPI and off-policy reports still fail evidence acceptance.
+
+Until the human chooses, the PyPI-only restriction remains in force.
+
+### Minimum verification after approval
+
+Use offline report and subprocess fixtures to check that consent, static-only
+and explicit snapshots gate launch; a mixed pin/missing-version report labels
+only the preview rows and affected totals while keeping the declared count;
+and unavailable pip, timeout, an invalid report and cleanup failure preserve
+static results. Test the chosen network promise before activation. With a
+separate grant, run one accepted ordinary scan on the motivating project and
+compare its direct population, useful measured coverage and evidence labels
+with the static scan. The historical 7 of 7 and 1.17 are context for that
+comparison.
