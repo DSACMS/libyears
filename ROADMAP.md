@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Python fresh-resolution fallback](#25-python-fresh-resolution-fallback) | SELECTED (Feature 009 specification) | Python preview / explicit disclosure | Bounded specification and review |
+| [Explicit Python fresh-resolution preview](#25-explicit-python-fresh-resolution-preview) | SELECTED (Feature 009) | Maintainer-run pip and the existing snapshot interface | Documentation and offline report conversion |
 
 ### 3. Project-root discovery/listing
 
@@ -1306,48 +1306,28 @@ auto-discovery, retained certificate identity/material, or a new environment/con
 route without human authority. Existing Python defaults differ from Maven's isolated
 trust policy; documentation does not unify those policies. No helper implemented.
 
-### 25. Python fresh-resolution fallback
+### 25. Explicit Python fresh-resolution preview
 
-**State:** SELECTED on2026-12-07; specification reviewed. The later009-0002 grant
-authorizes a bounded technical planning/architecture-review pass. Its
-[feasibility disposition](specs/009-python-fresh-resolution/plan.md) is
-**ARCHITECTURE BLOCKED**: no complete supported pip source/effect/resource boundary
-is substantiated. Implementation and new live resolution remain unauthorized.
+**State.** Selected in run 009-0010. A maintainer can run a wheel-only pip
+dry run externally for a trusted project, convert its report to pins, and
+pass those pins through `--resolved`. Ordinary scans retain static version
+discovery, the existing registry disclosure policy and the direct declaration
+population. The workflow labels the result **Fresh resolution preview**.
 
-Run 009-0003 stopped at the offline experiment's prerequisite. The current
-macOS arm64 / CPython 3.11.0 installation has pip 22.3, whose serializer emits
-report format 0. The next gate requires a named, already installed interpreter
-and pip pair on a native OS that supports report format 1, followed by the
-offline controls in [plan P5](specs/009-python-fresh-resolution/plan.md#p5--exact-open-question-and-smallest-resolving-experiment).
+**Evidence.** The retained metrics demo showed 0 of 7 measured from repository
+files and 7 of 7 with supplied preview pins, with 1.17 displayed libyears.
+These are historical observations. The preview describes a proposed fresh
+environment.
 
-**Opportunity:** An ordinary scan of an unpinned Python checkout can show an
-inspectable fresh-resolution age preview, while declarations retain direct scope.
-**Evidence:** Human-supplied metrics demo and retained local capture show0/7
-ordinary versus7/7 after an explicit wheel-only pip dry-run snapshot, displayed1.17
-libyears. These are historical observations, not fixed acceptance expectations or
-installed/deployed claims. Relevant history supports a new capability rather than
-regression of earlier automatic resolution.
+**Next gate.** Separately authorize shipping the maintainer guide and the
+standalone offline report converter, with a synthetic check through
+`--resolved`. Automatic resolver execution is deferred. The P5 containment
+work is closed for this slice, including the dequeued RAM-disk proposal.
 
-**Human decision:** Require explicit project-scoped acceptance for disclosure of
-direct and resolver-discovered transitive names to public PyPI. Thereafter attempt
-the eligible fallback automatically. Without acceptance retain static results and
-explain enablement; always provide a static-only override. Preserve exact pins,
-explicit snapshots, direct counts and independent ecosystems. No source builds,
-installation, target code execution, private endpoints or unbounded resolution.
-
-**Success signal:** Reviewed contract and later separately authorized ordinary
-real-checkout validation with visible preview basis, coverage and remaining gaps.
-**Stop condition:** Missing disclosure authority or preventive execution/transport
-controls; an always-declining implementation is not evidence of useful completion.
-**References:** [Specification](specs/009-python-fresh-resolution/spec.md),
-[evidence and regression classification](specs/009-python-fresh-resolution/evidence.md),
-[review disposition](specs/009-python-fresh-resolution/reviews.md).
-
-**Next gate:** Separately authorize the plan's narrow offline containment spike
-on one named existing report1-capable pip/native-OS configuration, then fresh
-architecture review. Redirect-only and helper-level probes do not establish a
-supported resolver. No always-declining implementation, weakened spec, task graph,
-target access or resumed SBOM exploration is selected.
+[Specification and workflow draft](specs/009-python-fresh-resolution/spec.md)
+· [Planning disposition](specs/009-python-fresh-resolution/plan.md)
+· [Historical evidence](specs/009-python-fresh-resolution/evidence.md)
+· [Review record](specs/009-python-fresh-resolution/reviews.md)
 
 ## How Opportunities Move
 

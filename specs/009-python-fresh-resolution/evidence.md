@@ -398,3 +398,12 @@ separate grant, run one accepted ordinary scan on the motivating project and
 compare its direct population, useful measured coverage and evidence labels
 with the static scan. The historical 7 of 7 and 1.17 are context for that
 comparison.
+
+## Run 009-0010 — Explicit preview selected
+
+The human selected a maintainer-run dry run, offline conversion and explicit
+`--resolved` workflow. Ordinary scans stay static with respect to version
+resolution. Libyears retains its existing disclosure policy and receives no
+broader consent. This supersedes the automatic proposal above. P5 containment
+work is closed for this slice. The earlier probes and RAM-disk proposal remain
+historical evidence. See the [replacement specification](spec.md).

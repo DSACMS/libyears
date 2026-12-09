@@ -1,9 +1,25 @@
-# Feature 009 — Architecture feasibility disposition
+# Feature 009 — Planning disposition
+
+## Current disposition — explicit preview
+
+Run 009-0010 selects the [explicit preview workflow](spec.md). The next
+shipping slice is user documentation and a standalone offline converter,
+with a synthetic check through the existing `--resolved` path. There is no
+resolver integration, schema migration or runtime provisioning in this slice.
+Shipping requires separate execution authority.
+
+P5 containment work is **closed for this slice**. The RAM-disk experiment is
+off the queue. The earlier architecture work below and the prior automatic
+specification at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47` remain historical
+evidence. Reopening automatic execution would require a new explicit
+product decision and authorization.
+
+## Historical architecture feasibility disposition
 
 ## P0 — Disposition and authority
 
 **ARCHITECTURE BLOCKED. No implementation-ready plan or supported resolver
-configuration is established.** The approved [specification](spec.md) was
+configuration was established for automatic execution.** The specification was
 unchanged during the original feasibility pass. Run 009-0007 revises the
 scratch contract and updates the open P5 gate below.
 The reason is missing evidence for a combined preventive boundary around pip,
@@ -204,6 +220,9 @@ work. Preserve these exact next design obligations instead:
 | S6 integration | Add the separate resolver adapter/result to Python orchestration; preserve sibling source results. Use shared typed facts for visible ordinary preview/mixed aggregate labels and schema4 JSON. No source-population inflation or duplicate totals. |
 
 ## P5 — Exact open question and smallest resolving experiment
+
+**Historical.** This experiment belonged to the superseded automatic workflow.
+Run 009-0010 closes it for the explicit preview.
 
 **Open question:** On one explicitly identified, already available pip release
 supporting report1 and one native OS, can a closed trusted launcher mediate every

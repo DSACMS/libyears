@@ -214,7 +214,7 @@ interpreter. Read-only distribution metadata identified pip 22.3. Read-only
 inspection of its installed `pip/_internal/models/installation_report.py`
 (SHA-256 `69dd5aaeab71ad2141bd69e6ea646a986d761cb577a5965c65c1eb9531488aa5`)
 showed `InstallationReport.to_dict()` emitting the literal version string `"0"`.
-[S5](spec.md#s5--report-and-selection-acceptance) requires `"1"`. The prior
+S5 of the then-current specification (retained at `c9dc5d2`) requires `"1"`. The prior
 pip 25.3 source comparison identifies no installed alternate. The experiment
 stopped at this prerequisite under the grant.
 
@@ -382,3 +382,61 @@ authorization for the [P5 offline containment work](plan.md#p5--exact-open-quest
 Demonstrate the cap and the remaining preventive controls before a separately
 granted offline wheel graph. Feasibility evidence then returns to technical
 planning and fresh independent architecture review.
+
+## Run 009-0010 — Explicit preview contract and maintainer workflow
+
+The human selected external maintainer-run pip and the existing `--resolved`
+interface. Automatic execution is deferred. Libyears retains its current
+disclosure policy. P5 containment and the RAM-disk experiment are closed for
+this slice. The prior specification is available at the starting commit
+`c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`. The plan and evidence retain the
+earlier findings.
+
+### Initial independent focused review — COMPLETE / REVISE
+
+A fresh read-only non-author context verified the frozen specification
+(SHA-256 `2e22863538f00087f4c9f7db807a8b1b9cbf5dea743a8dac1d26b3cfa7d3b28f`)
+and the unchanged collateral digests recorded below. It found three items:
+
+- The Python-only CLI omits the snapshot labels described in the first draft.
+  Use the example's heading and verify row attribution through schema 3 JSON.
+- Clarify what external pip can access or invoke before report validation, and
+  distinguish that action from Libyears' existing public-PyPI date lookups.
+- Specify the report fields, output-safe tokens and wheel evidence for the
+  converter. Add offline cases for duplicate identities and refusal of a bad
+  entry after a valid one without emitting partial pins.
+
+The parent reproduced the first finding through the actual Python-only CLI
+with mocked PyPI and verified the other findings against the retained
+source-handling evidence and snapshot parser. The correction keeps the
+preview heading in the example, makes consent and attribution precise, and
+defines the small converter and its no-partial-output witness.
+
+### Fresh focused verification — COMPLETE / APPROVE
+
+A second fresh read-only non-author context matched the corrected freeze,
+verified closure of all three findings and reported no material issue.
+Both review contexts requested no parent history and no model or effort
+overrides. Actual reviewer model, effort and resource telemetry were unavailable.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `fcab8af066c4b1927dd55b720f0a72b82776ed0526b652986a3fe55bf951683e` |
+| plan.md | `20d953c85de86ce46a1579ccd8719eae81bc171673e66db3478fd3d39f821deb` |
+| evidence.md | `e951708d6edda1adaaba9b8ede68b8930d65e3bb84aa5b2401e42f66c7247013` |
+| ROADMAP.md | `7b0ee6e25e3f281cbf7559909d40bad42a5f0fd7eb2b9dfded7e0e49cacabf6d` |
+
+The synthetic check reused the historical demo's conversion code, the current
+`--resolved` CLI and mocked PyPI dates. It observed two direct measurements
+with no transitive lookup, both existing JSON attribution values, and the
+exact-pin conflict with an independent row preserved. An unsupported report
+version produced no pins. Ordinary and verbose Python-only output omit the
+row-source label. The workflow's shell example passed syntax checking.
+Fifty-eight existing CLI, snapshot, scan and handoff tests passed. These checks
+exercise existing behavior. The proposed converter and its shipping checks
+remain future work.
+
+**Disposition.** The explicit contract and workflow draft are reviewed.
+Next gate is separate authority to ship the maintainer documentation and the
+standalone offline converter, with the specified synthetic check. Automatic
+pip execution and P5 containment are out of scope for that slice.
