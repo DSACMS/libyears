@@ -525,3 +525,89 @@ preview snapshot. Those versions describe the selections in that preview
 environment. `--resolved` continues to accept supplied version evidence.
 The pinned proof is off the queue, with no converter workflow selected.
 See the [DEFER disposition and reopen criteria](plan.md#current-disposition--static-first-automatic-preview).
+
+## Run 009-0015 — uv resolver alternative
+
+**No maintainable path found under the approved policy.** uv simplifies version
+selection and rejects unadmitted direct dependency URLs from registry metadata.
+Its supported CLI leaves the preventive destination and artifact-source boundary
+unestablished. Feature 009 remains **DEFER**. The one-command, static-first
+goal and existing `--resolved` fallback remain as specified.
+
+Astral's current release reference resolved to **uv 0.13.13**. The checkout's
+PATH had no `uv` executable, so no local version, resolver or fixture run was
+available. This disposition is based on official documentation and tagged
+source. [Release 0.13.13](https://github.com/astral-sh/uv/releases/tag/0.13.13)
+
+### Shortest supported resolve workflow
+
+- `uv pip compile` can read generated named requirements from stdin and
+  resolve transitives without installing into the target. A proposed launch
+  would use private scratch, `--no-config`, `--no-sources`, a clean environment,
+  and only `--default-index https://pypi.org/simple/`. Exclude project files,
+  includes, constraints, overrides, direct references, additional indexes
+  and find-links at admission and launch. Configuration flags alone leave
+  environment-controlled settings and credential lookup in play. A qualified
+  launch would isolate the documented `NETRC` and uv credential locations,
+  keep keyring disabled and omit proxy, auth and alternate-source settings.
+  [Compile options](https://docs.astral.sh/uv/reference/cli/#uv-pip-compile)
+  · [Configuration discovery](https://docs.astral.sh/uv/configuration/files/)
+  · [HTTP credentials](https://docs.astral.sh/uv/concepts/authentication/http/)
+- Select an existing trusted interpreter with `--python`, record its version
+  and the chosen `--python-platform` (including macOS deployment target where
+  applicable), and disable Python downloads. Use a platform-specific
+  `--only-binary :all:` compile and `--no-cache`. The wheel policy is useful
+  for generated named inputs. uv documents cached-wheel reuse and editable
+  builds as caveats to the flag, so fresh scratch and excluding editable and
+  other non-registry inputs matter. A timeout and cleanup remain Libyears'
+  responsibility. [Compile options](https://docs.astral.sh/uv/reference/cli/#uv-pip-compile)
+  · [Targeted resolution](https://docs.astral.sh/uv/concepts/resolution/)
+- A fresh scratch `--format pylock.toml` result offers PEP 751 package names,
+  versions and recorded wheel URLs. It can list multiple artifacts and the
+  index field is optional. Admit only supported, unambiguous normalized
+  pins with sufficiently attributable public wheel evidence; decline
+  missing, conflicting or nonpublic evidence. Direct declarations still
+  control which rows count. Plain requirements and index annotations alone
+  leave artifact origin unexpressed. Neither format records all contacts or
+  establishes which wheel metadata was actually used. The current approved
+  pip/report-1 contract would need a separate resolver/output amendment if
+  uv later cleared the preventive boundary.
+  [uv lockfile output](https://docs.astral.sh/uv/pip/compile/#locking-environments)
+  · [PEP 751 file format](https://packaging.python.org/en/latest/specifications/pylock-toml/)
+
+### Decisive boundary
+
+Astral documents refusal of direct URL dependencies introduced by registry
+packages when the URL has no allowed input provenance. The tagged resolver
+applies dependency-source admission before issuing the selected dependency's
+metadata request. An explicitly supplied URL, path, workspace source,
+constraint or override changes that scope and must stay excluded. Artifact
+URLs carried by an index are a different input. The Simple API supports
+links outside an index origin. The tagged registry wheel metadata path
+also has a local-file branch for registry candidates. This is source
+evidence of a separate path, without an observed file open from PyPI.
+[Transitive URL policy](https://docs.astral.sh/uv/pip/compatibility/#transitive-url-dependencies)
+· [Tagged resolver](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-resolver/src/resolver/mod.rs#L3379-L3404)
+· [Simple API](https://packaging.python.org/en/latest/specifications/simple-repository-api/#project-detail)
+· [Registry wheel metadata](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client.rs#L1003-L1030)
+
+The tagged registry client follows redirects by re-entering middleware. The
+redirect handler validates the HTTP URL and strips sensitive cross-origin
+headers. It accepts HTTP or HTTPS redirect targets without the required
+two-host/default-port restriction. No supported compile option or environment
+setting was found that limits every destination before DNS, binds the dial
+to a checked public address and preserves verified hostname TLS. TLS trust,
+index selection, proxy-index rewriting and post-run artifact checks address
+different parts of the workflow. Offline mode disables fresh network access.
+[Registry client](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client.rs#L80-L90)
+· [Redirect loop](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/base_client.rs#L859-L886)
+· [Redirect target checks](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/base_client.rs#L943-L1025)
+· [Index settings](https://docs.astral.sh/uv/configuration/indexes/)
+· [Environment settings](https://docs.astral.sh/uv/reference/environment/)
+
+Trusting PyPI's normal artifact hosting alone would leave redirect, public
+address and local-artifact admission gaps. The next qualifying evidence is
+a maintained, supported mechanism for both preventive controls on the same
+launch path, followed by the existing focused offline witnesses if separately
+authorized. Until then the contract retains static findings and declines
+before launch. Pinned pip, RAM-disk and general containment work remain closed.
