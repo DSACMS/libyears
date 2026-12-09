@@ -9,23 +9,142 @@ report-format-1 evidence are the starting configuration. Internal pins reuse
 the existing snapshot measurement path. The standalone converter and manual
 handoff are retired as the shipping plan. Explicit `--resolved` remains.
 
-**Implementation gate remains blocked.** The
-[009-0012 offline check](evidence.md#run-009-0012--offline-source-and-destination-feasibility)
-observed the intended refusals on the pinned resolver path through injected
-transport. It left address binding and verified TLS in the real connector,
-and pre-preparation admission for finder-created candidates, unproved.
-The next decision is whether to authorize design and offline verification of
-one version-pinned adapter and candidate gate for this launch path. The
-offline check must also observe no pip invocation when either control is
-unavailable, with one case per missing control. A passing check returns to
-technical planning and review before implementation. No mechanism is selected
-here.
+**Blocked on a product decision.** The
+[009-0013 design](#run-009-0013--pinned-worker-design) puts the controls in
+one worker. Its coverage depends on several private pip and vendored
+transport interfaces. Decide whether to own that exact-version integration
+and its upgrade checks. Until then, the automatic attempt declines before
+launch and retains static findings. The approved specification still governs.
 
 The old P5 general containment and RAM-disk work remain closed. The prior
 automatic specification remains at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`.
 The explicit preview contract and planning disposition remain at
 `0d8f04e0287b249392116e0e7f9041cf44664af5`. Earlier architecture records below
 are historical.
+
+## Run 009-0013 — Pinned worker design
+
+**Scope.** One trusted worker on the existing CPython 3.11.0 / pip 25.3
+venv. Select a Libyears-owned subclass of pip's private `InstallCommand`
+directly with fixed dry-run options and admitted named roots from private
+scratch. The worker supplies its session and resolver through
+`_build_session` and `make_resolver`. A normal pip executable invocation
+cannot substitute for this command. Keep the [009-0012 harness results](evidence.md#run-009-0012--offline-source-and-destination-feasibility)
+as call-order evidence. The new probe checks only the vendored pool and TLS
+composition seam. The following design has no integrated enforcement proof.
+
+### Destination and real connection
+
+- Provide one HTTPS adapter on the owned `PipSession` and remove the default
+  HTTP, HTTPS and file adapters. Leave no alternate mounts, proxy manager,
+  ambient authentication, extra indexes, version check or fallback session.
+  Set Requests' `trust_env` false and replace pip's `MultiDomainBasicAuth`
+  with an inert handler before any request preparation. pip's handler can
+  consult netrc independently of `trust_env`. Keep Requests' response
+  streaming. The adapter's `send` checks scheme, hostname, port and exact
+  URL admission before asking for a pool. The owned worker registers only
+  Simple index URLs derived from admitted named requirements and exact
+  wheel URLs and derived metadata sidecars admitted by the candidate gate.
+  The adapter refuses proxies, tunnels, unverified TLS, credentials and
+  unexpected protocol settings.
+- For this design, refuse redirects before returning their responses to
+  Requests, even when the Location names an approved host. Pinned Requests
+  copies prepared requests without arbitrary role state. A blanket refusal
+  avoids depending on that copy or inferring authority from a Location.
+  The offline proof must exercise both foreign-host and approved-host
+  wrong-role redirects and verify no second request. Practical yield would
+  need to be established with this restriction.
+- A policy refusal marks the worker permanently refused and raises a
+  distinct terminal error through the command boundary. Every remaining
+  guarded operation stops on that state, and the worker discards any report.
+  An ordinary connection or TLS exception is insufficient for policy refusal
+  because pip can skip a failed source and continue. Verify the terminal
+  refusal with a fixture where another candidate could otherwise succeed.
+- Use Requests' vendored `HTTPAdapter.init_poolmanager` to assign a per-manager
+  urllib3 `HTTPSConnectionPool.ConnectionCls`. In the owned connection class,
+  replace only the private `_new_conn` dial. Resolve the approved host at
+  port 443, classify the answers, choose a checked public address, and pass
+  its numeric socket address directly to the dial with no second hostname
+  lookup. Keep the URL and the connection's HTTP/TLS identity as the approved
+  hostname. The inherited HTTPS `connect` performs certificate and hostname
+  verification and uses that hostname for TLS SNI. Fail closed on bad
+  verification or unavailable approved trust and send no request. Pool reuse
+  stays within that hostname and verified policy. Reject fallback to the
+  default connector.
+- Reuse the check-and-dial pattern from
+  [Maven's owned connection](../../libyears/maven_http.py), independently of
+  its fixed host, response framing and registry policy. Use the existing
+  verified trust selection where it fits. The JSON registry transport is
+  purpose-built and cannot stand in for pip's streaming adapter.
+
+### Source admission
+
+One policy covers two different inputs: a dependency declaration must be a
+named requirement without a URL, and a finder-selected artifact must be an
+admitted wheel link from the fixed public index. Keep pip's own handling of
+named transitive constraints and compatibility. A policy refusal aborts the
+attempt, before candidate construction can lead to fetch, file access or a
+build.
+
+| Path in the pinned implementation | Required interception and reasoning |
+| --- | --- |
+| Generated roots | Admit and normalize them before invoking pip. Give the worker a fixed input with no directives, direct URLs, constraints files or arbitrary CLI options. The existing declaration and snapshot checks remain outside pip. |
+| Transitive metadata | In the command's resolver construction, supply a checked requirement-construction callback to `resolvelib.Resolver`. `Resolver` passes it into its private `Factory`; `Factory.make_requirements_from_spec` uses it before constructing an install requirement. Parse the requirement with the pinned parser and refuse direct URLs before pip's normal constructor runs. |
+| Finder results | Wire the same source policy to the owned factory's private `_make_base_candidate_from_link`, before it constructs a `LinkCandidate` or `EditableCandidate`. `PackageFinder` returns links and the factory's `_iter_found_candidates` sends selected links through `_make_candidate_from_link` to this common method. The tested metadata hook from 009-0012 never sees that route. Refuse local, direct-reference, editable, non-wheel and off-policy candidate links before preparation. |
+| Rewrites and alternate preparation | Pass no wheel cache to the resolver. `LinkCandidate` otherwise may replace an admitted origin with a local cache link before preparation. Use a fixed remote index and no find-links, ambient config, constraints, installed candidates, legacy resolver, build or helper routes. Keep the prepared artifact/metadata requests on the owned session. Review these route exclusions on the exact command; an unaccounted path fails the design. |
+
+The finder can inspect normal index listings without making every listed
+sdist a candidate to prepare. Keep its normal wheel eligibility filtering.
+The admission gate covers selected candidate links before effects and protects
+preparation even when an HTTP-only guard would never see the source. The
+finished format-1 report still undergoes its separate validation. Reuse the
+existing Libyears snapshot name and compatibility checks for admitted direct
+pins after cleanup.
+
+### Prelaunch refusal and decisive proof
+
+Before any pip launch, the parent validates the supported pair and its pinned
+integration manifest without importing pip. The manifest must cover the
+trusted launcher, effective fixed options, connector and source bindings,
+and the installed bytes and runtime expected for those bindings. An
+unknown or incompatible manifest entry fails closed. At worker entry verify
+that those exact bindings are installed before calling the pinned
+`InstallCommand`; never fall back to stock pip.
+
+| Offline case | Independent observation |
+| --- | --- |
+| Adapter absent, then adapter incompatible | With the source gate present, a spawn observer records no resolver-worker invocation and no pip entry; the same static rows and counts render with `resolver_boundary_unavailable`. |
+| Candidate gate absent, then candidate gate incompatible | With the adapter present, the same spawn and output observations hold. Vary the candidate gate separately from the adapter. |
+| Both controls available in a qualified launch | Start with one named root and wheel transitive. Observe no next request or destination DNS for a foreign or wrong-role approved-host redirect. Witness a checked numeric dial and matched hostname and trust before HTTP. Exercise a bad DNS answer and a TLS mismatch and observe refusal before the respective dial or request. Independently observe no open, download or helper for a refused finder link or transitive local or remote direct reference. Observe no credential lookup during preparation and no usable report after a refusal when an alternative candidate could otherwise succeed. Check dry-run report acceptance and unchanged direct scope on the positive case. |
+
+The positive connection boundary can be checked offline with controlled DNS
+answers, an independent numeric dial observer and local test TLS material for
+matching, wrong-name and untrusted certificates. A simulation can show call
+order and the TLS arguments. It cannot demonstrate peer verification or
+route coverage on a real adapter. The [009-0013 connector witness](evidence.md#run-009-0013--pinned-worker-design-evidence)
+started no resolver and exercised neither prelaunch case.
+
+### Maintenance decision
+
+This avoids process-wide monkey patches by keeping bindings instance-local,
+but still owns private interfaces across three components: pip's injectable
+command/resolver and two source-ingress paths, vendored Requests' adapter and
+redirect behavior, and vendored urllib3's pool and dial internals. No supported
+pip plugin hooks bind this composition. Matching `pip --version` alone cannot
+establish it. A maintainer must bind and inspect the relevant module bytes,
+method signatures and call ordering, fixed option effects, resolver/finder
+routing, cache substitutions and alternate sessions, the vendored trust and
+pool behavior, and the Python/TLS runtime. A pin change requires repeating
+this source and effect review and the bounded offline proof before enabling
+the new pin. The retained source hashes identify inspected files only.
+
+**Decision required.** Accept ongoing ownership of that pinned integration
+and separately authorize only its focused offline proof, or keep automatic
+resolution deferred and retain the existing static and explicit snapshot
+workflow. Do not relax the approved source or destination policy. A passing
+proof returns to technical planning and review. Production implementation
+requires separate authority. General P5 containment and RAM-disk work remain
+closed.
 
 ## Historical architecture feasibility disposition
 

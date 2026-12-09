@@ -475,3 +475,37 @@ that pip is never invoked when either control is unavailable, with one case
 per missing control. Otherwise keep the automatic fallback
 blocked and preserve static findings as specified. General containment and
 the RAM-disk work remain closed.
+
+## Run 009-0013 — Pinned worker design evidence
+
+The dedicated CPython 3.11.0 / pip 25.3 venv, platform, interpreter prefix
+and executable, installed pip location, serializer digest and format-1
+serialization matched the retained setup receipt
+(SHA-256 `7da319139daf6e9f53bcb05dd315f112495544e34f4ca76ec2033ccb8e3e8bf8`).
+The venv was used read-only in isolated, no-bytecode mode. The local handoff
+retains the witness, its JSON capture and hashes of 18 inspected source files.
+
+Source inspection mapped the install command's session and resolver factory
+methods, pip's two source-ingress routes, and the vendored adapter and
+connection ordering. It confirmed that candidate construction consults the
+wheel cache before preparation, so an admission hook after construction
+would be too late for the proposed design. The [design](plan.md#run-009-0013--pinned-worker-design)
+disables the cache at the resolver handoff and gates selected finder links
+before the common candidate constructor.
+
+A focused offline witness created one vendored pool manager with a local
+`ConnectionCls` substitution. A separate manager retained its original
+class. The actual installed urllib3 HTTPS `connect` ran with a mock dial and
+TLS wrapper. The wrapper observed the original hostname, `pypi.org`, and
+`CERT_REQUIRED`. Installed hostname matching accepted a synthetic matching
+SAN and rejected a mismatched SAN. The first harness caught the wrong
+exception class for the mismatch. The corrected run caught the installed
+vendored exception and verified both outcomes. This is observed library
+control flow with simulated effects. It exercised no native socket, IP
+validation, TLS handshake, certificate chain or HTTP exchange.
+
+The earlier full synthetic resolver trials were not repeated. The production
+adapter, checked numeric dial, source gate and missing-control prelaunch
+checks remain proposed and unverified. The blocking product decision is
+whether to maintain the private interfaces and exact-pin upgrade review.
+The specification and two-host policy are unchanged.

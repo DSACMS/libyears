@@ -520,3 +520,49 @@ feasibility remains incomplete. Real connection address and TLS enforcement,
 finder candidate admission and the missing-control prelaunch witnesses are
 open. Thirteen existing handoff tests, local links, evidence hashes, ledger
 checks and whitespace passed. No live resolver or registry activity occurred.
+
+## Run 009-0013 — Pinned worker design
+
+### Initial focused review — COMPLETE / REVISE
+
+A fresh read-only non-author context confirmed the pinned source route,
+connector limits, exact-version maintenance burden and product stop. It
+matched the setup receipt, 18 inspected source hashes and both witness
+digests. The initial plan SHA-256 was
+`ff5cb1f5e5a2b7e11e4ee2a706488606c768758e5ec80cfba68be8319da164ff`.
+Three issues required correction:
+
+- Prepared request copies do not preserve arbitrary redirect role state.
+  Use exact request admission and refuse redirects before they can be followed,
+  including redirects to an approved host in the wrong role.
+- Pip can catch ordinary transport errors. Make any policy refusal terminal
+  and preserve an attempt-wide veto against further effects or report
+  acceptance. Exercise the refusal with an otherwise viable alternative.
+- Clearing Requests' environment trust does not disable pip's own
+  authentication lookup. Disable both before preparing requests.
+
+The parent confirmed the findings against the installed source. The bounded
+correction adds those requirements to the same design. It preserves the
+recorded connector witness and the blocked product decision.
+
+### Fresh focused verification — COMPLETE / APPROVE for the design record
+
+A fresh read-only non-author context matched the corrected freeze and
+confirmed all three corrections. No material issue remained in the
+recorded design or stopping decision. Both contexts requested no parent
+history or model or effort overrides. Actual reviewer model, effort and
+resource telemetry were unavailable.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| plan.md | `52bc37e26c2209ab7c9c64f2a8844584742ead91730d6248d61c3fd67ecd0de9` |
+| evidence.md | `f684c1956fca877a355d1dd7c16d3e497515d4dfa4c1f3b1e4a9d178b9da207e` |
+| spec.md (unchanged) | `e04859f3c2d323c5ab8ef3a74991a4dc2e791b775c0aec95c0d1d8dd43fb4138` |
+| ROADMAP.md | `697aac1923cc451ee5aa028fddf93ac8a713da2192cc5ed39c47b28843b69276` |
+
+Thirty-three existing Maven HTTP, snapshot and observation-handoff tests
+passed. The connector witness exercised actual installed library control
+flow with simulated dial and TLS inputs. It supplied no production proof.
+The design requires a human decision on exact-pin maintenance, followed by
+a separately authorized offline integrated proof if selected. There is no
+implementation, live resolution, venv change or publication.
