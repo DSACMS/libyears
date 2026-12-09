@@ -751,3 +751,66 @@ refused candidate's listing observable separately from its metadata
 request. Real sidecar availability remains an open question.
 [Simple Repository API](https://packaging.python.org/en/latest/specifications/simple-repository-api/)
 · [PEP 658](https://peps.python.org/pep-0658/)
+
+## Run 009-0018 — One public pandas metadata witness
+
+**Validated pandas 2.3.3. Feature 009 stays DEFER.** On the retained CPython
+3.11.0, macOS 26.7.3 arm64 environment, the public Simple API listed the
+non-yanked wheel `pandas-2.3.3-cp311-cp311-macosx_11_0_arm64.whl`.
+The historical metrics preview selected this version for the row that
+accounted for its displayed age gap. This check used that version as a
+witness. The wheel tag occurs in the retained interpreter's supported tags
+(`packaging` 25.0), and the listing's `Requires-Python: >=3.9` admits 3.11.0.
+
+At 2026-12-09T22:44:22Z the scratch reader made these two requests:
+
+| Request | Response | Representation bytes | Read cap |
+| --- | --- | ---: | ---: |
+| `pypi.org/simple/pandas/` | HTTP 200, Simple JSON media type, API 1.4 | 1,727,064 | 8 MiB |
+| Advertised wheel's `.metadata` on `files.pythonhosted.org` | HTTP 200, `application/octet-stream` | 91,215 | 256 KiB |
+
+The listing supplied the wheel URL, Python requirement and Core Metadata
+SHA-256
+`40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90`
+before the second request. The sidecar bytes matched that digest. Core
+Metadata 2.1 declared `Name: pandas`, `Version: 2.3.3` and
+`Requires-Python: >=3.9`. Name and version matched the parsed wheel identity,
+so the provider could use the exact candidate `pandas==2.3.3`. Among 85
+`Requires-Dist` fields, the base environment activated
+`numpy>=1.23.2; python_version == "3.11"`. Using that dependency in a
+resolver would require marker handling beyond the offline prototype.
+
+The reader admitted the fixed Simple URL and the selected artifact URL's
+derived sidecar by role before DNS. It used a direct numeric socket dial
+after checking all returned addresses as public, then verified certificate
+and hostname using the admitted hostname for SNI before sending HTTP.
+It reused Libyears' verified trust selector and Maven response framing.
+The local path refused non-200 status lines, redirects, duplicate or
+unsupported body framing and non-identity content encoding. It set a
+12-second socket timeout and a 35-second wall timer for the scratch attempt.
+It offered no proxy, authentication, retry, alternate artifact or archive route.
+
+Both host lookups returned four acceptable addresses. Both dials used a
+checked IPv4 answer, matched the connected peer to that answer and completed
+hostname-verified TLS 1.3. The shared selector used the existing pip-bundled
+CA fallback. Both responses used Content-Length within their caps. Python
+audit events counted two address lookups, two connects and two HTTP sends.
+No redirect, timeout or over-limit response occurred on this live path.
+Offline checks exercised eligible wheel selection, a digest mismatch,
+wrong-role URL refusal before DNS, query-bearing artifact refusal and
+loopback rejection. This run used existing tooling and performed no
+installation, archive download, additional package lookup, resolution or
+metrics-checkout access.
+
+This establishes one usable real metadata path. Metadata availability across
+a dependency graph, real-candidate backtracking and preview coverage and ages
+remain open. The smallest proposed metrics validation, under a separate
+grant, is one isolated declaration using the historical bare `pandas` input.
+Compare its static row with a bounded fresh preview in the same interpreter
+and platform. Report direct-row coverage, selection attribution and either
+the resulting age or the first unresolved evidence gap. Keep transitive names
+out of age lookups and the population count. The historical version and total
+are observations and do not set the acceptance criteria.
+
+[Public Simple endpoint](https://pypi.org/simple/pandas/)
+· [Validated sidecar](https://files.pythonhosted.org/packages/9b/35/74442388c6cf008882d4d4bdfc4109be87e9b8b7ccd097ad1e7f006e2e95/pandas-2.3.3-cp311-cp311-macosx_11_0_arm64.whl.metadata)
