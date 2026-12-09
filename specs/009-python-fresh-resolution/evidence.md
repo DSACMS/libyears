@@ -509,3 +509,19 @@ adapter, checked numeric dial, source gate and missing-control prelaunch
 checks remain proposed and unverified. The blocking product decision is
 whether to maintain the private interfaces and exact-pin upgrade review.
 The specification and two-host policy are unchanged.
+
+## Run 009-0014 — Automatic resolution parked
+
+The human declined the pinned pip 25.3 integration because maintaining private
+hooks across pip, Requests and urllib3 costs too much for Feature 009.
+The design and offline findings remain historical. The independent review
+approved the design record and stopping decision. The synthetic connector and
+resolver results established limited call order, with no production
+enforcement mechanism established or shipped.
+
+The metrics demo remains evidence that version recovery can improve coverage:
+0 of 7 measured from static inputs and 7 of 7 from an externally produced
+preview snapshot. Those versions describe the selections in that preview
+environment. `--resolved` continues to accept supplied version evidence.
+The pinned proof is off the queue, with no converter workflow selected.
+See the [DEFER disposition and reopen criteria](plan.md#current-disposition--static-first-automatic-preview).

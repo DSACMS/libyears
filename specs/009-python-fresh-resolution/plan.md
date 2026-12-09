@@ -2,27 +2,51 @@
 
 ## Current disposition — static-first automatic preview
 
-Run 009-0011 supersedes the explicit-only shipping plan. The
-[reviewed slice](spec.md) uses one automatic attempt on eligible zero-measured
-Python input. The existing dedicated CPython 3.11.0 / pip 25.3 venv and its
-report-format-1 evidence are the starting configuration. Internal pins reuse
-the existing snapshot measurement path. The standalone converter and manual
-handoff are retired as the shipping plan. Explicit `--resolved` remains.
+**DEFER.** Run 009-0014 records the human decision to park automatic Python resolution.
+The human declined the pinned pip 25.3 worker because maintaining private
+hooks across pip, Requests and urllib3 costs too much for this feature.
+The pinned-worker proof is off the queue. The [approved specification](spec.md)
+remains the reference for any future candidate. Independent review approved
+the design record and its stopping decision. No production prevention
+mechanism was established or shipped.
 
-**Blocked on a product decision.** The
-[009-0013 design](#run-009-0013--pinned-worker-design) puts the controls in
-one worker. Its coverage depends on several private pip and vendored
-transport interfaces. Decide whether to own that exact-version integration
-and its upgrade checks. Until then, the automatic attempt declines before
-launch and retains static findings. The approved specification still governs.
+The goal is one ordinary invocation that recovers missing Python versions
+when a maintainable path exists, preserving static precedence and direct
+scope. Today scans use static version discovery and accept supplied version
+evidence through `--resolved`. An external preview snapshot describes
+selections in its resolver environment at the time of the preview. The
+standalone converter is retired as a shipping requirement.
 
-The old P5 general containment and RAM-disk work remain closed. The prior
-automatic specification remains at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`.
-The explicit preview contract and planning disposition remain at
-`0d8f04e0287b249392116e0e7f9041cf44664af5`. Earlier architecture records below
-are historical.
+Reopen only on a concrete candidate that can enforce the approved source and
+PyPI destination policy before contact or file access without Libyears
+maintaining version-pinned private pip hooks. Evidence worth evaluating:
+
+- A documented, maintained interface or policy boundary, with a named
+  supported configuration, clear ownership and a credible upgrade path.
+- A reproducible named-root and transitive-wheel preview, plus offline
+  observations that disallowed requests and redirects stop before DNS or
+  connection and unsupported direct, local or finder-created sources stop
+  before open, fetch or execution. The allowed path should show checked
+  public address binding and hostname-verified TLS for
+  `pypi.org` and `files.pythonhosted.org`.
+- Observable refusal before launch and preserved static findings when
+  either preventive control is unavailable. Report validation or injected
+  request order alone cannot establish this boundary.
+
+A qualifying candidate would return to human selection and separately
+authorized review. There is no active Feature 009 proof or implementation
+gate. General P5 containment and RAM-disk work remain closed.
+
+The frozen reviewed plan and prior status are recoverable from
+`2fd4c8f62d76a47820e33d5ac7c9d1d89d757678`. The earlier automatic
+specification remains at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47` and
+the explicit-preview proposal remains at
+`0d8f04e0287b249392116e0e7f9041cf44664af5`.
 
 ## Run 009-0013 — Pinned worker design
+
+**Historical record.** Run 009-0014 declined this design. Its proposed
+proof and decision below describe the earlier gate.
 
 **Scope.** One trusted worker on the existing CPython 3.11.0 / pip 25.3
 venv. Select a Libyears-owned subclass of pip's private `InstallCommand`

@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | SELECTED (Feature 009) | Static-first fallback for zero measured Python dependencies | Offline source and destination feasibility |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Revisit on concrete preventive controls |
 
 ### 3. Project-root discovery/listing
 
@@ -1308,23 +1308,25 @@ trust policy; documentation does not unify those policies. No helper implemented
 
 ### 25. Automatic Python fresh-resolution preview
 
-**State.** Run 009-0011 selects an automatic wheel-only pip dry run when
-the static Python scan measures zero dependencies because eligible declarations
-lack exact versions. Exact pins and explicit `--resolved` stay ahead of the
-fallback. The preview uses internal pins and shows its basis. Direct scope
-still comes from declarations. The manual converter is retired as a shipping
-plan.
+**State: DEFER.** In run 009-0014 the human declined the pinned pip 25.3
+integration. Maintenance of private hooks across pip, Requests and urllib3
+costs too much for this feature. The pinned-worker proof is off the queue.
+Independent review approved the design record. No production mechanism
+was established or shipped.
 
-**Disclosure.** Eligible names, including resolver-discovered transitive names,
-may be sent to public PyPI by default. Off-policy destinations and unsupported
-sources must be refused before contact or candidate effects. If the necessary
-controls are unavailable the scan preserves its static findings.
+**Opportunity.** One ordinary invocation should recover missing Python
+versions when a maintainable resolver path is available. Today ordinary
+scans use static version evidence, and `--resolved` accepts a supplied
+snapshot. The historical metrics demo measured 0 of 7 direct dependencies
+from static inputs and 7 of 7 with an externally produced preview snapshot.
+The preview reflects selections in its resolver environment.
 
-**Next gate.** Decide whether to own an exact-version pip integration across
-the command, candidate factory and vendored HTTPS transport. The design pass
-left production enforcement unproved. If ownership is accepted, separately
-authorize only its offline proof. The RAM-disk and general P5 containment work
-remain closed.
+**Reopen when** a concrete candidate can enforce the approved source and
+two-host PyPI policy before contact or file access without Libyears
+maintaining version-pinned private pip hooks. Look for a maintained
+interface, documented enforcement points and reproducible evidence for an
+allowed named resolution, preventive refusals and fail-closed behavior.
+Next product task selection is open.
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
 · [Planning disposition](specs/009-python-fresh-resolution/plan.md)
