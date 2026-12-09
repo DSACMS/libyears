@@ -665,3 +665,89 @@ stated interpreter and platform. Keep static findings on failure.
 [Prior uv evidence](#run-009-0015--uv-resolver-alternative)
 · [Tagged registry request builder](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client/registry_wheel_request.rs)
 · [Tagged local wheel metadata read](https://github.com/astral-sh/uv/blob/0.13.13/crates/uv-client/src/registry_client.rs#L1095-L1110)
+
+## Run 009-0017 — Libyears-owned resolver proof
+
+**Offline proof passed. Feature 009 stays DEFER.** A small provider backed
+by synthetic Simple API JSON records and wheel Core Metadata sidecars used
+the public resolvelib provider interface. Libyears can own candidate and
+metadata admission while delegating version selection and backtracking. The
+approved spec, planning disposition and roadmap remain in force.
+
+The fixture declared `demo-alpha>=1` and `demo-bridge`. Alpha offered 2.0 and
+1.0, bridge 1.0 required helper >=1, and helper 1.0 required alpha <2. The
+metadata trace reached alpha 2.0 before alpha 1.0. The final map contained
+alpha 1.0, bridge 1.0 and helper 1.0. The baseline measured **0/2**, with
+both declarations missing exact versions and zero age lookups. The
+**Fresh resolution preview** measured **2/2** and displayed **1.00 libyears**
+from mocked dates. In the same process, selected direct pins went through
+`parse_snapshot_text` and `scan_repository(snapshot=…, lookup=…)`; there
+was no intermediate pin file. The measured rows and date calls were alpha and
+bridge only. The prototype supplied the preview label and the existing
+measurement path retained its snapshot attribution.
+
+A second named fixture had one registry listing with a `file:` wheel URL.
+The provider refused the URL during candidate admission. The synthetic
+transport recorded only the listing request and no candidate or metadata
+request. The test harness rejected Python socket and subprocess effects.
+It demonstrated admission order at the owned provider seam with an in-memory
+transport. It exercised neither native DNS, verified TLS, redirects nor a
+production metadata reader.
+
+The scratch proof has 85 nonblank, non-comment lines for candidate admission,
+metadata binding and resolver wiring, excluding imports, fixture transport,
+assertions and demonstration code. The snapshot and metric algorithms were
+reused. A maintained version would still own the PyPI listing/sidecar reader
+and effect limits, candidate and environment policy, and the scan lifecycle
+and attribution. The proof chose descending stable versions with compatible
+wheel tags, checked Python requirements and the hash and identity of sidecar
+metadata, and refused URL requirements, markers and extras. It assumes one
+relevant wheel per version and a hashed sidecar; it does not define production
+handling of multiple wheels, optional metadata fields or fuller dependency
+semantics. It makes no claim of matching pip's choices.
+
+**Smallest next check, separately authorized.** Read one public PyPI Simple
+JSON response for a known public project such as `requests` and at most one
+compatible wheel's advertised hashed Core Metadata sidecar. Validate the
+scheme, role-specific host and port before DNS, use a checked public address
+for the dial with hostname-verified TLS, and refuse redirects for this
+first check. Record whether the listing exposes the wheel URL, Python
+requirement and sidecar digest in usable form, and whether the matching
+sidecar binds the wheel name/version and exposes its `Requires-Dist`
+entries. Report missing or unsupported evidence without fetching an archive,
+building or installing a package. This is a metadata witness, prior to any
+end-to-end resolution or product decision.
+
+### Offline replay
+
+Run against the recorded checkout or any checkout with the same Python
+snapshot and scan interfaces. In the retained private scratch directory
+run `"$scratch/venv/bin/python" -I -B "$scratch/preview.py" "$PWD"` from the
+checkout. The scratch program SHA-256 is
+`6c4d10ca60c49e27060d9c9ada04e5320d47add0235fe04e148bafadadc76e1a`.
+The local restart note points to the scratch copy; the prototype is outside Git.
+
+The observed environment was CPython 3.11.0 on macOS arm64. The only
+setup downloads were the two universal wheels below. Their SHA-256 values
+matched the corresponding wheel entries in the official version JSON.
+Installation used a scratch venv, a hash-pinned requirements file,
+`--no-index --no-deps --require-hashes`, and the local wheel directory.
+After that, the proof needed no network.
+
+- `resolvelib==1.2.1`, SHA-256
+  `fb06b66c8da04172d9e72a21d7d06186d8919e32ae5ab5cdf5b9d920be805ac2`.
+  [Official PyPI metadata](https://pypi.org/pypi/resolvelib/1.2.1/json)
+- `packaging==25.0`, SHA-256
+  `29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484`.
+  [Official PyPI metadata](https://pypi.org/pypi/packaging/25.0/json)
+
+For reconstruction if scratch expires, use the declaration and version
+graph above with `py3-none-any` wheels and `Requires-Python: >=3.9`.
+Generate simple `files` rows with a SHA-256 under `core-metadata`, then
+serve email-format metadata at each synthetic wheel URL plus `.metadata`.
+Use January 1, 2020 for alpha 1.0 and January 1, 2021 for alpha 2.0 and
+bridge 1.0. Verify the direct selection and date calls above and make the
+refused candidate's listing observable separately from its metadata
+request. Real sidecar availability remains an open question.
+[Simple Repository API](https://packaging.python.org/en/latest/specifications/simple-repository-api/)
+· [PEP 658](https://peps.python.org/pep-0658/)
