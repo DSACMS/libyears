@@ -1320,11 +1320,12 @@ may be sent to public PyPI by default. Off-policy destinations and unsupported
 sources must be refused before contact or candidate effects. If the necessary
 controls are unavailable the scan preserves its static findings.
 
-**Next gate.** Separately authorize a focused offline source and destination
-feasibility check for the existing dedicated resolver venv. Preventive
-enforcement on that launch path remains unproved. The RAM-disk and general
-P5 containment investigations remain closed. The retained metrics demo's 0 of
-7 and 7 of 7 results are motivation.
+**Next gate.** The offline check observed both refusals through synthetic
+transport. Real connection enforcement and finder-candidate admission remain
+unproved. Decide whether to authorize a version-pinned adapter and candidate
+gate for the existing venv. The RAM-disk and general P5 containment work
+remain closed. The retained metrics demo's 0 of 7 and 7 of 7 results motivate
+the preview.
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
 · [Planning disposition](specs/009-python-fresh-resolution/plan.md)

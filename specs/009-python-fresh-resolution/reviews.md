@@ -485,3 +485,38 @@ for the preventive mechanisms. The next work requires separate authority
 for the offline destination and source check on the dedicated venv. If a
 control is unavailable, the specified behavior is refusal before launch.
 No resolver or registry ran, and no implementation or setup was performed.
+
+## Run 009-0012 — Offline source and destination feasibility
+
+### Initial independent review — COMPLETE / REVISE
+
+A fresh read-only non-author context matched the frozen harness, captures
+and candidate documents against baseline
+`3d7e6037dba750b0b97478b5f4a343a4fe67a647`. It checked the setup receipt,
+the positive format-1 report, the three refused fixture paths and the two
+production gaps in installed pip source. It corroborated the blocked
+disposition. The single finding was that the proposed next gate omitted an
+explicit witness that pip never launches when either control is unavailable.
+This harness installed both test guards before every launch.
+
+The correction adds a distinct no-launch case per missing control to the
+next gate and limits the local-open claim to the monitored event. The
+initial planning and evidence bytes are retained with the local handoff.
+
+### Fresh focused verification — COMPLETE / APPROVE for the bounded stop
+
+A fresh read-only non-author context matched the corrected evidence
+(`be926c4c07de988c5a08947f8ed410718f5eafc7f714980acb312f47da0686c9`),
+plan (`b7bd1a382261f3deac23f8705d9a3771a5029d6a6e94120cc6033cb0e01d6161`)
+and roadmap (`f75ae0025d3537dbf1000a3e16d7ce1c3cd9bc36a7d94fdc59db154d7f920e40`)
+SHA-256 digests. The specification matched the starting bytes. The
+reviewer checked the corrected prelaunch requirement and the limits of
+the fixture observations. No material issue remained. Both contexts
+requested no parent history or model or effort overrides. Actual reviewer
+model, effort and resource telemetry are unavailable.
+
+The review approves the evidence and stopping decision. Implementation
+feasibility remains incomplete. Real connection address and TLS enforcement,
+finder candidate admission and the missing-control prelaunch witnesses are
+open. Thirteen existing handoff tests, local links, evidence hashes, ledger
+checks and whitespace passed. No live resolver or registry activity occurred.

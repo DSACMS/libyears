@@ -419,3 +419,59 @@ redirect and local-candidate findings explain why the venv, index setting and
 report validation do not suffice. The RAM-disk and general containment work
 remain closed. See the [current specification](spec.md) and
 [focused next gate](plan.md#current-disposition--static-first-automatic-preview).
+
+## Run 009-0012 — Offline source and destination feasibility
+
+**Still blocked.** The installed CPython 3.11.0 / pip 25.3 launch,
+venv prefix, base interpreter, installed pip location and macOS arm64
+identity matched the retained setup receipt. Its SHA-256 was
+`7da319139daf6e9f53bcb05dd315f112495544e34f4ca76ec2033ccb8e3e8bf8`.
+The serializer matched its recorded digest and emitted report format 1.
+The run used the existing venv without provisioning or upgrade.
+
+One synthetic harness exercised the actual pinned pip install command and
+resolver, with a separate process for each trial. It used a clean
+environment, owned temporary storage, the wheel-only dry-run flags, an
+in-memory adapter, and an authentication-call stub. Two private interception
+points were tested together: a guard on `PipSession.send` for destinations
+and a guard on `Factory.make_requirements_from_spec` before direct
+reference construction. The prior [E1 and E2 probes](plan.md#e1--redirect-admission-must-occur-below-request)
+were helper-level observations. This run joined those boundaries to the
+actual command and resolver with synthetic index and wheel responses.
+
+| Trial | Enforcing layer | Observed effect and outcome |
+| --- | --- | --- |
+| Named root and named transitive | Factory admitted the named requirement and the session guard admitted the two fixture hosts. | The adapter recorded both index and wheel deliveries. The real preparer was entered for each wheel, and pip returned 0 with a format-1 report distinguishing the requested root from the transitive selection. |
+| Off-policy redirect | The prepared request re-entered the session guard. | The injected adapter recorded the initial allowed index delivery only. The guard refused the redirected host before adapter delivery. Pip returned 1 with no report. |
+| Transitive remote direct reference | The factory guard refused the direct reference before install requirement construction. | The root index and wheel were delivered. The independent constructor and preparer observers recorded no transitive construction or preparation. The adapter received no foreign request. Pip returned 1 with no report. |
+| Transitive local direct reference | The same factory guard refused the local source before install requirement construction. | The root index and wheel were delivered. The independent observers recorded no transitive construction or preparation or open event on the owned candidate path. Pip returned 1 with no report. |
+
+The adapter and effect tripwires were separate from the guards. They recorded
+no real DNS, connect, fixture candidate open or helper launch in the measured
+trials. The initial setup stub returned an object shape incompatible with pip
+and stopped before any fixture delivery. The final harness kept pip's auth
+object and stubbed its request call. Only the corrected trials support the
+table. The harness launched pip with both test guards and did not exercise
+prelaunch refusal with a control missing. The local handoff retains the
+harness and sanitized event captures.
+
+Two production gaps remain. First, the fixture adapter replaced the real
+connector, so success on an allowed hostname supplied no DNS result,
+address pinning or TLS evidence. Installed pip's normal vendored urllib3
+connection path resolves the hostname itself and attempts addresses from
+those results. The tested session guard never verifies or binds the
+address used by that connector. Second, the factory hook sees dependency
+specifications from metadata, while installed pip constructs candidates
+from finder links through a separate path. Those candidates can reach
+preparation without this hook. This run exercised only allowed wheels on
+that path. A report filter would run after any effect.
+
+**Next gate.** Decide whether to authorize a version-pinned adapter and
+candidate-admission design for this exact launcher. It needs a connector
+that binds verified TLS to a checked public address and an admission point
+that covers both dependency references and finder-created candidates before
+preparation. Require a focused offline proof of those paths and observe
+that pip is never invoked when either control is unavailable, with one case
+per missing control. Otherwise keep the automatic fallback
+blocked and preserve static findings as specified. General containment and
+the RAM-disk work remain closed.

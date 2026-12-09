@@ -9,14 +9,17 @@ report-format-1 evidence are the starting configuration. Internal pins reuse
 the existing snapshot measurement path. The standalone converter and manual
 handoff are retired as the shipping plan. Explicit `--resolved` remains.
 
-**Implementation gate.** Separately authorize a narrow offline feasibility
-check on that launch path. Show preventive enforcement of verified public
-PyPI destinations across redirects and transitive references, including
-preventing unsupported local/direct candidate effects outside transport.
-Use independent effect observation. Report-format support and an explicit
-index do not supply either control. If either mechanism is unavailable, the
-fallback declines before launch. If the evidence passes, return for technical
-planning and review before implementation. No mechanism is selected here.
+**Implementation gate remains blocked.** The
+[009-0012 offline check](evidence.md#run-009-0012--offline-source-and-destination-feasibility)
+observed the intended refusals on the pinned resolver path through injected
+transport. It left address binding and verified TLS in the real connector,
+and pre-preparation admission for finder-created candidates, unproved.
+The next decision is whether to authorize design and offline verification of
+one version-pinned adapter and candidate gate for this launch path. The
+offline check must also observe no pip invocation when either control is
+unavailable, with one case per missing control. A passing check returns to
+technical planning and review before implementation. No mechanism is selected
+here.
 
 The old P5 general containment and RAM-disk work remain closed. The prior
 automatic specification remains at `c9dc5d2b3e1164c95b4c5f01beec07d1b5b3bf47`.
