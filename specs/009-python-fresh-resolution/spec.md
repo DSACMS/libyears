@@ -6,15 +6,17 @@ Run 009-0011 selects one ordinary Libyears invocation. Discover and measure
 statically first. When a supported Python source yields zero measurements
 because its declarations lack exact versions, try one wheel-only
 fresh resolution and feed validated pins internally to the existing Python
-snapshot measurement path. The preview requires optional provisioned tooling
-in the interpreter running Libyears. Once provisioned, an ordinary scan
-needs no separate resolver command, conversion, pin file, consent receipt
-or per-run approval. The explicit `--resolved FILE` interface remains
-available. Run 009-0027 selects Libyears-owned admission and retrieval
-with maintained libraries for metadata and resolution. This revision is
-a candidate for review while Feature 009 remains deferred.
-The prior approved specification is preserved at local commit
-`55907640d8c61ab39df45f6f5cafe622855bfc85`.
+snapshot measurement path. Run 009-0027 selects Libyears-owned admission
+and retrieval with maintained libraries for metadata and resolution.
+In run 009-0028 the human selected one normal installation that includes
+the resolver dependencies. An eligible ordinary scan tries the preview
+automatically, with no separate resolver setup, interpreter selection,
+conversion, pin file, per-scan approval or installation prompt.
+Running directly from a source checkout still supports static scanning
+with only the standard library. The explicit `--resolved FILE` interface
+remains available. This revision is a candidate for review while
+Feature 009 remains deferred. The reviewed optional-tooling predecessor
+is preserved at local commit `97516f9682372f574934ed738a99e95af620f443`.
 
 The [metrics demo](evidence.md#what-the-evidence-establishes) measured 0 of 7
 direct Python dependencies statically and 7 of 7 with externally supplied
@@ -24,7 +26,7 @@ are recoverable at commit `0d8f04e0287b249392116e0e7f9041cf44664af5`.
 The RAM-disk and general containment work remain closed.
 The [owned prototype](evidence.md#run-009-0026--metrics-fresh-resolution-preview-completed)
 later replayed a 28-package graph and measured the same seven direct rows.
-[Implementation plan](plan.md#run-009-0027--owned-resolver-implementation-slice)
+[Implementation plan](plan.md#run-009-0028--installed-resolver-slice) · [Task graph](tasks.md)
 
 ## Static precedence and eligibility
 
@@ -91,19 +93,23 @@ and decline before worker launch or any preview lookup.
 
 ## Bounded attempt and snapshot reuse
 
-Use separately provisioned, supported `packaging` and `resolvelib` in
-the trusted Libyears interpreter environment. Keep the static CLI
-standard-library-only. An eligible scan with missing or incompatible
-tooling returns the static result and a short setup reason. A scan never
-provisions interpreters or installs, upgrades or downloads tooling.
-The [first supported configuration and setup](plan.md#optional-tooling)
-are part of the implementation plan.
+A normal installation includes supported `packaging` and `resolvelib`
+in the same interpreter environment as Libyears. The first supported
+preview configuration is specified in the
+[installation plan](plan.md#normal-installation). From an uninstalled
+source checkout, or when resolver capability is missing or incompatible,
+preserve the static result and give a concise reason when the preview
+would otherwise be eligible. Static scanning stays standard-library-only.
+A scan never provisions interpreters or installs, upgrades or downloads
+tooling.
 
 Allow one isolated attempt under a 120-second wall timeout from worker
 launch. Bound response reads and refuse failed requests without automatic
-retries. Stop and reap the worker on timeout or cancellation. If the
-attempt or required cleanup fails, discard the proposal and report a
-sanitized reason. Keep raw metadata, URLs and logs out of normal output.
+retries. Stop and reap the worker on timeout or cancellation. If
+resolution, the preventive boundary, the worker protocol or required
+cleanup fails, discard the proposal and report a sanitized reason.
+An ordinary age lookup or date failure after graph closure is local
+to that direct row. Keep raw metadata, URLs and logs out of normal output.
 The attempt has no total request-count quota. The attempt deadline and
 per-request limits do not imply a general process, transfer or storage
 quota.
@@ -143,7 +149,10 @@ Keep exact and explicit-snapshot attribution unchanged. Do not duplicate
 aggregates or expose a raw resolver report.
 
 Use the retained metrics graph as the main offline acceptance fixture.
-Through the normal CLI, verify static precedence, the complete graph,
+Verify that a fresh normal installation acquires both resolver libraries
+and that an ordinary invocation from that installation uses the retained
+metrics evidence. Verify a separate source-checkout invocation without
+either library. Through the normal CLI, verify static precedence, the complete graph,
 direct-only coverage and age lookups, preview attribution in ordinary
 and schema 4 JSON output, disclosure, and a true zero comparison.
 Exercise missing or incompatible tooling, exact pins, explicit snapshots,

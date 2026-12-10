@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Review the owned-provider slice and optional tooling |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Review the installed-preview task graph |
 
 ### 3. Project-root discovery/listing
 
@@ -1322,15 +1322,16 @@ from static inputs and 7 of 7 with an externally produced preview snapshot.
 The preview reflects selections in its resolver environment.
 
 **Candidate for review.** The owned prototype completed the public
-metrics preview in 009-0026. Run 009-0027 proposes a metadata-only
-fallback with optional pinned tooling in the Libyears interpreter,
-the existing two-host PyPI boundary and direct-only measurements.
-Review the revised contract and implementation plan together, then
-decide whether the one-time setup fits the first release. Production
+metrics preview in 009-0026. The first installable slice includes its
+resolver libraries in a normal Libyears installation and keeps checkout
+scans dependency-free. The metadata-only two-host PyPI boundary and
+direct measurement scope carry forward. Review the installation plan and
+task graph, then authorize implementation separately. Production
 preventive controls still require implementation and verification.
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
-· [Planning disposition](specs/009-python-fresh-resolution/plan.md)
+· [Implementation plan](specs/009-python-fresh-resolution/plan.md)
+· [Task graph](specs/009-python-fresh-resolution/tasks.md)
 · [Historical evidence](specs/009-python-fresh-resolution/evidence.md)
 · [Review record](specs/009-python-fresh-resolution/reviews.md)
 

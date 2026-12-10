@@ -1,34 +1,62 @@
 # Feature 009 — Planning disposition
 
-## Run 009-0027 — Owned resolver implementation slice
+## Run 009-0028 — Installed resolver slice
 
-**DEFER pending review and implementation authority.** The human selected
-the Libyears-owned prototype for planning. The
+**DEFER pending implementation authority.** The human selected a normal
+installation that includes the owned preview dependencies. The
+[reviewed 009-0027 design](reviews.md#run-009-0027--owned-resolver-contract-and-plan)
+governs the retrieval, safety and measurement path. This revision
+replaces its optional setup. The
 [completed metrics run](evidence.md#run-009-0026--metrics-fresh-resolution-preview-completed)
-established a useful selection and measurement path. It does not qualify
-a production worker or an automatic cold scan. The proposed release is
-one ordinary static-first scan on a qualified interpreter, with optional
-tooling, the existing source eligibility, metadata-only public PyPI
-resolution and direct-only age measurement. The pinned pip and uv designs,
-the earlier deferred gate, and the RAM-disk and P5 records are historical.
+supplies the main offline witness. [Implementation tasks](tasks.md)
 
-### Optional tooling
+### Normal installation
 
-Start with the demonstrated CPython 3.11 macOS arm64 configuration and
-exactly the verified `packaging==26.0` and `resolvelib==1.2.1` pair.
-The implementation will add a small optional requirements file with
-exact versions and verified wheel hashes. A maintainer creates a trusted
-venv outside the target, verifies the pinned wheels and installs that
-file with local wheels using pip's `--no-index --no-deps --require-hashes`
-options. Run the ordinary `python -m libyears PATH` from the trusted
-Libyears checkout with that venv's interpreter. One-time setup is the
-price of keeping the base CLI dependency-free. An ordinary scan in a
-stock environment keeps its static result and gives eligible users a
-short setup reason. Immediate preview availability on an unprovisioned
-installation would require a different distribution decision.
+Today the supported route is a Git checkout or source archive and
+`python -m libyears PATH` from its root. There is no Python build
+manifest or installer workflow. Add one root `pyproject.toml` for a
+pure-Python package. Use setuptools via `setuptools.build_meta` and
+standard project metadata. Ship the existing `libyears` package,
+including owned worker modules, and retain the repository LICENSE and
+the applicable Maven-derived Apache LICENSE and NOTICE in the built
+wheel. Set the build-only floor to setuptools 77 for standard
+license metadata. Explicitly include the existing flat `libyears`
+package and the three license files, and exclude unrelated files
+and private replay evidence. Verify the wheel produced from staged
+source. A separately distributed sdist is outside the first slice. Use the distribution name
+`dsacms-libyears`, the existing import name `libyears`, and
+`Requires-Python >=3.11`. Use a distinct development version for local
+acceptance and follow release authority for a public version or index.
+No publication, PyPI name claim, new installer or console command is
+needed. [Project metadata](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+· [Setuptools packaging and license files](https://setuptools.pypa.io/en/stable/userguide/pyproject_config.html)
 
-After the static trigger passes, discover tooling only in the running
-interpreter's own provisioned venv. Validate the platform, fixed
+From trusted Libyears source, one `python -m pip install .` installs
+Libyears and both resolver libraries into the user's normal environment.
+Run `python -m libyears PATH` with that installed Python from outside
+the source checkout. No resolver extra, separate setup, or interpreter
+selector is exposed. Declare `packaging==26.0` and `resolvelib==1.2.1`
+as the two normal project dependencies. They are lazy runtime imports
+on the preview path. Keep the direct-checkout static path and its
+standard-library-only test environment. The package metadata is for
+installation and is outside dependency discovery for a scan.
+[Regular local installations](https://pip.pypa.io/en/stable/topics/local-project-installs/#regular-installs)
+
+Qualify the first installed preview on a standard non-editable install
+in the same trusted CPython 3.11 macOS arm64 environment used to run
+Libyears. Use a regular venv for the acceptance witness and verify the
+wheel layout and local import origins. Other Python/platform or
+installation layouts keep the static behavior until their resolver and
+boundary checks are qualified. Test the installed layout using the
+hash-verified universal wheels retained from 009-0023 for packaging and
+009-0017 for resolvelib. Do not infer platform support from universal
+wheel tags.
+
+After the static trigger passes, qualify the normal installation before
+worker launch. Bind Libyears and its resolver dependencies to the
+running interpreter's owned installation. An uninstalled checkout
+takes the static path. Do not search alternate interpreters, user
+sites, current directories or target paths. Validate the platform, fixed
 venv-local site-packages location, supported distribution versions and
 import origins. Use a fixed owned worker entered with `-I -S -B` and
 absolute trusted code and tooling paths, from a private working directory.
@@ -49,12 +77,20 @@ from those inputs without inheriting the trust variables or
 rediscovering a pip bundle from `sys.prefix` under `-S`. No trust
 path appears in output.
 
-To upgrade, select and hash a new pair, verify the public metadata and
-provider interfaces, and run the offline graph, metadata-negative,
-transport-effect, and absent-tooling CLI cases below in a fresh provisioned
-venv. Publish an updated pin and matching support check only after those
-checks and review. A static-only test run uses an interpreter with
-neither library. No vendoring or default install dependency is needed.
+To upgrade, verify the proposed artifacts and build tooling, and
+record exact versions and hashes in the offline installation witness.
+Update the runtime dependency pins and worker support check together.
+Test a fresh installation from trusted source using a verified local
+wheelhouse for the build backend and both runtime dependencies. The
+implementation grant must cover an approved exact setuptools wheel
+with recorded source and SHA-256. The retained resolver wheels do
+not establish build tooling. If the build wheel is absent, obtain
+separate bounded authorization for its approved source before the
+offline install check. Keep dependency processing enabled and assert
+the installed distribution versions and origins. Then run the retained graph, negative metadata,
+transport effects and source-checkout static cases before review.
+This qualifies the pair and installed layout together. A scan never
+downloads tooling.
 
 ### Implementation order
 
@@ -117,11 +153,11 @@ neither library. No vendoring or default install dependency is needed.
    one recovered row, and tag only those rows `fresh_resolution_preview`.
    Leave explicit snapshot attribution and external path fields for
    supplied snapshots. Preserve siblings and the direct denominator.
-   Document one-time setup, the static-only override, disclosure and
-   resolver-time meaning with the release's usage examples.
+   Document the normal install, dependency-free checkout, static-only
+   override, disclosure and resolver-time meaning.
 4. **Verify the first release slice.** Depends on step 3. Run the
    deterministic offline cases below and full regression suite. Verify
-   candidate identity and upgrade instructions in the reviewed setup.
+   candidate identity, clean normal installation, and upgrade verification.
    A separately authorized cold smoke can measure elapsed time and
    request volume on qualified tooling. Keep that evidence separate from
    the offline regression. The 68 observed requests span multiple
@@ -136,8 +172,16 @@ receipts as the main end-to-end fixture. Derive a replay set keyed by
 the requested admitted URL and role with frozen hashes. Keep the
 original evidence private and use a sanitized, authorized fixture or
 reproduction manifest for committed tests. An unexpected URL fails
-the replay. Exercise the ordinary CLI with one dependency declaration
-source and the npm sibling. With the captured evidence the expected
+the replay. Exercise the installed ordinary module entry point with one dependency declaration
+source and the npm sibling. An out-of-distribution test harness enters
+the installed `libyears.__main__` with the ordinary path-only arguments.
+It supplies a test-only worker launcher when needed so the lowest-level
+transport effects can be substituted inside that test worker. Use the
+real protocol, resolver, trigger and measurement with network effects
+denied. The actual production isolated launch and preventive effects
+have a separate required witness. No replay CLI option, environment
+variable, configuration or protocol field may ship. Also check a plain
+source-checkout scan in a clean interpreter without the two libraries. With the captured evidence the expected
 graph has 28 packages, coverage moves from Python 0/7 to 7/7, only
 seven direct names reach age lookup, and pandas accounts for the
 displayed 1.17 libyears while the other six rows are true zeroes.
@@ -167,17 +211,13 @@ coverage or zero. No transitive names should enter the metric.
 
 ### Review and release boundary
 
-Freeze the revised contract and plan for one focused non-author
-review of both layers, with separate checks of product conformance,
-architecture and acceptance traceability. Then the human can approve
-the one-time provisioning tradeoff and the candidate together. If
-preview availability in a stock installation is required, decide how
-to distribute the tooling before development. The smallest shippable
-scope is the optional-tooling path through step 4. Task decomposition,
-review of the execution graph and an implementation grant follow
-approval. Production boundary witnesses are review checkpoints for the
-owned worker before shipping. The earlier pip feasibility gate is
-historical. Shipping and publication need their own authority.
+Review the installation delta against the revised specification and task
+graph in one frozen review, preserving the approved resolver and
+validation boundaries. The shippable slice uses the installed
+automatic preview and source static fallback together. Task execution
+requires a separate grant. The graph includes a preventive-effect
+checkpoint before activation and offline installed convergence before
+shipping. Production release and publication remain separate gates.
 
 ## Historical planning record
 

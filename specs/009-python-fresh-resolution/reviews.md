@@ -642,3 +642,100 @@ to pursue a distribution that makes preview tooling available without
 that setup. With the proposed slice accepted, authorize task graph
 decomposition and review. Implementation still requires a separate
 grant.
+
+## Run 009-0028 — Normal installation and task graph
+
+The human replaced the optional setup in the previous candidate with
+one normal Libyears installation that supplies both resolver libraries.
+Checkout execution remains dependency-free for static scanning.
+Base HEAD was `97516f9682372f574934ed738a99e95af620f443`. Repository
+inspection found a checkout/archive route using `python -m libyears`,
+with no build manifest or normal package installer. The proposed local
+distribution adds only a standard root `pyproject.toml`, normal pinned
+dependencies, and required license metadata. The entry point stays the
+same. No hosted distribution or release was selected.
+
+### Initial combined review — COMPLETE / REVISE
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| spec.md | `ba3fd29d7e586c1c2d99a9a472d363a5ca2b3f5a61a955da4b967286f91f1993` |
+| plan.md | `4013f8f6ad8d862f25d317cdfbc1684c574e5e8a317b495896b1e381fe86632c` |
+| tasks.md | `5a9ca2db109c5197a6b2a36ac4624208b531c1ec24c9978ac33e0d82c6c2072d` |
+| ../../ROADMAP.md | `66c6544db5f07353f6ada99e6369a776554161eeac83400f9307b443654ea238` |
+
+The fresh read-only non-author review matched the freeze and checked
+distribution, static and preview behavior, evidence and task order.
+Three material findings required bounded correction:
+
+- Assign schema 4 migration to T004, including the existing CI exact-pin
+  smoke assertion, offline tests and current schema documentation.
+- Specify the installed offline replay harness across the process boundary.
+  Keep the ordinary module entry point and provider path, inject transport
+  effects only through test tooling, and witness that no production replay
+  control or fixture ships. Preserve the separate C1 actual launch proof.
+- Require exact approved build-wheel provenance. The retained pinned
+  runtime wheels supply no setuptools evidence. Verify the staged
+  local wheel and license contents in T001 and rebuild and reinstall
+  the exact worker candidate in T003 before C1.
+
+The parent verified the findings and assigned the missing obligations.
+The product decision and previously reviewed source, destination, trust,
+direct scope, diagnostics, and partial-age rules carry forward.
+
+### Corrected freeze
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `ba3fd29d7e586c1c2d99a9a472d363a5ca2b3f5a61a955da4b967286f91f1993` |
+| plan.md | `37bda48033dc80427acc8cc5bdddca2e3781dfc86de165a52629173f966e3e6a` |
+| tasks.md | `e504a5d7d89b8325baa06674a073f460803a1d541a295042b1c09e8779e2940f` |
+| ../../ROADMAP.md | `66c6544db5f07353f6ada99e6369a776554161eeac83400f9307b443654ea238` |
+
+### First focused verification — COMPLETE / REVISE
+
+The fresh reviewer verified closure of the build and installed replay
+findings and confirmed assignment of the CI smoke assertion. T004 still
+omitted the normative root SPEC.md from schema 4 migration, including
+the supported Python source values. The reviewer also identified the
+historical NuGet v3 fixture as byte evidence to preserve.
+
+The parent verified both collateral requirements. T001 now assigns
+current installation and dependency documentation. T004 covers the
+normative output contract and requires retaining the NuGet fixture
+bytes while checking the current result after accounting for the
+authorized schema marker change.
+
+### Final corrected freeze
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `ba3fd29d7e586c1c2d99a9a472d363a5ca2b3f5a61a955da4b967286f91f1993` |
+| plan.md | `37bda48033dc80427acc8cc5bdddca2e3781dfc86de165a52629173f966e3e6a` |
+| tasks.md | `735f0133d2d4099635e83490fabe0ac3cb99bd3f57ae01842bcecfbf3b957037` |
+| ../../ROADMAP.md | `66c6544db5f07353f6ada99e6369a776554161eeac83400f9307b443654ea238` |
+
+### Fresh focused verification — COMPLETE / APPROVE
+
+A third fresh read-only reviewer matched the final freeze. The reviewer
+confirmed the normative installation and schema assignments, the
+existing CI assertion change, preservation of historical schema text
+and the exact NuGet v3 fixture, and equality checks for unrelated fields.
+The build-wheel, installed worker, and test-only replay obligations
+remain intact. All reviewers were requested without parent history or
+model or effort overrides. Actual reviewer runtime and model telemetry
+are unavailable.
+
+The parent verified both retained runtime wheel hashes and their lack
+of additional base dependencies. The retained prototype replay
+reproduced the 28-package graph, seven direct measurements, and exact
+total with zero network effects. Eighty-eight existing CLI, snapshot,
+scan, output and handoff tests passed. The clean installed and checkout
+acceptance requirements are assigned work, without a package build,
+install or live resolution in this run.
+
+The approved graph is ready for an explicit implementation grant.
+The first execution gate is T001, including a qualified local build and
+install and a verified setuptools artifact. Bounded acquisition
+authority is needed if that build artifact is unavailable. Live
+validation and publication remain separately authorized gates.
