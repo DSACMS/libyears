@@ -1167,3 +1167,61 @@ listing and sidecar bodies with receipts, rule fixtures, and replay
 output. With separate authorization for additional requests, resume
 at the bound pluggy 1.7.0 sidecar, then complete dependency validation
 before any direct age lookup. The retained prefix needs no refetch.
+
+## Run 009-0026 — Metrics Fresh resolution preview completed
+
+**Ordinary Python 0/7. Fresh resolution preview 7/7, 1.17 libyears.**
+The owned provider completed a 28-package graph, passed only the seven
+direct selections in memory to the existing Libyears snapshot path,
+and measured the following rows.
+
+| Direct declaration | Preview selection | Latest stable | Libyears |
+| --- | --- | --- | ---: |
+| requests | 2.34.2 | 2.34.2 | 0.00 |
+| pygal | 3.1.3 | 3.1.3 | 0.00 |
+| pandas | 2.3.3 | 3.1.2 | 1.17 |
+| pytest | 9.2.0 | 9.2.0 | 0.00 |
+| pylint | 4.2.0 | 4.2.0 | 0.00 |
+| metrics-dash-backend-tools | 0.1.5 | 0.1.5 | 0.00 |
+| urllib3>=2.6.3 | 2.8.0 | 2.8.0 | 0.00 |
+
+The validated backend-tools candidate required `pandas>=2.2.3,<3.0.0`.
+The existing release-date policy compared the pandas 2.3.3 canonical
+upload timestamp `2025-09-29T23:16:53.287821+00:00` with 3.1.2 at
+`2026-11-30T17:12:33.275630+00:00`, yielding 1.1683695841194832
+libyears before display rounding. All other rows contributed 0.0.
+The historical pip demo also displayed 1.17, but used pylint 4.1.5;
+its raw report remains unavailable.
+
+The run resumed the verified 48-request prefix and first fetched the
+bound pluggy 1.7.0 sidecar. The human removed the total request-count
+cutoff across the journal, transport and audit. The reader retained
+the no-repeat rule, 12-second socket timeout, bounded representation
+sizes, public address and hostname-verified TLS checks, and digest and
+metadata identity checks. It made **20 new GETs** (3 Simple listings,
+10 sidecars and 7 direct age responses). The metrics experiment journal
+now records **68 requests** (28 listings, 33 sidecars and 7 age
+responses), all with distinct URLs. The completed traversal used 43
+distinct responses already retained before this run: 40 from the
+metrics prefix and 3 earlier sidecars bound by matching digests. No
+URLs were refetched, no rate-limit responses occurred, and no target
+archives or code were used.
+
+The selected `License-File` diagnostic applied to pygal 3.1.3, dill
+0.4.1, mccabe 0.7.0, and pytz 2026.6. Pytz's digest-bound sidecar and
+index omitted optional `Requires-Python`. The scratch reader kept
+matching wheel tags mandatory and validated each supplied Python
+constraint. Offline checks accepted the absent optional field with
+a compatible tag, and rejected malformed or incompatible declared
+constraints and an incompatible tag. The preexisting source,
+identity and dependency checks and the narrow metadata rule remained
+in force. Offline replay reproduced the entire selection, seven rows
+and exact total without DNS, connections or HTTP sends.
+
+The public metrics revision
+`13b2cd48f7bce032351cb54cbba20cfe309a8df7` and the root requirements,
+npm manifest and npm lock remained unchanged. The ordinary npm
+sibling stayed separate at unknown coverage and 0/0 measured. The
+preview used CPython 3.11.0 on macOS 26.7.3 arm64, packaging 26.0 and
+resolvelib 1.2.1. This is one completed public wheel-only comparison
+using retained and newly fetched evidence. Feature 009 stays **DEFER**.
