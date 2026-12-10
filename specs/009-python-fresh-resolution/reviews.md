@@ -855,3 +855,75 @@ candidate also rejects mbox framing and refuses to refetch an evicted
 Simple response. A fresh non-author verified the final corrections.
 No model or effort override was requested. Reviewer resource telemetry
 is unavailable. Feature 009 remains **DEFER**.
+
+## Run 009-0031 — T003 installed worker and C1
+
+The parent qualifies the fixed non-editable installation, the pinned
+resolver libraries and both preventive controls before spawning the
+worker. It passes only admitted declarations, runtime context and
+selected trust over a bounded private protocol. The isolated worker
+uses the T002 reader, validates compatible wheel metadata, resolves
+the complete named graph and returns typed dates or an allowlisted
+age failure for each selected direct version. The reply binds the
+original declaration digest and runtime. The parent refuses incomplete
+or unexpected rows and owns the 120-second wall lifetime.
+
+### Installed offline verification — C1 COMPLETE
+
+A fresh non-editable installation from staged source on CPython 3.11.0
+and macOS 26.7.3 arm64 used the T001 hash-verified wheelhouse. Normal
+dependency processing supplied packaging 26.0 and resolvelib 1.2.1.
+`pip check` passed. The separately built verification wheel contained
+the same five worker modules as the installed candidate. The checkout
+ran the existing schema 3 static scan without either resolver library.
+
+The out-of-distribution harness used the installed worker entry and
+parent supervisor with injected DNS, socket and TLS effects. It replayed
+28 Simple listings, 28 sidecars and seven age responses. All seven
+selected versions and comparison dates matched 009-0026. The replay
+issued no live requests. Four legacy `License-File` diagnostics and
+22 excluded malformed index `Requires-Python` entries matched the
+retained evidence. The reply and age requests covered only the direct
+population.
+
+Preflight checks refused unavailable controls, incompatible or missing
+tooling, a checkout shadow, and foreign loaded or symlinked tooling.
+The trust witness covered an explicit CA file, Python-selected file and
+directory, and pip-bundled fallback. Synthetic sidecars proved refusal
+of an active local reference, a wrong digest and a wrong identity. A
+single failed age lookup preserved sibling rows. An age-path redirect
+or a transitive row injected into the reply discarded the proposal.
+The supervisor killed and reaped the actual worker while its injected
+DNS call blocked. The exact unmodified production command independently
+returned a protocol refusal for malformed input. Resolver success and
+blocked DNS were fixture proofs with injected effects. No real DNS or
+TLS handshake was attempted.
+
+### Independent implementation review and correction — COMPLETE / APPROVE
+
+Initial review reproduced mismatched tooling import ownership, ambient
+TLS key logging, a malformed age field discarding successful sibling
+rows, and a line separator that could hide an unsupported declaration
+behind a comment. The corrected candidate binds discovery and imports
+to the verified installation, rejects foreign submodules and symlinks,
+builds preview trust without ambient key logging, preserves row-local
+age failure, and shares static discovery's line boundaries. A fresh
+non-author matched the corrected freeze and independently verified
+closure and the worker, registry and PyPI regression tests.
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| `libyears/python_preview_protocol.py` | `eabe13454dc95194565c0484afb521e1cb5d7052d09dd8ab33d2d58a5d0255ad` |
+| `libyears/python_preview_resolver.py` | `cfe70c0cf1470624c231a3d84d23b9c4fa0931a57ca8fb1bd1ac11eb4b699404` |
+| `libyears/python_preview_supervisor.py` | `07bd9c5c531c1a59226772883907f68fc28ee05bbac5e44fcb6cb9d8d0b3c3d` |
+| `libyears/python_preview_trust.py` | `30f2098b85e383aa0380073acc4b5f3e06e04f48441c4ba5759a551441b06586` |
+| `libyears/python_preview_worker.py` | `7011a91c95db905fd3db171e351e9cd263fb322048bde248bb93f3aa1bd7d837` |
+| `libyears/registry.py` | `daafbd305779d37d4ca3b75354e30ffaaedca62cee31287f69a217cef4cefef0` |
+| `tests/test_python_preview_worker.py` | `18df357b75e860d3f0e7a7cbe65dd58f011c70333df8405ed6211df3f40120e1` |
+
+All 17 focused worker tests passed with the reviewed libraries. The full
+deterministic suite ran 1,298 tests with one expected filesystem skip.
+No model or effort override was requested. Reviewer resource telemetry
+is unavailable. T004 with installed checkpoint C2 is next under separate
+authority. Ordinary CLI behavior and Feature 009's **DEFER** status
+remain in place.

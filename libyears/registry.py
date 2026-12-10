@@ -153,13 +153,22 @@ def _regular_readable_file(path: Path) -> bool:
 
 def select_tls_context(ca_bundle: str | None = None) -> tuple[ssl.SSLContext, str]:
     """Select verified trust using explicit, Python, then pip-bundled trust."""
+    context, label, _, _ = _select_tls_context(ca_bundle)
+    return context, label
+
+
+def _select_tls_context(
+    ca_bundle: str | None, *, context_factory=None,
+) -> tuple[ssl.SSLContext, str, Path | None, tuple[Path, ...]]:
+    """Also identify lazy OpenSSL CA directories for supervised workers."""
+    create_context = context_factory or ssl.create_default_context
     if ca_bundle:
-        return ssl.create_default_context(cafile=ca_bundle), f"explicit CA bundle: {ca_bundle}"
+        return create_context(cafile=ca_bundle), f"explicit CA bundle: {ca_bundle}", Path(ca_bundle), ()
 
     env_file = os.environ.get("SSL_CERT_FILE")
     env_dir = os.environ.get("SSL_CERT_DIR")
     try:
-        context = ssl.create_default_context()
+        context = create_context()
     except (OSError, ssl.SSLError):
         if env_file or env_dir:
             raise
@@ -170,28 +179,29 @@ def select_tls_context(ca_bundle: str | None = None) -> tuple[ssl.SSLContext, st
         cafile = paths.cafile
         capath = paths.capath
         usable_path = bool(cafile and _regular_readable_file(Path(cafile)))
-        directory_paths = [path for value in (env_dir, capath) if value for path in value.split(os.pathsep)]
-        usable_path = usable_path or any(
-            Path(path).is_dir() and os.access(path, os.R_OK) for path in directory_paths
+        directory_paths = tuple(
+            Path(path) for path in (env_dir if env_dir is not None else capath or "").split(os.pathsep)
+            if path and Path(path).is_dir() and os.access(path, os.R_OK)
         )
-        if context.get_ca_certs() or usable_path:
+        if context.get_ca_certs() or usable_path or directory_paths:
+            selected_file = Path(cafile) if usable_path else None
             if env_file:
-                return context, "SSL_CERT_FILE"
+                return context, "SSL_CERT_FILE", selected_file, directory_paths
             if env_dir:
-                return context, "SSL_CERT_DIR"
-            return context, "Python default trust store"
+                return context, "SSL_CERT_DIR", selected_file, directory_paths
+            return context, "Python default trust store", selected_file, directory_paths
 
     for candidate in _pip_ca_candidates():
         if not _regular_readable_file(candidate):
             continue
         try:
-            context = ssl.create_default_context(cafile=str(candidate))
+            context = create_context(cafile=str(candidate))
         except (OSError, ssl.SSLError):
             continue
         if context.get_ca_certs():
-            return context, "pip-bundled CA fallback"
+            return context, "pip-bundled CA fallback", candidate, ()
 
-    return ssl.create_default_context(), "Python default trust store"
+    return create_context(), "Python default trust store", None, ()
 
 
 class VerifiedJSONTransport:

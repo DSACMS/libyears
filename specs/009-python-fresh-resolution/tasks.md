@@ -8,8 +8,9 @@ status. T001 is **COMPLETE** in
 [run 009-0029](reviews.md#run-009-0029--t001-packaging-verification).
 T002 is **COMPLETE** in
 [run 009-0030](reviews.md#run-009-0030--t002-pypi-boundary-verification).
-T003–T004 remain open. Execution beyond T002 requires separate human
-authority. The graph authorizes neither live testing nor publication.
+T003 and installed checkpoint C1 are **COMPLETE** in
+[run 009-0031](reviews.md#run-009-0031--t003-installed-worker-and-c1).
+T004 remains open and requires separate human authority. The graph authorizes neither live testing nor publication.
 Use the [repository workflow](../../SDD_WORKFLOW.md) for focused tests,
 independent checkpoints, corrections and authorized local task commits.
 
