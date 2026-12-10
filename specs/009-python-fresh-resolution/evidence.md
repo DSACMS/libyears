@@ -970,3 +970,46 @@ that distinguishes missing, duplicate, malformed, and unsupported
 acceptance. If one further GET is authorized, verify its digest first and
 report only the sanitized version or the refusal classification. This run
 ended at the sidecar without resuming the pandas graph.
+
+## Run 009-0022 — Captured python-dateutil sidecar declares Core Metadata 2.5
+
+**One `Metadata-Version: 2.5` declaration. Identity remains unverified.**
+The header is well formed and 2.5 is a standardized Core Metadata version.
+The pinned packaging 25.0 parser supports versions through 2.4 and
+reproduced its strict `metadata-version` refusal on the retained bytes.
+The already available pip 25.3 environment also vendors packaging 25.0
+with the same metadata-version support. Neither provided a strict 2.5
+comparison. No tooling was installed or upgraded. [Core Metadata specification](https://packaging.python.org/en/latest/specifications/core-metadata/#metadata-version)
+
+The retained 009-0019 Simple listing and receipt bound the candidate
+`python_dateutil-4.0.0-py3-none-any.whl` to the exact advertised sidecar.
+One GET at 2026-12-10T15:38:38Z returned HTTP 200 with
+`binary/octet-stream` and 7,341 bytes. The existing bound-sidecar
+media-type correction admitted it. The destination passed admission
+before DNS, the connection used checked public IPv4 and
+hostname-verified TLS 1.3, and the existing 12-second socket timeout,
+120-second attempt ceiling and 256 KiB cap applied. There was one
+address lookup, TCP connection and HTTP send. No redirects, retries,
+index refresh or other package requests occurred.
+
+The body matched advertised SHA-256
+`39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907`.
+The exact bytes and receipt were saved in the local observation directory
+for this run before any metadata parse. The receipt marks the capture
+`diagnostic_only` and links the wheel and sidecar URLs to the retained
+Simple capture and its SHA-256
+`c89ca2e6ee5fb152d49a169067c02b9f651abdf57962c3c20edc1bbb2e298b68`.
+Offline fixtures showed that a digest match survives strict parser
+refusal, a mismatch creates no evidence, and the bounded header diagnostic
+distinguishes missing, duplicate, malformed and unsupported versions.
+The offline replay rechecked the binding and digest before inspecting
+the header and invoking the existing strict parser. It accepted no
+package name, version or dependency fields.
+
+**Next offline step, separately authorized.** Replay the retained bytes
+with a trusted strict parser that supports Core Metadata 2.5. Packaging
+26.0 introduced the Core Metadata 2.5 import-name support in PEP 794 and
+is a concrete candidate. Recheck the digest, normalized name, exact
+version, and applicable dependency fields. Keep the captured bytes
+diagnostic-only until those checks pass. Feature 009 stays **DEFER** and
+the pandas graph remains outside this run. [Packaging 26.0 changelog](https://packaging.pypa.io/en/stable/changelog.html)
