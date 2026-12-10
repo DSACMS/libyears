@@ -1065,3 +1065,60 @@ This closes only the isolated pandas experiment. It combines retained
 listings and sidecars with a live age comparator. The full metrics
 environment and the product preview remain unevaluated. Feature 009
 stays **DEFER**.
+
+## Run 009-0024 — Public metrics preview stopped at pygal metadata
+
+**Ordinary Python coverage was 0/7. No Fresh resolution preview result.**
+The owned resolver exhausted its eligible pygal candidates. All five
+digest-matched wheel sidecars for pygal 3.0.5, 3.1.0, 3.1.1, 3.1.2 and
+3.1.3 declared Core Metadata 2.1 and included `License-File`, which strict
+packaging 26.0 rejects for that metadata version. The five admitted
+`metrics-dash-backend-tools` candidates (0.1.0, 0.1.1, 0.1.2, 0.1.3 and
+0.1.5) all required `pygal>=3.0.5,<4.0.0`. Candidate refusal and replay
+left that constraint unsatisfied. No final direct pins, age requests,
+or preview total were produced.
+
+The checkout identified as `DSACMS/metrics` at
+`13b2cd48f7bce032351cb54cbba20cfe309a8df7` was clean before and after.
+The root requirements, npm manifest and npm lock bytes were identical
+across the run. The ordinary invocation ran on that checkout first
+with external effects disabled. Its Python rows were requests, pygal,
+pandas, pytest, pylint, metrics-dash-backend-tools and `urllib3>=2.6.3`.
+The npm sibling reported unknown coverage and 0/0 measured. It had no
+registry requests and stayed separate from the Python preview.
+
+The prototype used CPython 3.11.0 on macOS 26.7.3 arm64 with the retained
+packaging 26.0 and resolvelib 1.2.1. The scratch candidate filter refused
+22 older pylint wheel rows with malformed `Requires-Python` specifiers
+and could still evaluate independently eligible wheels. An offline replay
+verified that behavior before continuing. The resolver also excluded
+individual digest-matched pygal candidates whose complete Core Metadata
+failed strict parsing. It reused all successful captures on continuation
+and retained the rejected sidecars as diagnostic-only. No fields were
+removed or rewritten to obtain acceptance.
+
+Validated backend-tools metadata required `pandas>=2.2.3,<3.0.0` in
+every candidate considered. The resolver therefore reached and validated
+pandas 2.3.3 as a candidate, matching the historical demo's pandas pin.
+The dependency bound explains why this graph considered an older pandas
+than the isolated 009-0023 preview. The historical pip report remains
+unavailable, so its exact reasoning and displayed total cannot be
+reconstructed. No pandas selection was accepted for the current graph.
+
+The run used **22 of 48 HTTPS requests**, 11 Simple listings and 11
+sidecars, with no age lookups. New listings supplied the candidate time
+basis. The NumPy 2.4.6 sidecar from 009-0019 was reused only after its
+wheel URL and digest matched the newly admitted listing. The reader
+used pre-contact destination admission, checked public numeric IPv4,
+hostname-verified TLS 1.3, bounded reads, 12-second socket timeouts and
+the existing per-attempt time limit. The single request journal persisted
+across scratch corrections and no URL was requested twice. No redirects,
+full wheels, builds, or installations took place. Offline replay
+reproduced the same unsatisfied constraint with zero network effects.
+
+**Smallest next decision.** Decide whether to retain strict refusal or
+authorize a compatibility policy for the demonstrated legacy
+`License-File` mismatch. The captured graph prefix and all five refused
+sidecars allow an offline test without refetching. The current evidence
+supports no shipped metrics preview slice. The isolated pandas result
+remains a single-root feasibility witness and Feature 009 stays **DEFER**.
