@@ -23,8 +23,9 @@ these standing rules. Approved ecosystem contracts remain in their existing home
 ## Runtime
 
 - Python 3.11+
-- Python standard library only
-- No third-party runtime dependencies
+- Static scans from a source checkout require only the Python standard library.
+- A normal installation includes the two pinned resolver libraries for the
+  approved Feature 009 slice. Static scanning does not import them.
 - No database
 - No server
 - No containers
@@ -55,7 +56,7 @@ JSON output:
 
 ## Engineering Rules
 
-- Do not add third-party runtime dependencies.
+- Third-party runtime dependencies are limited to the approved Feature 009 pins.
 - Do not change metric semantics without explicit instruction.
 - Do not guess missing dependency versions or release dates.
 - Prefer returning "unmeasurable" with a reason over fabricating data.

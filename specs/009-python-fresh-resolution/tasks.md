@@ -4,9 +4,10 @@
 
 The [specification](spec.md) and [plan](plan.md#run-009-0028--installed-resolver-slice)
 govern this first slice. The [review record](reviews.md) carries approval
-status. All tasks are open. Execution requires separate human authority
-for the implementation phase, including any local build and install
-checks. The graph authorizes neither live testing nor publication.
+status. T001 is **COMPLETE** in
+[run 009-0029](reviews.md#run-009-0029--t001-packaging-verification).
+T002–T004 remain open. Execution beyond T001 requires separate human
+authority. The graph authorizes neither live testing nor publication.
 Use the [repository workflow](../../SDD_WORKFLOW.md) for focused tests,
 independent checkpoints, corrections and authorized local task commits.
 

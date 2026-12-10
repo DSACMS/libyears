@@ -12,12 +12,15 @@ Use Python 3.11+. See [Quick start](README.md#quick-start) for CLI examples.
 
 ### Building dependencies
 
-There are no third-party runtime or test dependencies to install. Tests use
-`unittest` and `unittest.mock` from the standard library.
+The static checkout and its test suite use only the standard library.
+A regular install includes the pinned `packaging` and `resolvelib`
+dependencies for Feature 009.
 
 ### Building the Project
 
-No compilation, packaging, or build step is configured. Run from the repository root:
+A regular local installation uses `python -m pip install .` from trusted
+Libyears source and builds a pure-Python wheel. For static development work
+without an installation, run from the repository root:
 
 ```sh
 python -m libyears --help
@@ -39,8 +42,8 @@ appropriate. Use mocked registry responses. Report commands and outcomes in the 
 
 ### Coding Style and Linters
 
-Follow [AGENTS.md](AGENTS.md). Keep modules small; do not add third-party
-application dependencies or unrelated refactors. Keep network operations behind
+Follow [AGENTS.md](AGENTS.md). Keep modules small and third-party runtime
+dependencies within the approved Feature 009 pins. Keep network operations behind
 registry adapters and human output separate from JSON serialization. No Python
 formatter or linter is currently configured. Repository checks use `repolinter lint .`.
 

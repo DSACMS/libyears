@@ -2,7 +2,11 @@
 
 ## 1. Goal
 
-Implement a dependency-free CLI that calculates the CHAOSS Libyears metric for a local source repository.
+Implement a CLI that calculates the CHAOSS Libyears metric for a local source
+repository. Static scans from a checkout require only the Python standard
+library. A normal installation includes the two pinned resolver libraries
+specified for [Feature 009](specs/009-python-fresh-resolution/spec.md).
+The automatic preview is pending implementation.
 
 The current implementation supports direct Python, npm, RubyGems, bounded NuGet
 project snapshots and bounded Maven plural dependency-age views.

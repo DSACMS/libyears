@@ -7,8 +7,18 @@ freshness alongside measurement coverage; age alone does not indicate security r
 ## Quick start
 
 Use Python 3.11+ and obtain a [source checkout or archive](https://github.com/DSACMS/libyears).
-Open a terminal in its root. There are no third-party runtime dependencies and no
-build or installation step; run the module from that checkout:
+For a regular installation, run this once from the trusted Libyears source:
+
+```bash
+python3 -m pip install .
+```
+
+Then run `python3 -m libyears /path/to/repository` with the same Python.
+The installation includes pinned resolver libraries for Feature 009, whose
+automatic preview is pending implementation.
+
+For a static scan without installing Libyears or the resolver libraries,
+open a terminal in the checkout root and run:
 
 ```bash
 python3 -m libyears .

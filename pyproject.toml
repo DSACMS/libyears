@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsacms-libyears"
+version = "0.1.2.dev0"
+description = "Measure dependency freshness with the CHAOSS Libyears metric"
+requires-python = ">=3.11"
+license = "CC0-1.0 AND Apache-2.0"
+license-files = [
+    "LICENSE",
+    "third_party/maven-3.9.11/LICENSE",
+    "third_party/maven-3.9.11/NOTICE",
+]
+dependencies = [
+    "packaging==26.0",
+    "resolvelib==1.2.1",
+]
+
+[tool.setuptools]
+packages = ["libyears"]
+include-package-data = false

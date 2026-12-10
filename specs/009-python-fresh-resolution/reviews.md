@@ -739,3 +739,68 @@ The first execution gate is T001, including a qualified local build and
 install and a verified setuptools artifact. Bounded acquisition
 authority is needed if that build artifact is unavailable. Live
 validation and publication remain separately authorized gates.
+
+## Run 009-0029 — T001 packaging verification
+
+**T001 COMPLETE.** The human authorized the local packaging task, its
+scratch installation, and bounded acquisition of a missing pinned wheel.
+Base HEAD was `6eee6170e75d18be808fd7a175acb81ec7692c6f`. The project
+metadata introduces the local distribution `dsacms-libyears` at the
+development version `0.1.2.dev0` and retains the existing
+`python -m libyears` entry point. Its two regular runtime dependencies
+are `packaging==26.0` and `resolvelib==1.2.1`. Checkout scanning and
+the deterministic suite still use only the standard library.
+
+| Wheel used for the witness | Provenance and SHA-256 |
+| --- | --- |
+| setuptools 77.0.3 | [Pinned PyPI release metadata](https://pypi.org/pypi/setuptools/77.0.3/json), `67122e78221da5cf550ddd04cf8742c8fe12094483749a792d56cd669d6cf58c` |
+| packaging 26.0 | Verified retained run 009-0023 wheel, `b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529` |
+| resolvelib 1.2.1 | Verified retained run 009-0017 wheel, `fb06b66c8da04172d9e72a21d7d06186d8919e32ae5ab5cdf5b9d920be805ac2` |
+
+Two verified HTTPS requests acquired the exact non-yanked universal
+setuptools wheel and its release metadata. Its digest and byte length
+matched the release entry. A private clean source copy overlaid the
+five frozen T001 files from the candidate. On CPython 3.11.0 and macOS
+26.7.3 arm64, pip 22.3 installed the package into a fresh venv:
+
+```sh
+python -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir \
+  install --no-index --find-links WHEELHOUSE --report REPORT SOURCE
+```
+
+Build isolation and normal dependency processing used the three local
+wheels. The installer report marked both runtime pins as dependencies,
+and `pip check` reported no broken requirements. A separate wheel
+build using the same staged source and fixed build timestamp matched
+the wheel recorded by the install
+(`2f97b24a3982bbf43961e677d5df5422c4e5090a05c02e417a54b5ca7289e263`).
+Inspection matched all 58 Libyears modules against source and installed
+bytes, including the existing workers, and verified package metadata,
+the root license and the Apache license and notice. The wheel
+contained no unrelated or private files.
+
+The module command outside the source tree in the installed venv and
+directly from the staged checkout in a separate venv without either
+library produced byte-identical schema 3 output for one unpinned Python
+declaration. The Python static result was 0/1 measured. The deterministic
+source suite ran 1,261 tests with one expected skip for a case-folding
+filesystem. No runtime code, resolver integration, live scan, or release
+changed. The new wheel remains private evidence.
+
+### Independent T001 review — COMPLETE / APPROVE
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| pyproject.toml | `993eb8192ef574bda78f4dc5a71a0f129d653ce00ec72d74526e5ae32001fc5f` |
+| AGENTS.md | `201705c7e5bdc3b2b7d182390955389f37004c9ea23e577514ed865012173741` |
+| SPEC.md | `e2efb26b27baf5bf705417c541226b9cb3cbda93f7017d27d9434dbe9fd92315` |
+| README.md | `fe8ca1c9db0006a1aba1ae86ab7efbfedd5eee59dfda138656387e510f40badf` |
+| CONTRIBUTING.md | `0a76ac2ff232240678ce70e99215f62b0ce5ad05a5127f8386d1b3afe12b768d` |
+
+A fresh read-only non-author matched the frozen inputs and checked the
+wheelhouse provenance, normal offline installation, installed module
+ownership, wheel and license contents, and the identical scan outputs.
+The reviewer did not rerun installs, scans or the suite. No model or
+effort override was requested. Actual reviewer resource telemetry is
+unavailable. T002, owned public PyPI admission and transport, is next
+under separate implementation authority. Feature 009 remains **DEFER**.
