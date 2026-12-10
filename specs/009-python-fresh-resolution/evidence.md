@@ -1122,3 +1122,48 @@ authorize a compatibility policy for the demonstrated legacy
 sidecars allow an offline test without refetching. The current evidence
 supports no shipped metrics preview slice. The isolated pandas result
 remains a single-root feasibility witness and Feature 009 stays **DEFER**.
+
+## Run 009-0025 — Legacy License-File admitted, metrics request budget exhausted
+
+**Ordinary Python remained 0/7. The Fresh resolution preview stopped
+before requesting the pluggy 1.7.0 sidecar.** The cumulative journal
+reached 48 of 48 HTTPS requests. The current run used all 26 remaining
+requests, 14 Simple listings and 12 sidecars. The pluggy listing was
+captured and its sidecar request never reached DNS. The graph remained
+incomplete. There were no final direct pins, age requests, measured
+preview coverage or libyears total.
+
+The scratch provider treated the selected legacy `License-File` version
+mismatch as an informational diagnostic. It first checked SHA-256 and
+header framing, then attempted strict parsing. When the specific
+version mismatch was the only parser failure, the provider validated
+the remaining parsed fields strictly without interpreting license
+paths or changing the retained bytes. Unknown fields and errors in
+framing, format, identity, Python compatibility, or dependencies
+continued to refuse. Candidate ordering and wheel admission stayed
+under the existing rules.
+
+Offline checks admitted all five previously refused pygal sidecars
+with identical body bytes. Ten negative fixtures verified refusals for
+bad digest, name, version, dependency specifier or marker, active URL
+or extras, unknown field, header framing and unsupported metadata
+format. In the resumed traversal the information-level compatibility
+summary counted three candidates with the same `License-File` finding:
+pygal 3.1.3, dill 0.4.1 and mccabe 0.7.0. The five targeted pygal
+checks included four versions the resumed traversal did not need.
+
+The prior journal and response bytes were carried forward intact.
+The reader reused existing responses as needed without refetching. The live reader retained the same destination,
+TLS, timeout and response-size rules and observed 26 DNS lookups,
+26 connections and 26 HTTP sends. Byte and digest checks passed on
+all 26 new receipts, and the budget stop replayed offline with zero
+external effects. The verified metrics revision and root requirements,
+npm manifest and npm lock remained unchanged. The npm sibling stayed
+separate at unknown coverage and 0/0 measured. Production code and
+Feature 009's **DEFER** disposition were preserved.
+
+The private evidence contains the cumulative request journal, cached
+listing and sidecar bodies with receipts, rule fixtures, and replay
+output. With separate authorization for additional requests, resume
+at the bound pluggy 1.7.0 sidecar, then complete dependency validation
+before any direct age lookup. The retained prefix needs no refetch.
