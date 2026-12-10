@@ -804,3 +804,54 @@ The reviewer did not rerun installs, scans or the suite. No model or
 effort override was requested. Actual reviewer resource telemetry is
 unavailable. T002, owned public PyPI admission and transport, is next
 under separate implementation authority. Feature 009 remains **DEFER**.
+
+## Run 009-0030 — T002 PyPI boundary verification
+
+T002 adds fixed public PyPI Simple and direct-age routes and fetches a
+wheel sidecar only when its exact URL, filename and SHA-256 originate
+in a unique admitted Simple entry. The reader accepts
+`binary/octet-stream` for bound sidecars. It checks the digest before
+reading literal metadata identity fields. The age route verifies
+project identity and uses the existing release-date calculation.
+
+The real transport path was driven offline with an instrumented DNS,
+socket and TLS layer. Unsupported names and artifact links stopped
+before contact or candidate file access. The tests witnessed a checked
+numeric peer, verified hostname TLS before HTTP, redirect and
+rate-limit stops, bounded headers and bodies, and no automatic retry.
+A policy refusal ends the attempt. An ordinary age retrieval failure
+can leave just that direct row unmeasurable. The reader counts outgoing
+HTTP attempts by role and bounds the attempt-local response cache.
+The request deadline includes time spent in DNS when an answer returns.
+Synchronous OS name resolution depends on T003 worker supervision for
+hard timeout and process cleanup.
+
+The receipt-bound 009-0026 replay exercised 28 Simple responses,
+36 sidecars and seven direct age responses through the T002 entry
+point and wire parser. All hashes and direct date pairs verified.
+These 71 offline responses include previously reused captures. The
+historical experiment's 68 new requests remain a separate count.
+This run made zero live requests and accessed no target checkout. The
+45 focused tests passed. The full deterministic suite ran 1,281 tests
+with one expected case-folding filesystem skip. Dependency selection
+and preview output remain T003 and T004 work.
+
+### Independent T002 review — COMPLETE / APPROVE
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| `libyears/pypi.py` | `ee9e8b1e62a2cf975cb7ca65f3f185e2d5add4f81cf93dadd140cd724ba131be` |
+| `libyears/pypi_preview.py` | `fe7bb8fbc359efb9465dbfe1b6c4545baa07d8b3b95b84c2c24fc022d7157a0a` |
+| `libyears/pypi_preview_http.py` | `f7efe8ce4938e6c71bea70bb42ccb3e79874b1cfbe7c407c1c03139639dcf924` |
+| `tests/test_pypi_preview.py` | `8746388df09b405da3e2bd4e391401608f891d87ba95f7736cc24e914d50b05c` |
+
+Independent review reproduced duplicate-key age ambiguity, encoded
+metadata identity acceptance, special-use address classification gaps,
+and a transport read failure misclassified as a TLS policy stop. The
+corrections reject duplicate preview JSON keys, require literal
+identity fields, reject the special-use answers before dial, and keep
+post-handshake read failures local for age comparisons. The frozen
+candidate also rejects mbox framing and refuses to refetch an evicted
+Simple response. A fresh non-author verified the final corrections.
+No model or effort override was requested. Reviewer resource telemetry
+is unavailable. Feature 009 remains **DEFER**.

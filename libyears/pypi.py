@@ -88,39 +88,72 @@ class PyPIAdapter:
                 name, used_version, REGISTRY_ERROR, response_body.diagnostic
             )
 
-        try:
-            payload = json.loads(response_body.decode("utf-8"))
-        except (AttributeError, TypeError, UnicodeError, json.JSONDecodeError):
-            return RegistryFailure(name, used_version, INVALID_REGISTRY_RESPONSE, "malformed registry response (invalid JSON)")
-
-        if not isinstance(payload, dict) or not isinstance(payload.get("releases"), dict):
-            return RegistryFailure(name, used_version, INVALID_REGISTRY_RESPONSE, "malformed registry response (unexpected structure)")
-        releases = payload["releases"]
-        if used_version not in releases:
-            return RegistryFailure(name, used_version, VERSION_NOT_FOUND)
-
-        used_files = _release_files(releases[used_version])
-        if not used_files:
-            return RegistryFailure(name, used_version, RELEASE_DATE_MISSING)
-        used_release_time = _canonical_release_time(used_files)
-
-        candidates: list[tuple[datetime, str]] = []
-        for version, release in releases.items():
-            if not isinstance(version, str) or _is_prerelease(version):
-                continue
-            files = _release_files(release)
-            if not files or all(yanked for _, yanked in files):
-                continue
-            release_time = _canonical_release_time(files)
-            if release_time is not None:
-                candidates.append((release_time, version))
-        if not candidates:
-            return RegistryFailure(name, used_version, NO_STABLE_RELEASE)
-
-        latest_timestamp, latest_version = max(candidates, key=lambda candidate: candidate[0])
-        return PyPIResult(name, used_version, used_release_time, latest_version, latest_timestamp)
+        return release_dates(name, used_version, response_body)
 
     resolve = lookup
+
+
+def _unique_object(pairs):
+    value = {}
+    for key, entry in pairs:
+        if key in value:
+            raise ValueError("duplicate JSON member")
+        value[key] = entry
+    return value
+
+
+def _invalid_constant(_):
+    raise ValueError("invalid JSON constant")
+
+
+def decode_preview_json(body: bytes):
+    """Decode a registry document without ambiguous members or non-JSON constants."""
+    return json.loads(body.decode("utf-8"), object_pairs_hook=_unique_object,
+                      parse_constant=_invalid_constant)
+
+
+def release_dates(
+    name: str, used_version: str, response_body: bytes, *, require_project_identity: bool = False
+) -> PyPIResult | RegistryFailure:
+    """Read the dates from an admitted PyPI JSON response."""
+    try:
+        payload = (decode_preview_json(response_body) if require_project_identity
+                   else json.loads(response_body.decode("utf-8")))
+    except (AttributeError, TypeError, ValueError, RecursionError):
+        return RegistryFailure(name, used_version, INVALID_REGISTRY_RESPONSE, "malformed registry response (invalid JSON)")
+
+    if not isinstance(payload, dict) or not isinstance(payload.get("releases"), dict):
+        return RegistryFailure(name, used_version, INVALID_REGISTRY_RESPONSE, "malformed registry response (unexpected structure)")
+    if require_project_identity:
+        info = payload.get("info")
+        returned_name = info.get("name") if isinstance(info, dict) else None
+        if (not isinstance(returned_name, str) or not returned_name.isascii()
+                or re.sub(r"[-_.]+", "-", returned_name).lower() != name):
+            return RegistryFailure(name, used_version, INVALID_REGISTRY_RESPONSE, "PyPI project identity mismatch")
+    releases = payload["releases"]
+    if used_version not in releases:
+        return RegistryFailure(name, used_version, VERSION_NOT_FOUND)
+
+    used_files = _release_files(releases[used_version])
+    if not used_files:
+        return RegistryFailure(name, used_version, RELEASE_DATE_MISSING)
+    used_release_time = _canonical_release_time(used_files)
+
+    candidates: list[tuple[datetime, str]] = []
+    for version, release in releases.items():
+        if not isinstance(version, str) or _is_prerelease(version):
+            continue
+        files = _release_files(release)
+        if not files or all(yanked for _, yanked in files):
+            continue
+        release_time = _canonical_release_time(files)
+        if release_time is not None:
+            candidates.append((release_time, version))
+    if not candidates:
+        return RegistryFailure(name, used_version, NO_STABLE_RELEASE)
+
+    latest_timestamp, latest_version = max(candidates, key=lambda candidate: candidate[0])
+    return PyPIResult(name, used_version, used_release_time, latest_version, latest_timestamp)
 
 
 def lookup_package(
