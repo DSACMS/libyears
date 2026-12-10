@@ -1013,3 +1013,55 @@ is a concrete candidate. Recheck the digest, normalized name, exact
 version, and applicable dependency fields. Keep the captured bytes
 diagnostic-only until those checks pass. Feature 009 stays **DEFER** and
 the pandas graph remains outside this run. [Packaging 26.0 changelog](https://packaging.pypa.io/en/stable/changelog.html)
+
+## Run 009-0023 — Isolated pandas fresh-resolution preview completed
+
+**Static 0/1 measured. Isolated pandas fresh-resolution preview 1/1
+measured, 0.0 libyears.** The bare `pandas` declaration produced
+`non_exact_version` statically. On CPython 3.11.0 and macOS 26.7.3 arm64,
+the owned provider selected pandas **3.1.2** from the retained compatible,
+non-yanked `cp311-cp311-macosx_11_0_arm64` wheel evidence. The existing
+Libyears measurement path received only the pandas pin via an in-memory
+snapshot. Its PyPI comparator also returned 3.1.2, with the canonical
+release timestamp `2026-11-30T17:12:33.275630+00:00` on both sides.
+The internal attribution remained `resolved_snapshot`. The experiment
+labels this measurement an isolated fresh-resolution preview.
+
+| Selected package | Version | Active requirements |
+| --- | --- | --- |
+| pandas | 3.1.2 | `numpy>=2.0.2` under Python 3.11 and `python-dateutil>=2.9.0` |
+| NumPy | 2.4.6 | None |
+| python-dateutil | 4.0.0 | `tzdata` |
+| tzdata | 2026.6 | None |
+
+Before the preview, packaging 26.0 strictly validated the retained
+7,341-byte python-dateutil Core Metadata 2.5 sidecar offline. Its
+advertised SHA-256, normalized name, exact version, Python requirement
+and active dependency fields passed. It was eligible for this experiment
+without another GET. The original diagnostic capture is preserved.
+
+The run reused five HTTP bodies from 009-0019 and the one sidecar from
+009-0022 after verifying the retained receipts, hashes and applicability.
+The new preview used **3 of 16** HTTPS requests for the tzdata Simple
+listing, the advertised tzdata wheel metadata sidecar and the pandas
+age comparison. The sidecars matched their advertised digests, then
+passed strict metadata and identity checks. The reader enforced
+destination admission, checked public numeric IPv4 dials, verified
+hostname TLS 1.3, bounded response reads and recorded one HTTP send
+per request. The full selection and age replayed offline with identical
+results and zero network effects. Transitive packages contributed no
+rows or age requests.
+
+Two separate verified HTTPS requests obtained the packaging 26.0
+release metadata and universal wheel. The wheel matched advertised
+SHA-256 `b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529`.
+That wheel and the retained hash-verified resolvelib 1.2.1 wheel were
+installed into a new scratch venv using only local files and required
+hashes. No target dependency wheels were downloaded or installed.
+The original prototype, dedicated resolver and Codex environments
+were preserved.
+
+This closes only the isolated pandas experiment. It combines retained
+listings and sidecars with a live age comparator. The full metrics
+environment and the product preview remain unevaluated. Feature 009
+stays **DEFER**.
