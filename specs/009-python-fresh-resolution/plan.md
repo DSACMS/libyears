@@ -1,6 +1,189 @@
 # Feature 009 — Planning disposition
 
-## Current disposition — static-first automatic preview
+## Run 009-0027 — Owned resolver implementation slice
+
+**DEFER pending review and implementation authority.** The human selected
+the Libyears-owned prototype for planning. The
+[completed metrics run](evidence.md#run-009-0026--metrics-fresh-resolution-preview-completed)
+established a useful selection and measurement path. It does not qualify
+a production worker or an automatic cold scan. The proposed release is
+one ordinary static-first scan on a qualified interpreter, with optional
+tooling, the existing source eligibility, metadata-only public PyPI
+resolution and direct-only age measurement. The pinned pip and uv designs,
+the earlier deferred gate, and the RAM-disk and P5 records are historical.
+
+### Optional tooling
+
+Start with the demonstrated CPython 3.11 macOS arm64 configuration and
+exactly the verified `packaging==26.0` and `resolvelib==1.2.1` pair.
+The implementation will add a small optional requirements file with
+exact versions and verified wheel hashes. A maintainer creates a trusted
+venv outside the target, verifies the pinned wheels and installs that
+file with local wheels using pip's `--no-index --no-deps --require-hashes`
+options. Run the ordinary `python -m libyears PATH` from the trusted
+Libyears checkout with that venv's interpreter. One-time setup is the
+price of keeping the base CLI dependency-free. An ordinary scan in a
+stock environment keeps its static result and gives eligible users a
+short setup reason. Immediate preview availability on an unprovisioned
+installation would require a different distribution decision.
+
+After the static trigger passes, discover tooling only in the running
+interpreter's own provisioned venv. Validate the platform, fixed
+venv-local site-packages location, supported distribution versions and
+import origins. Use a fixed owned worker entered with `-I -S -B` and
+absolute trusted code and tooling paths, from a private working directory.
+Pass a sanitized bounded protocol with no inherited Python import or
+resolver configuration and no target paths. Use only the trusted Libyears
+source or installed package and that venv's known site-packages in the
+worker's import search. Missing tooling, unsupported layouts, wrong
+versions, or missing controls end in static findings before preview DNS.
+Exercise that path with path shadowing and unsupported-layout fixtures.
+Preserve the existing verified TLS trust policy and avoid exposing trust
+locations. No ambient package search or installer runs during a scan.
+The parent qualifies trust with the existing Python precedence:
+explicit `--ca-bundle`, Python default trust including authorized
+`SSL_CERT_FILE` or `SSL_CERT_DIR`, then the pip-bundled CA fallback
+when applicable. Pass only the selected trust inputs in the bounded
+private worker control message. The child constructs a verified context
+from those inputs without inheriting the trust variables or
+rediscovering a pip bundle from `sys.prefix` under `-S`. No trust
+path appears in output.
+
+To upgrade, select and hash a new pair, verify the public metadata and
+provider interfaces, and run the offline graph, metadata-negative,
+transport-effect, and absent-tooling CLI cases below in a fresh provisioned
+venv. Publish an updated pin and matching support check only after those
+checks and review. A static-only test run uses an interpreter with
+neither library. No vendoring or default install dependency is needed.
+
+### Implementation order
+
+1. **Own the PyPI path and admission.** Start at the registry boundary.
+   Reuse verified trust selection and the existing numeric-public-address
+   dial and HTTP framing patterns where their policy applies. Use fixed
+   Simple and direct-age endpoints, exact advertised sidecar URLs, checked
+   public peers and verified hostname TLS before any HTTP. Refuse
+   redirects and alternate or local candidate sources before effects.
+   There is no archive, proxy, auth, automatic retry or package-manager
+   route. Preserve bounded reads and existing release-date selection by
+   supplying the owned transport to the PyPI date adapter. Propagate a
+   terminal policy veto separately from ordinary lookup failure.
+   The latter can map to a per-row registry failure after graph closure.
+   A preventive refusal must abort the attempt even during age comparison.
+   A rate-limit response stops further requests in the attempt.
+2. **Complete the provider and owned worker.** Depends on step 1.
+   Reuse the public `packaging` metadata, requirements and tag APIs and
+   `resolvelib` provider interface. Admit stable, non-yanked compatible
+   wheels newest-first, with deterministic supported-tag preference,
+   strict link and digest binding, and one attempt-local cache. Refuse
+   ambiguous or unsupported metadata. Keep the prototype's limited
+   dependency semantics: evaluate markers in the chosen environment
+   with no extras selected, refuse active extras or direct URLs, and
+   enforce named version constraints throughout. Exclude malformed
+   candidate `Requires-Python` rows without interpreting them. Enforce
+   every declared Python constraint and compatible tags even when the
+   optional field is missing. Use an explicit classification for
+   irrelevant-field diagnostics. Start with the demonstrated legacy
+   `License-File` mismatch and strictly validate the remaining parsed
+   metadata without rewriting the digest-bound bytes. Reject unknown
+   fields and unclassified errors. Keep diagnostics bounded and omit
+   raw content. Acquire ages only after verifying the full graph and
+   only for accepted direct pins. Return a bounded versioned reply
+   containing one row per admitted normalized direct name and exact
+   selected version. Each row carries typed date facts for that exact
+   pair or an allowlisted comparison failure. Reject extra, missing,
+   duplicate, mismatched or malformed rows at the parent boundary.
+   Use the existing owned-worker supervision patterns where appropriate
+   for timeout, cancellation, and cleanup. This is trusted-tooling
+   isolation.
+3. **Wire the normal CLI and attribution.** Depends on step 2.
+   Capture the Python baseline in the ordinary scan path and gate the
+   preview before touching tooling. Recheck declaration bytes and
+   validate the reply before feeding direct pins and direct comparison
+   results to the snapshot measurement path as in-memory values.
+   Preserve all precedence and failure behavior in the revised
+   specification. Use the same preview state in ordinary rendering
+   and schema 4. Schema 4 is the output version for all scans in the
+   release, including static-only scans. Add
+   `version_evidence.pypi.fresh_resolution_preview` when Python is
+   present, with a `status` of `not_attempted`, `unavailable`, `failed`,
+   `complete` or `partial`. Include a sanitized `reason` for unavailable
+   or failed attempts and a `context` for a qualified attempt (Python,
+   platform, tool versions and public index policy). Complete means
+   comparisons for every accepted direct row. Partial means some
+   direct comparisons succeeded after graph closure. Zero successful
+   comparisons means failed. Set `contains_fresh_resolution_preview`
+   in the repository and Python summaries when each contains at least
+   one recovered row, and tag only those rows `fresh_resolution_preview`.
+   Leave explicit snapshot attribution and external path fields for
+   supplied snapshots. Preserve siblings and the direct denominator.
+   Document one-time setup, the static-only override, disclosure and
+   resolver-time meaning with the release's usage examples.
+4. **Verify the first release slice.** Depends on step 3. Run the
+   deterministic offline cases below and full regression suite. Verify
+   candidate identity and upgrade instructions in the reviewed setup.
+   A separately authorized cold smoke can measure elapsed time and
+   request volume on qualified tooling. Keep that evidence separate from
+   the offline regression. The 68 observed requests span multiple
+   experiment runs. They set neither a product quota nor a cold latency
+   estimate. Report timing and request roles if cold evidence is later
+   collected.
+
+### Offline acceptance
+
+Use the retained 009-0026 declarations, verified response bodies and
+receipts as the main end-to-end fixture. Derive a replay set keyed by
+the requested admitted URL and role with frozen hashes. Keep the
+original evidence private and use a sanitized, authorized fixture or
+reproduction manifest for committed tests. An unexpected URL fails
+the replay. Exercise the ordinary CLI with one dependency declaration
+source and the npm sibling. With the captured evidence the expected
+graph has 28 packages, coverage moves from Python 0/7 to 7/7, only
+seven direct names reach age lookup, and pandas accounts for the
+displayed 1.17 libyears while the other six rows are true zeroes.
+Check pin identity, direct row counts, sibling isolation, source
+attribution, summary labeling and disclosure. Reproduce the
+`License-File`, invalid historical pylint `Requires-Python`, and
+compatible pytz with omitted `Requires-Python` decisions. Keep
+malformed dependency, unknown metadata, digest and identity negatives.
+
+Use small companion fixtures for static-only, explicit empty or
+incompatible snapshot precedence, exact pins, a date failure on an
+exact pin, absent or incompatible tooling, and unavailable preventive
+controls. Observe no preview launch or lookup in those cases, including separate
+source-control and destination-control unavailability fixtures. Exercise
+explicit, default and pip-bundled trust through the normal CLI and
+qualified worker under its sanitized launch. Verify that an ordinary
+direct age failure preserves another successful row while an age-path
+policy refusal discards the entire preview.
+Drive the same production transport and effect boundaries offline
+using instrumented DNS, socket, TLS and file/launch seams. Require
+the approved numeric public dial and verified hostname before HTTP.
+Prove redirects, off-policy links, transitive direct URLs, local
+candidates and bad DNS/TLS stop before the prohibited effect.
+Test cancellation, timeout, oversize or malformed worker replies,
+input mutation and partial or absent age evidence with no false
+coverage or zero. No transitive names should enter the metric.
+
+### Review and release boundary
+
+Freeze the revised contract and plan for one focused non-author
+review of both layers, with separate checks of product conformance,
+architecture and acceptance traceability. Then the human can approve
+the one-time provisioning tradeoff and the candidate together. If
+preview availability in a stock installation is required, decide how
+to distribute the tooling before development. The smallest shippable
+scope is the optional-tooling path through step 4. Task decomposition,
+review of the execution graph and an implementation grant follow
+approval. Production boundary witnesses are review checkpoints for the
+owned worker before shipping. The earlier pip feasibility gate is
+historical. Shipping and publication need their own authority.
+
+## Historical planning record
+
+The following dispositions document earlier research and gates.
+
+### Current disposition — static-first automatic preview
 
 **DEFER.** Run 009-0014 records the human decision to park automatic Python resolution.
 The human declined the pinned pip 25.3 worker because maintaining private

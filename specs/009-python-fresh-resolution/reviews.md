@@ -566,3 +566,79 @@ flow with simulated dial and TLS inputs. It supplied no production proof.
 The design requires a human decision on exact-pin maintenance, followed by
 a separately authorized offline integrated proof if selected. There is no
 implementation, live resolution, venv change or publication.
+
+## Run 009-0027 — Owned resolver contract and plan
+
+The human selected the completed owned prototype for planning and
+requested one review of the revised contract and its implementation
+plan. The baseline was local HEAD
+`55907640d8c61ab39df45f6f5cafe622855bfc85`. The existing public policy,
+static-first behavior, direct-only measurements, and production
+boundaries govern this candidate. The first slice proposes one-time
+optional tooling in the trusted Libyears interpreter. The historical
+pip designs and decisions remain in the plan and Git history.
+
+### Initial combined review — COMPLETE / REVISE
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| spec.md | `0aa3cb98a7505bd5effd881eac68ee99606f6b0512ee174d1574cf1edb93e3b0` |
+| plan.md | `7671237d3e8f48460cba185e3b806ba5c3eeecaffe0e1fc5601e9d3ec32ee183` |
+| ../../ROADMAP.md | `8d37fa91770a8a5f2d46f5a1ceffc6d8e921d76e70c01b93fc759327664a60ca` |
+
+A fresh read-only non-author context verified the hashes and reviewed
+contract preservation, architecture, packaging tradeoffs and acceptance
+traceability together. The reviewer verified the 009-0026 retained
+metrics result, including its 28 selected packages, seven direct
+measurements, offline audit and cumulative request count.
+
+The parent reproduced four material findings against the frozen candidate:
+
+- Restore refusal before worker launch when either preventive control
+  is unavailable.
+- Distinguish terminal policy and systemic failures from row-local age
+  failures after graph closure, keeping that distinction through the PyPI
+  adapter.
+- Hand qualified TLS trust to the sanitized worker without relying on
+  its venv prefix under `-S`. Preserve explicit, default and pip-bundled
+  trust selection precedence.
+- Bind every worker reply row to one exact direct name and version, and
+  fix schema 4 placement and attribution for complete, partial, failed
+  and skipped previews.
+
+The corrections preserve the selected product and add offline witnesses
+for refusal before launch, qualified trust and terminal versus per-row
+age failures. Both review contexts were requested with no parent history
+and no model or effort overrides. Actual reviewer model, effort and
+resource telemetry are unavailable.
+
+### Corrected freeze
+
+| Artifact | SHA-256 |
+| --- | --- |
+| spec.md | `e0aa4381c07ccf38b9a81f66bf4bad51be499083d282c2c33a7eb185d46080eb` |
+| plan.md | `5814b198fb709e51743b826e4d37dbc4cc13e770611a0bbfdb8506addac3d7ea` |
+| ../../ROADMAP.md | `8d37fa91770a8a5f2d46f5a1ceffc6d8e921d76e70c01b93fc759327664a60ca` |
+
+### Fresh focused verification — COMPLETE / APPROVE for the candidate
+
+A second fresh, read-only non-author context matched all corrected
+digests and verified closure of the four findings. It also checked
+collateral static precedence, optional tooling, the existing two-host
+and metadata-only boundaries, direct-only measurement, and the DEFER
+disposition. This approval covers the corrected contract and plan
+candidate. It does not establish production readiness or implementation
+authority.
+
+The parent replayed the retained 009-0026 prototype offline and matched
+28 packages, seven direct measurements and the exact total with zero
+network effects. Seventy-five existing CLI, snapshot, scan and output
+tests and 13 handoff tests passed. No tooling setup, new live
+resolution, implementation, or publication took place.
+
+**Next human gate.** Accept the first release with one-time optional
+setup and the pinned macOS arm64 CPython 3.11 configuration, or choose
+to pursue a distribution that makes preview tooling available without
+that setup. With the proposed slice accepted, authorize task graph
+decomposition and review. Implementation still requires a separate
+grant.

@@ -4,11 +4,17 @@
 
 Run 009-0011 selects one ordinary Libyears invocation. Discover and measure
 statically first. When a supported Python source yields zero measurements
-because its declarations lack exact versions, try one wheel-only dry run and
-feed validated pins internally to the existing Python snapshot measurement
-path. No user-managed conversion, pin file, consent receipt or per-run
-approval is required. The existing explicit `--resolved FILE` interface
-remains available. This is a specification for later implementation.
+because its declarations lack exact versions, try one wheel-only
+fresh resolution and feed validated pins internally to the existing Python
+snapshot measurement path. The preview requires optional provisioned tooling
+in the interpreter running Libyears. Once provisioned, an ordinary scan
+needs no separate resolver command, conversion, pin file, consent receipt
+or per-run approval. The explicit `--resolved FILE` interface remains
+available. Run 009-0027 selects Libyears-owned admission and retrieval
+with maintained libraries for metadata and resolution. This revision is
+a candidate for review while Feature 009 remains deferred.
+The prior approved specification is preserved at local commit
+`55907640d8c61ab39df45f6f5cafe622855bfc85`.
 
 The [metrics demo](evidence.md#what-the-evidence-establishes) measured 0 of 7
 direct Python dependencies statically and 7 of 7 with externally supplied
@@ -16,7 +22,9 @@ dry-run pins, displaying 1.17 libyears in that run. Those observations
 motivate the fallback. The earlier explicit workflow and converter proposal
 are recoverable at commit `0d8f04e0287b249392116e0e7f9041cf44664af5`.
 The RAM-disk and general containment work remain closed.
-[Planning disposition](plan.md)
+The [owned prototype](evidence.md#run-009-0026--metrics-fresh-resolution-preview-completed)
+later replayed a 28-package graph and measured the same seven direct rows.
+[Implementation plan](plan.md#run-009-0027--owned-resolver-implementation-slice)
 
 ## Static precedence and eligibility
 
@@ -31,7 +39,7 @@ The RAM-disk and general containment work remain closed.
   declaration must lack an exact version. Any exact pin keeps the scan on the
   static path, even if the pin's date or registry lookup fails. An empty or
   undiscovered source, or a registry or date failure by itself, cannot trigger
-  pip. Independent ecosystem results do not affect the trigger.
+  the preview. Independent ecosystem results do not affect the trigger.
 - Admit a stable copy of the existing direct Python declaration source (root
   `requirements.txt` or the supported direct-file input). The first slice
   accepts only distinct normalized bare names and names with simple
@@ -40,10 +48,10 @@ The RAM-disk and general containment work remain closed.
   unsupported syntax or evidence of direct URLs, local paths, VCS, editable
   inputs, private or extra indexes or other nonpublic sources. Preserve
   unchanged source discovery, original unmeasurable rows and the direct count.
-  Limit resolver input to 1 MiB and generate it from the admitted declarations
-  only. Never hand pip the checkout, its requirements path or its
-  configuration. If the declaration
-  bytes change before acceptance, discard the proposal.
+  Limit resolver input to 1 MiB and pass only the admitted declarations
+  and selected runtime context. Keep target paths and configuration out
+  of the resolver. If the declaration bytes change before acceptance,
+  discard the proposal.
 
 ## Public comparison and preventive boundary
 
@@ -56,73 +64,75 @@ sources out of the preview and its PyPI comparisons. A dependency without an
 eligible public comparison has an unmeasurable reason and no age. Zero
 libyears is an actual comparison result.
 
-Authorize only verified HTTPS on the default HTTPS port to public
-`pypi.org` for index/metadata and `files.pythonhosted.org` for PyPI-linked
-wheel/metadata retrieval. No private or local address, proxy, extra index,
-TLS downgrade, user credentials or inherited resolver source settings.
-For every destination, including redirects and transitive links, check scheme,
-host and port before DNS lookup. Connect only to a checked public address and
-verify TLS before sending the request. Before pip opens or downloads a candidate
-or invokes a source/build/VCS helper, reject direct-reference and unsupported source
-semantics, including local candidates that never use HTTP. These requirements
-apply to resolver-reachable paths, including any helper paths enabled in the
-supported configuration.
+Authorize only verified HTTPS on port 443 to public `pypi.org` for
+Simple listings and PyPI age metadata, and `files.pythonhosted.org` for
+sidecars explicitly advertised by admitted wheel records. Libyears
+admits the exact scheme, role-specific host and path, and port before
+DNS. It dials a checked public address and verifies TLS against the
+approved hostname before sending HTTP. Reject redirects, proxies,
+private or local addresses, TLS downgrade, credentials, ambient resolver
+configuration, alternate indexes, and direct references. Reject
+unsupported candidate origins and active dependencies with unsupported
+source semantics before contact or file access. Restrict the resolver
+to wheel Core Metadata with an advertised SHA-256. Never download the
+target wheel, build a distribution, or run target code.
 
-A finished report is a second gate. It can reject evidence from an off-policy
-selection, but cannot undo contact. An index setting, a dedicated venv and
-wheel-only flags do not enforce the boundary, and an HTTP guard alone cannot
-deny local candidate preparation. If preventive destination **or** source
-control is unavailable for the selected resolver configuration, decline before
-launch with `resolver_boundary_unavailable`. If the control refuses a source
-or destination during a run, abort and discard the entire proposal. The
-current dedicated venv establishes report format eligibility. No preventive
-mechanism for this configuration has been demonstrated.
-[Redirect and source findings](plan.md#e1--redirect-admission-must-occur-below-request)
+Verify each sidecar digest before parsing, bind its normalized name and
+version to the wheel, and require compatible wheel tags and every
+declared Python constraint. `Requires-Python` is optional. Validate
+framing, format, identity, and dependencies strictly, including markers
+and extras semantics within the supported slice. Recognized metadata
+fields irrelevant to resolution, provenance and measurement may produce
+bounded diagnostics without rejecting a candidate. Refuse unknown
+fields or malformed relevant evidence. A source or destination refusal
+aborts the whole attempt. If either preventive control is unavailable,
+leave the static result visible with `resolver_boundary_unavailable`
+and decline before worker launch or any preview lookup.
 
 ## Bounded attempt and snapshot reuse
 
-Begin with the separately provisioned CPython 3.11.0 / pip 25.3 resolver
-venv. Do not provision, upgrade, discover alternate pip installations or
-load project Python code during a scan. Run the trusted venv's pip outside the
-checkout, with generated requirements in private temporary storage, no
-ambient pip configuration, public PyPI as its sole index, normal verified
-TLS, and dry-run, ignore-installed, wheels-only, no-input and no-cache
-behavior. Never intentionally install target dependencies, run a build
-backend or execute target code. The venv separates Python packages. The
-resolver still runs with the caller's OS permissions.
+Use separately provisioned, supported `packaging` and `resolvelib` in
+the trusted Libyears interpreter environment. Keep the static CLI
+standard-library-only. An eligible scan with missing or incompatible
+tooling returns the static result and a short setup reason. A scan never
+provisions interpreters or installs, upgrades or downloads tooling.
+The [first supported configuration and setup](plan.md#optional-tooling)
+are part of the implementation plan.
 
-Allow one joint attempt, without wrapper retries, under a 120-second wall
-timeout from launch. Stop and reap the owned child on timeout or cancellation.
-Clean up owned temporary files before accepting a proposal. On failure or
-incomplete cleanup, discard the proposal and report a sanitized reason.
-Keep raw reports, URLs and logs out of normal output. This slice uses
-temporary files and a timeout. It makes no claim of a hard scratch quota,
-general OS confinement or aggregate transfer, CPU or memory enforcement.
+Allow one isolated attempt under a 120-second wall timeout from worker
+launch. Bound response reads and refuse failed requests without automatic
+retries. Stop and reap the worker on timeout or cancellation. If the
+attempt or required cleanup fails, discard the proposal and report a
+sanitized reason. Keep raw metadata, URLs and logs out of normal output.
+The attempt has no total request-count quota. The attempt deadline and
+per-request limits do not imply a general process, transfer or storage
+quota.
 
-After successful exit, accept only a complete format-1 wheel report up to 8 MiB
-with unique normalized package identities, public wheel artifact origins,
-and one compatible selection for each admitted direct name. Refuse malformed,
-ambiguous, direct-URL or off-policy entries. Use the existing name
-normalization and compatibility checks. Pass only eligible direct pins to the
-existing snapshot measurement path with preview attribution. Transitively
-selected names never add dependencies, count toward coverage, or trigger
-Libyears age lookups unless independently declared in the target. The user
-supplies no intermediate file. Keep the current PyPI date policy and metric
-arithmetic. If no comparison can be made, preserve the static findings and
-report the reason. If comparison is partial after accepting the proposal,
-measure only completed comparisons and keep the remaining direct rows visible
-as unmeasurable. Sibling results remain available throughout.
+Require a complete wheel-metadata graph with unique normalized package
+identities and compatible selections for every admitted direct name.
+Use a versioned Libyears reply bounded to 8 MiB, with only validated
+direct selections and their comparison evidence crossing back to the
+scanner. Validate that reply and the original input before acceptance.
+Pass only the direct pins to the existing snapshot measurement path
+with preview attribution. Transitively selected names add neither rows
+nor age requests unless independently declared. Keep the PyPI release-date
+policy and metric arithmetic. If no comparison can be made, preserve
+static findings and report the reason. For a complete, accepted graph
+with some unavailable comparisons, measure only successful direct rows
+and keep the rest visible. Sibling results remain available throughout.
 
 ## Output and minimum verification
 
 Label recovered ages and any Python or repository totals using them **Fresh
-resolution preview** in ordinary output. Show resolver Python, platform and
-pip version and the public index policy. User documentation and ordinary
+resolution preview** in ordinary output. Show the resolver Python and
+platform, the packaging and resolvelib versions, and the public index
+policy. User documentation and ordinary
 output accompanying a preview must disclose that eligible direct and
 transitive names may be sent to public PyPI by default and a private name can
-match a public namesake. The preview describes what pip would select in that
-environment at scan time. It does not establish installed, deployed or locked
-versions. An eligible but unavailable, refused or failed attempt leaves the
+match a public namesake. The preview describes selections by the
+Libyears-owned provider for that interpreter and platform using the
+admitted public metadata. Installed, deployed and locked versions require
+separate evidence. An eligible but unavailable, refused or failed attempt leaves the
 static findings visible with a short reason.
 
 Use schema 4 when shipping the fallback because ordinary aggregates can now
@@ -132,23 +142,16 @@ preview participation in affected summaries and the same resolver context.
 Keep exact and explicit-snapshot attribution unchanged. Do not duplicate
 aggregates or expose a raw resolver report.
 
-Before implementation approval, commission only a focused, offline
-source/destination feasibility check on the named venv. Use controlled input
-and independent effect observation on the actual supported launch path.
-Exercise an off-policy redirect and a separate transitive remote URL before
-DNS or contact, and a transitive local candidate before open or execution.
-Verify that an allowed hostname only connects to a checked public address
-and sends the request after TLS verification, using offline observations of
-those decisions. Demonstrate refusal before launch when either control is
-unavailable. A mock report or after-the-fact filter is insufficient. The old
-general containment experiments are outside this gate.
-
-When implementing under a separate grant, use offline fixture reports and
-mocked registry dates to verify recovery from a zero-measured Python scan,
-unchanged direct count, no transitive age lookup, visible preview labels in
-human and JSON output, the user-facing disclosure, and a true zero comparison. Exercise exact pins,
-explicit snapshots, static-only, existing measurements and registry-only
-failure as no-launch cases. Check that refusal, timeout, malformed reports,
-missing comparisons and no boundary preserve the original findings, with
-no false zero. No fixed coverage or numeric total from the metrics demo is
-required.
+Use the retained metrics graph as the main offline acceptance fixture.
+Through the normal CLI, verify static precedence, the complete graph,
+direct-only coverage and age lookups, preview attribution in ordinary
+and schema 4 JSON output, disclosure, and a true zero comparison.
+Exercise missing or incompatible tooling, exact pins, explicit snapshots,
+static-only, registry-only failure, and existing Python measurements.
+Require independent offline observations of allowed public address
+binding and hostname verification before HTTP, plus refusal of
+redirects, transitive remote references, local candidates, and unavailable
+controls before prohibited effects. Exercise timeout, malformed replies
+and incomplete comparisons, preserving appropriate static findings.
+Recorded versions and totals are fixture assertions. Live selection,
+coverage and totals may differ.
