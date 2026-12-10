@@ -880,3 +880,49 @@ verify the digest and Core Metadata identity before considering further graph
 work. If refused again, keep the gap and decide how the prototype should
 treat unusable candidate metadata before another preview. The full metrics
 graph remains outside this gate.
+
+## Run 009-0020 — python-dateutil sidecar media-type diagnostic
+
+**HTTP 200 with `binary/octet-stream`.** The unchanged sidecar allowlist
+accepted `application/octet-stream` and `text/plain`. The reader refused
+the response at that check before reading, hashing or parsing the body.
+The result supports testing a narrow reader correction. This response
+provides no evidence about the validity of the body.
+
+The 009-0019 receipt and captured Simple listing verified against their
+recorded SHA-256 values. The listing bound the compatible, non-yanked
+`python_dateutil-4.0.0-py3-none-any.whl` to the same exact sidecar URL logged
+at the refusal, with advertised SHA-256
+`39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907`.
+No index refresh was needed.
+
+The scratch diagnostic recorded status and a bounded media-type token
+without parameters or response body data. Offline fixtures confirmed that
+HTTP 200 with an unsupported type and HTTP 302 both recorded a diagnostic
+and refused before body access. The fixture stream failed on body reads and
+checked that the reader stopped at the end of the headers.
+
+At 2026-12-10T14:50:05Z, one GET on `files.pythonhosted.org` used the retained
+artifact URL plus `.metadata`. The destination passed admission before DNS.
+The reader checked all four returned addresses, dialed a checked public
+IPv4 address and completed hostname-verified TLS 1.3 using the existing
+pip-bundled CA fallback. It retained the 12-second socket timeout,
+120-second attempt ceiling, bounded header framing and 256 KiB body cap.
+The audit observed one lookup, one connection and one HTTP send. There
+were no redirects, retries or further package requests.
+
+PEP 658 and the Simple Repository API specify the sidecar location and
+advertised digest but prescribe no HTTP media type for that sidecar. The
+Simple API media types describe the index representation. The observed
+`binary/octet-stream` is therefore a reason to test one explicit addition
+to the scratch sidecar allowlist, while keeping the digest and parsed Core
+Metadata identity as required acceptance checks. The header alone cannot
+establish either. [PEP 658](https://peps.python.org/pep-0658/#specification)
+· [Simple Repository API](https://packaging.python.org/en/latest/specifications/simple-repository-api/#serve-distribution-metadata-in-the-simple-repository-api)
+
+**Next gate, separately authorized.** Test the explicit sidecar-only
+`binary/octet-stream` admission offline. Confirm that valid bytes can pass
+and that wrong digests and wrong names or versions still fail. Then make
+at most one GET of this bound sidecar under the same transport and size
+limits to check its advertised SHA-256 and parsed name/version. Stop after
+the sidecar. Feature 009 stays **DEFER**.
