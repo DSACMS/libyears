@@ -926,3 +926,47 @@ and that wrong digests and wrong names or versions still fail. Then make
 at most one GET of this bound sidecar under the same transport and size
 limits to check its advertised SHA-256 and parsed name/version. Stop after
 the sidecar. Feature 009 stays **DEFER**.
+
+## Run 009-0021 — python-dateutil sidecar digest matched, metadata parsing stopped
+
+**HTTP 200 with `binary/octet-stream`.** The scratch reader admitted the
+response media type for the bound wheel sidecar, and all 7,341 bytes matched
+the SHA-256 advertised by the retained Simple listing. The Core Metadata
+parser then rejected the `Metadata-Version` field. No parsed name or version
+was accepted, and no sidecar body was retained for resuming the isolated
+pandas preview. Feature 009 stays **DEFER**.
+
+The retained 009-0019 receipt and admitted Simple response bound the GET to
+the exact `python_dateutil-4.0.0-py3-none-any.whl.metadata` refused in
+009-0020. The listing's SHA-256 was
+`c89ca2e6ee5fb152d49a169067c02b9f651abdf57962c3c20edc1bbb2e298b68`.
+The advertised and observed sidecar SHA-256 was
+`39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907`.
+The private receipt binds both digests to the index capture and exact wheel
+and sidecar URLs.
+
+The scratch change added exactly one MIME type to the sidecar allowlist when
+the candidate matched the validated binding with an advertised SHA-256.
+Offline fixtures admitted matching bytes and identity, rejected a wrong
+digest, name or version, and still refused this type for the index and an
+unbound sidecar. The one live GET at 2026-12-10T15:05:28Z used destination
+admission before DNS, a checked public IPv4 peer and hostname-verified TLS
+1.3 with the existing pip-bundled CA fallback. It retained the 12-second
+socket timeout, 120-second attempt ceiling, and 256 KiB sidecar cap. Audit
+counted one lookup, connection and HTTP send. There were no redirects,
+retries, index refreshes, or other package requests.
+
+On the retained CPython 3.11.0 and packaging 25.0, strict
+`Metadata.from_email` failed with the field-level diagnostic
+`Invalid Core Metadata fields (metadata-version)`. The diagnostic
+captured the field name without its value or parser subreason. The evidence
+therefore cannot distinguish an unsupported metadata format version from
+another validation error in that field. The allowlist change resolved HTTP
+admission alone.
+
+**Next gate, separately authorized.** Test a bounded diagnostic offline
+that distinguishes missing, duplicate, malformed, and unsupported
+`Metadata-Version` declarations while preserving strict Core Metadata
+acceptance. If one further GET is authorized, verify its digest first and
+report only the sanitized version or the refusal classification. This run
+ended at the sidecar without resuming the pandas graph.
