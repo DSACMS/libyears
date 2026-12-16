@@ -75,7 +75,8 @@ class PreviewScanTests(unittest.TestCase):
             attempt.assert_not_called()
 
     def test_rejected_source_is_never_sent_to_a_qualified_worker(self):
-        with patch("libyears.python_preview_supervisor.qualify_installation") as qualify:
+        with (patch("libyears.python_preview_supervisor.destination_boundary_available", return_value=True),
+              patch("libyears.python_preview_supervisor.qualify_installation") as qualify):
             for extra in ("--extra-index-url https://invalid.example", "beta @ file:///local",
                           "alpha", "-r more.txt", "-e ./editable", "x[unsupported]"):
                 with self.subTest(extra=extra):
@@ -87,13 +88,33 @@ class PreviewScanTests(unittest.TestCase):
             qualify.assert_not_called()
             self.lookup.assert_not_called()
 
+    def test_missing_nonblock_preserves_static_findings_without_launch(self):
+        self.path.write_text("alpha>=1\n")
+        # The real supervisor must refuse before attempting to launch a worker.
+        with (patch("libyears.python_preview_protocol.os", wraps=os) as protocol_os,
+              patch("libyears.python_preview_supervisor.subprocess.Popen") as launch,
+              patch("libyears.scan._same_declarations") as recheck):
+            del protocol_os.O_NONBLOCK
+            report = self.scan()
+        self.assertEqual(report.fresh_resolution_preview,
+                         PreviewEvidence("unavailable", "resolver_boundary_unavailable"))
+        self.assertEqual([(row.name, row.reason) for row in report.unmeasurable],
+                         [("alpha", "non_exact_version")])
+        self.assertEqual(report.by_ecosystem["pypi"].dependencies_discovered, 1)
+        self.assertEqual(report.by_ecosystem["pypi"].dependencies_measured, 0)
+        launch.assert_not_called()
+        recheck.assert_not_called()
+        self.lookup.assert_not_called()
+
     def test_partial_preview_reuses_direct_snapshot_path_and_keeps_row_failure(self):
         self.path.write_bytes(b"Alpha_Pkg>=1.0 # minimum\r\nbeta\r\n")
         rows = (success("alpha-pkg", "1.2"), RegistryFailure("beta", "2", "release_date_missing"))
-        with patch("libyears.scan.fresh_resolution", return_value=self.reply(*rows)) as attempt:
+        with (patch("libyears.scan.fresh_resolution", return_value=self.reply(*rows)) as attempt,
+              patch("libyears.scan._same_declarations", return_value=True) as recheck):
             report = scan_mixed_repository(self.path, pypi_lookup=self.lookup, npm_lookup=success,
                                            rubygems_lookup=success, ca_bundle="selected trust")
         attempt.assert_called_once_with(self.path.read_bytes(), ca_bundle="selected trust")
+        recheck.assert_called_once_with(self.path, self.path.read_bytes())
         self.lookup.assert_not_called()
         self.assertEqual(report.fresh_resolution_preview, PreviewEvidence("partial", runtime=RUNTIME))
         self.assertIsNone(report.source_results[0].evidence.snapshot_source)
@@ -119,7 +140,9 @@ class PreviewScanTests(unittest.TestCase):
             (PreviewFailure("resolver_unavailable"), "unavailable", "resolver_unavailable", None),
             (PreviewFailure("resolver_boundary_unavailable"), "unavailable", "resolver_boundary_unavailable", None),
         ):
-            with self.subTest(reason=reason), patch("libyears.scan.fresh_resolution", side_effect=[result]):
+            with (self.subTest(reason=reason),
+                  patch("libyears.scan.fresh_resolution", side_effect=[result]),
+                  patch("libyears.scan._same_declarations", return_value=True)):
                 report = self.scan()
                 self.assertEqual(report.fresh_resolution_preview, PreviewEvidence(status, reason, runtime))
                 self.assertEqual([(r.name, r.reason) for r in report.unmeasurable],
@@ -137,6 +160,7 @@ class PreviewScanTests(unittest.TestCase):
         for proposal in (self.reply(success("alpha", "1")), PreviewFailure("resolver_timeout", RUNTIME)):
             with (self.subTest(proposal=proposal),
                   patch("libyears.scan.fresh_resolution", side_effect=[proposal]),
+                  patch("libyears.scan._same_declarations", return_value=True),
                   patch("libyears.scan.PyPIAdapter", return_value=adapter)):
                 report = scan_mixed_repository(self.path, ca_bundle=bundle,
                                                npm_lookup=success, rubygems_lookup=success)
@@ -145,18 +169,24 @@ class PreviewScanTests(unittest.TestCase):
                 self.assertNotIn(bundle, verbose)
                 self.assertNotIn(bundle, format_json(report, "."))
 
-    def test_semantically_identical_edits_disappearance_and_replacement_discard_selection(self):
-        for change in ("line endings", "comment", "remove") + (("fifo",) if hasattr(os, "mkfifo") else ()):
+    @unittest.skipUnless(getattr(os, "O_NONBLOCK", 0), "real declaration recheck needs a nonblocking open")
+    def test_recheck_accepts_original_bytes_and_discards_changed_or_missing_input(self):
+        changes = ["unchanged", "same size", "line endings", "comment", "remove"]
+        if hasattr(os, "mkfifo"):
+            changes.append("fifo")
+        for change in changes:
             with self.subTest(change=change):
                 self.path.write_bytes(b"alpha\r\n")
 
                 def resolving(body, **_):
                     reply = self.reply(success("alpha", "1"))
-                    if change == "line endings":
+                    if change == "same size":
+                        self.path.write_bytes(b"omega\r\n")
+                    elif change == "line endings":
                         self.path.write_bytes(b"alpha\n")
                     elif change == "comment":
                         self.path.write_bytes(b"alpha # edit\r\n")
-                    else:
+                    elif change in ("remove", "fifo"):
                         self.path.unlink()
                         if change == "fifo":
                             os.mkfifo(self.path)
@@ -164,6 +194,10 @@ class PreviewScanTests(unittest.TestCase):
 
                 with patch("libyears.scan.fresh_resolution", side_effect=resolving):
                     report = self.scan()
+                if change == "unchanged":
+                    self.assertEqual(report.fresh_resolution_preview, PreviewEvidence("complete", runtime=RUNTIME))
+                    self.assertEqual(report.summary.dependencies_measured, 1)
+                    continue
                 self.assertEqual(report.fresh_resolution_preview,
                                  PreviewEvidence("failed", "resolver_input_changed", RUNTIME))
                 self.assertEqual(report.unmeasurable[0].reason, "non_exact_version")
