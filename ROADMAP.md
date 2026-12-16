@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | SELECTED (Feature 009 approved for release) | Static-first recovery of missing Python versions | Maintainer selects the public version and channel and authorizes publication |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | SELECTED (Feature 009 approved for release) | Static-first recovery of missing Python versions | Maintainer decides whether to publish the verified 0.2.0 candidate on GitHub |
 
 ### 3. Project-root discovery/listing
 

@@ -4,6 +4,8 @@ Notable changes to Libyears are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Fixed
 
 - Keep every retained unmeasurable Maven Declared occurrence individually visible

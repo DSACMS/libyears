@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsacms-libyears"
-version = "0.1.2.dev0"
+version = "0.2.0"
 description = "Measure dependency freshness with the CHAOSS Libyears metric"
 requires-python = ">=3.11"
 license = "CC0-1.0 AND Apache-2.0"
