@@ -1,4 +1,4 @@
-"""Qualify and supervise the fixed Python preview worker from an installed scan."""
+"""Qualify and supervise the fixed Python preview worker from an installed or checkout scan."""
 
 from dataclasses import dataclass
 from importlib import metadata, util
@@ -13,6 +13,7 @@ import sys
 import sysconfig
 import tempfile
 import time
+import tomllib
 
 from . import pypi_preview_http
 from .pypi_preview import PublicPyPIPreview
@@ -41,19 +42,20 @@ def _owns_file(distribution, site, relative):
             and Path(distribution.locate_file(relative)).resolve() == expected)
 
 
-def _owns_package(distribution, site, package):
-    root = site / package
-    recorded = {site / item.as_posix() for item in distribution.files or ()
-                if item.parts[0] == package and item.suffix == ".py"}
+def _package_matches(root, recorded=None):
+    """Check package files and already-loaded modules against the selected root."""
+    package = root.name
     found = set()
     for path in root.rglob("*"):
         if path.is_symlink():
             return False
-        if path.suffix == ".py" and path.is_file():
+        if path.suffix == ".py":
+            if not path.is_file():
+                return False
             found.add(path)
         elif path.suffix in {".so", ".pyd"} or (path.suffix == ".pyc" and path.parent.name != "__pycache__"):
             return False
-    if not recorded or found != recorded:
+    if not found or (recorded is not None and found != recorded):
         return False
 
     # Parent reuse of already imported tooling must obey the same roots as the
@@ -66,13 +68,33 @@ def _owns_package(distribution, site, package):
         spec = getattr(module, "__spec__", None)
         origin = getattr(spec, "origin", None)
         loaded_from = getattr(module, "__file__", None)
-        if not origin or not loaded_from or Path(origin).resolve() not in recorded or (
+        if not origin or not loaded_from or Path(origin).resolve() not in found or (
                 Path(loaded_from).resolve() != Path(origin).resolve()):
             return False
         search = getattr(module, "__path__", None)
         if search is not None and [Path(path).resolve() for path in search] != [Path(origin).resolve().parent]:
             return False
     return True
+
+
+def _owns_package(distribution, site, package):
+    recorded = {site / item.as_posix() for item in distribution.files or ()
+                if item.parts[0] == package and item.suffix == ".py"}
+    return _package_matches(site / package, recorded)
+
+
+def _checkout_package(root):
+    # Authority comes from the CLI's own package in the invoked checkout.
+    # The path being scanned never participates in worker selection.
+    project = root.parent / "pyproject.toml"
+    if (root != Path.cwd() / "libyears" or root.resolve() != root
+            or not project.is_file() or project.is_symlink()
+            or not all((root / name).is_file() for name in ("__init__.py", _WORKER))):
+        return False
+    with project.open("rb") as stream:
+        manifest = tomllib.load(stream)
+    return (manifest.get("project", {}).get("name") == _DISTRIBUTION
+            and _package_matches(root))
 
 
 def qualify_installation(runtime):
@@ -85,12 +107,17 @@ def qualify_installation(runtime):
     executable = Path(sys.executable).absolute()
     if (Path(sysconfig.get_path("purelib")).resolve() != site or not site.is_dir()
             or executable.parent.resolve() != prefix / "bin" or not executable.is_file()
-            or Path(__file__).resolve() != site / "libyears" / Path(__file__).name
             or not (prefix / "pyvenv.cfg").is_file()):
         raise PreviewFailure("resolver_unavailable")
 
+    package_root = Path(__file__).resolve().parent
+    expected = {name: name for name in TOOL_VERSIONS}
+    if package_root == site / "libyears":
+        expected[_DISTRIBUTION] = "libyears"
+    elif not _checkout_package(package_root):
+        raise PreviewFailure("resolver_unavailable")
+
     installed = metadata.Distribution.discover(path=[str(site)])
-    expected = {_DISTRIBUTION: "libyears", **{name: name for name in TOOL_VERSIONS}}
     owned = {}
     for dist in installed:
         name = dist.metadata.get("Name", "").lower().replace("_", "-")
@@ -119,10 +146,11 @@ def qualify_installation(runtime):
                 or (name in TOOL_VERSIONS and dist.version != TOOL_VERSIONS[name])
                 or (direct_url and json.loads(direct_url).get("dir_info", {}).get("editable"))):
             raise PreviewFailure("resolver_unavailable")
-    entry = site / "libyears" / _WORKER
-    if not all(_owns_file(owned[_DISTRIBUTION], site, f"libyears/{filename}") for filename in (
-        _WORKER, Path(__file__).name,
-    )):
+    entry = package_root / _WORKER
+    if _DISTRIBUTION in owned and not all(
+        _owns_file(owned[_DISTRIBUTION], site, f"libyears/{name}")
+        for name in (_WORKER, Path(__file__).name)
+    ):
         raise PreviewFailure("resolver_unavailable")
     return Installation(executable, entry)
 
@@ -131,7 +159,7 @@ def _bind_packaging(installation):
     """Load the approved package for parent reply checks without searching sys.path."""
     if "packaging" in sys.modules:
         return  # Qualification already checked its origin and package search paths.
-    site = installation.entry.parents[1]
+    site = installation.executable.parent.resolve().parent / "lib" / "python3.11" / "site-packages"
     spec = PathFinder.find_spec("packaging", [str(site)])
     if spec is None or spec.loader is None or spec.origin != str(site / "packaging" / "__init__.py"):
         raise PreviewFailure("resolver_unavailable")

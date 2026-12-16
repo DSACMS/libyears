@@ -1,4 +1,4 @@
-"""Fixed file entry point for the isolated, installed Python preview worker."""
+"""Fixed file entry point for the isolated Python preview worker."""
 
 from pathlib import Path
 import sys
@@ -45,12 +45,20 @@ if __name__ == "__main__":
     if len(sys.argv) != 1 or not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
         raise SystemExit(1)
     entry = Path(__file__).resolve()
-    site = entry.parents[1]
-    executable = Path(sys.executable).absolute()
-    prefix = executable.parent.resolve().parent
-    if (site != prefix / "lib" / "python3.11" / "site-packages"
-            or entry.parent.name != "libyears" or entry.name != "python_preview_worker.py"
-            or not (prefix / "pyvenv.cfg").is_file()):
+    prefix = Path(sys.executable).absolute().parent.resolve().parent
+    site = prefix / "lib" / "python3.11" / "site-packages"
+    if (entry.parent.name != "libyears" or entry.name != "python_preview_worker.py"
+            or not (prefix / "pyvenv.cfg").is_file() or not site.is_dir()):
         raise SystemExit(1)
     sys.path.append(str(site))
+    if entry.parent.parent != site:
+        # The parent qualified this fixed checkout entry. Bind only its package;
+        # adding the checkout to sys.path would also expose unrelated modules.
+        from importlib import util
+
+        initializer = entry.parent / "__init__.py"
+        spec = util.spec_from_file_location("libyears", initializer)
+        package = util.module_from_spec(spec)
+        sys.modules["libyears"] = package
+        spec.loader.exec_module(package)
     main()

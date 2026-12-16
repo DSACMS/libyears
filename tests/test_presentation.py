@@ -36,7 +36,7 @@ class PresentationTests(unittest.TestCase):
             (self.root / 'requirements.txt').write_text('beta>=1\n')
         with patch('libyears.nuget_sources.discover_nuget_candidates',
                    return_value=NuGetRecognition('incomplete')):
-            return scan_mixed_repository(self.root, nuget_repository=True,
+            return scan_mixed_repository(self.root, nuget_repository=True, no_python_resolution=True,
                 maven_scan=lambda *args, **kwargs: maven or self.uncertain_maven())
 
     def test_npm_and_mixed_positive_sources_hide_only_unconfirmed_ecosystems(self):
@@ -96,7 +96,7 @@ class PresentationTests(unittest.TestCase):
     def test_complete_repository_scalar_remains_available(self):
         (self.root / 'package.json').write_text('{"dependencies":{"alpha":"*"}}')
         (self.root / 'requirements.txt').write_text('beta>=1\n')
-        report = scan_mixed_repository(self.root, maven_scan=lambda *a, **k: None)
+        report = scan_mixed_repository(self.root, no_python_resolution=True, maven_scan=lambda *a, **k: None)
         normal = format_human(report, '.')
         self.assertIn('Repository: 0.0% coverage; 0 / 2 measured', normal)
         self.assertIn('npm: 0.0% coverage; 0 / 1 measured', normal)
@@ -105,7 +105,7 @@ class PresentationTests(unittest.TestCase):
         (self.root / 'requirements.txt').write_text('beta>=1\n')
         reader = Reader({'pom.xml': pom(dependencies(row('a', '${missing}')))}, complete=False)
         maven = scan_maven('fixture', reader_factory=lambda root: reader)
-        report = scan_mixed_repository(self.root, maven_scan=lambda *a, **k: maven)
+        report = scan_mixed_repository(self.root, no_python_resolution=True, maven_scan=lambda *a, **k: maven)
         before = format_json(report, '.')
         normal = format_human(report, '.')
         self.assertIn('Ecosystems: maven, pypi', normal)

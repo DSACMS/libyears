@@ -6,16 +6,29 @@ freshness alongside measurement coverage; age alone does not indicate security r
 
 ## Quick start
 
-Use Python 3.11+ and obtain a [source checkout or archive](https://github.com/DSACMS/libyears).
-For a regular installation, run this once from the trusted Libyears source:
+Static scans require Python 3.11+ and can run directly from a trusted
+[Libyears checkout](https://github.com/DSACMS/libyears). From its root, use
+`python3 -m libyears /path/to/repository`. When the resolver libraries are
+absent, the CLI reports its static findings using only the standard library.
+
+### Fresh resolution preview from a checkout
+
+On macOS arm64 with CPython 3.11, set up a virtual environment in the
+Libyears checkout and install the two resolver libraries. For example,
+to scan a local copy of DSACMS/metrics, run these commands from the
+Libyears checkout root.
 
 ```bash
-python3 -m pip install .
+python3.11 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install 'packaging==26.0' 'resolvelib==1.2.1'
+python3 -m libyears "$HOME/code/dsacms/metrics"
 ```
 
-From outside the checkout, run `python3 -m libyears /path/to/repository` with
-the same Python. A regular installation in a CPython 3.11 macOS arm64 virtual
-environment includes everything needed for the **Fresh resolution preview**.
+If your active virtual environment already contains these pins, run just the
+last command. Python loads Libyears directly from the checkout. Replace the
+metrics path with the repository you want to scan.
+
 When all direct Python declarations are eligible and lack exact versions,
 Libyears automatically tries one metadata-only resolution after the static scan.
 Eligible direct and transitive names may be sent to public PyPI by default.
@@ -23,17 +36,19 @@ A private name can match a public namesake. Only direct selections contribute ag
 Use `--no-python-resolution` for a static scan, or `--resolved FILE` for your
 own version evidence. [How to read the preview](ECOSYSTEMS.md#fresh-resolution-preview)
 
-For a static scan without installing Libyears or the resolver libraries,
-open a terminal in the checkout root and run:
+### Regular installation
+
+To run Libyears from outside the checkout, install it once from the
+trusted Libyears source. This also installs both resolver libraries.
 
 ```bash
-python3 -m libyears .
-python3 -m libyears /path/to/repository
+python3 -m pip install .
 ```
 
-Replace `/path/to/repository` with the directory you want to measure. Libyears reads
-supported dependency files and requests public registry metadata over verified HTTPS.
-It does not install dependencies or run the target project's tooling.
+Use the same Python to run `python3 -m libyears /path/to/repository`. The
+same preview is available in a CPython 3.11 macOS arm64 virtual environment.
+Scans read dependency files and request public registry metadata over verified
+HTTPS. They never install dependencies or run the target project's tooling.
 
 For the existing single-view ecosystems, a summary looks like this illustrative
 example (not a live scan):
@@ -153,8 +168,8 @@ JSON, offline behavior and date limitations. This capability is unreleased.
 
 ## Common usage
 
-Use the installed Python, or run from the source root for static scanning. `PATH` is the target repository directory
-(or a Python requirements file for direct-file scans):
+Use the installed Python or run from the Libyears checkout root. `PATH` is
+the target repository directory or a Python requirements file for a direct-file scan.
 
 ```bash
 python3 -m libyears PATH --json
@@ -180,7 +195,8 @@ python3 -m libyears --help
 ## Important limitations
 
 - Repository-source populations cover direct dependencies; the separate SBOM
-  inventory can include transitive members. No installation or resolution occurs.
+  inventory can include transitive members. The Python preview resolves from
+  wheel metadata and labels its hypothetical selections.
   A declaration or range may not establish an exact version. Missing versions or
   dates remain unmeasurable; libyears does not guess them.
 - Supported files and syntax are deliberately bounded. Unsupported source evidence

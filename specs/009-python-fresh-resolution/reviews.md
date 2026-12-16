@@ -1033,3 +1033,28 @@ Record elapsed time, requests by role, direct selections, coverage, attribution
 and any failure for the human release decision. Publication requires its own
 grant. The run's local 009-0032 handoff retains the private reproduction
 harness, reviewed freezes, wheel, receipts and restart note.
+
+## Run 009-0040 — Preview from a trusted checkout
+
+**Independent review complete. APPROVE.** On base
+`70c2b6edf12b2174093dffd01f5718e61b20df3d`, the implementation reviewer
+verified checkout and installed worker selection, isolated package imports,
+pinned virtualenv tooling and the static path with both libraries absent.
+
+The ordinary source CLI ran on the public metrics checkout at
+`13b2cd48f7bce032351cb54cbba20cfe309a8df7` in a CPython 3.11 macOS arm64
+virtualenv containing the two pins and no Libyears distribution. It launched
+one worker and measured 7/7 direct Python dependencies in 27.529 seconds.
+Pandas 2.3.3 versus 3.1.2 contributed all 1.17 libyears. An independent
+reviewer bound the live result and the installed build to all 65 source
+modules. Source and installed CLI replays using the retained wire fixture
+produced byte-identical schema 4 JSON. The library-free source scan kept
+the original 0/7 result.
+
+An offline-suite launch audit found three presentation cases that implicitly
+relied on the static path. Those cases now request static scanning explicitly.
+A fresh reviewer verified all 18 presentation tests with the resolver pins
+and observed zero worker launches. The final reviewed patch, excluding this
+review entry, has SHA-256
+`672fe82d907faf30ef455048aed969ab5db52479bbf745f6c43ed8ccfb59a230`.
+The 009-0040 local handoff retains both review patches and the acceptance receipts.

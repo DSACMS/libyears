@@ -6,7 +6,8 @@ Implement a CLI that calculates the CHAOSS Libyears metric for a local source
 repository. Static scans from a checkout require only the Python standard
 library. A normal installation includes the two pinned resolver libraries
 specified for [Feature 009](specs/009-python-fresh-resolution/spec.md).
-The automatic preview is pending implementation.
+A trusted Libyears checkout can use the same preview when the qualified
+virtual environment contains those libraries.
 
 The current implementation supports direct Python, npm, RubyGems, bounded NuGet
 project snapshots and bounded Maven plural dependency-age views.
@@ -20,7 +21,7 @@ It must work equally well for public repositories, private repositories, source 
 The repository host is irrelevant.
 
 The tool first analyzes dependency metadata present in the repository. For
-eligible Python declarations, the installed CLI can then obtain a hypothetical
+eligible Python declarations, the CLI can then obtain a hypothetical
 selection from public wheel metadata. Section 6 defines this preview. No target
 environment is constructed or installed.
 
@@ -175,7 +176,7 @@ If equally authoritative supported sources declare conflicting exact versions, m
 
 Lockfile support is ecosystem-specific as defined in section 26.
 
-After static measurement, a qualified installation tries one **Fresh resolution
+After static measurement, a qualified installation or checkout tries one **Fresh resolution
 preview** when all direct Python declarations lack exact versions and the source
 contains only distinct bare names or supported numeric minimums. Any exact pin,
 `--resolved FILE` (including partial or empty evidence), or `--no-python-resolution`

@@ -237,7 +237,8 @@ infer versions. [SPEC](SPEC.md#6-dependency-source-precedence) governs Python po
 
 ### Fresh resolution preview
 
-A regular installation in a CPython 3.11 macOS arm64 virtual environment can
+In a CPython 3.11 macOS arm64 virtual environment with the pinned resolver
+libraries, both a regular installation and a trusted Libyears checkout can
 try one public, wheel-metadata-only resolution after a static Python scan
 measures zero rows. Each declaration must be a distinct bare package name
 or a name with a simple numeric minimum such as `pandas>=2.0`.

@@ -4,6 +4,12 @@ Notable changes to Libyears are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Run the automatic Python fresh resolution preview directly from a trusted
+  Libyears checkout when the active CPython 3.11 macOS arm64 virtual
+  environment contains the two pinned resolver libraries.
+
 ## [0.2.0] - 2026-12-16
 
 ### Fixed

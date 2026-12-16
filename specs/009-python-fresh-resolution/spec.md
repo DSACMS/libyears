@@ -16,6 +16,8 @@ Running directly from a source checkout still supports static scanning
 with only the standard library. The explicit `--resolved FILE` interface
 remains available. The maintainer [approved this installed slice for
 release](release-validation.md) after installed C2 and cold live acceptance.
+Run 009-0040 extends that preview to a trusted Libyears checkout invoked
+from its root with both pinned libraries in the qualified virtualenv.
 The reviewed optional-tooling predecessor
 is preserved at local commit `97516f9682372f574934ed738a99e95af620f443`.
 
@@ -97,10 +99,9 @@ and decline before worker launch or any preview lookup.
 A normal installation includes supported `packaging` and `resolvelib`
 in the same interpreter environment as Libyears. The first supported
 preview configuration is specified in the
-[installation plan](plan.md#normal-installation). From an uninstalled
-source checkout, or when resolver capability is missing or incompatible,
-preserve the static result and give a concise reason when the preview
-would otherwise be eligible. Static scanning stays standard-library-only.
+[installation plan](plan.md#normal-installation). When resolver capability
+is missing or incompatible in either layout, preserve the static result
+and give a concise reason when the preview would otherwise be eligible. Static scanning stays standard-library-only.
 A scan never provisions interpreters or installs, upgrades or downloads
 tooling.
 
@@ -152,8 +153,9 @@ aggregates or expose a raw resolver report.
 Use the retained metrics graph as the main offline acceptance fixture.
 Verify that a fresh normal installation acquires both resolver libraries
 and that an ordinary invocation from that installation uses the retained
-metrics evidence. Verify a separate source-checkout invocation without
-either library. Through the normal CLI, verify static precedence, the complete graph,
+metrics evidence. Repeat from the checkout with both pins and no installed
+Libyears distribution, then verify the static path without either library.
+Through the normal CLI, verify static precedence, the complete graph,
 direct-only coverage and age lookups, preview attribution in ordinary
 and schema 4 JSON output, disclosure, and a true zero comparison.
 Exercise missing or incompatible tooling, exact pins, explicit snapshots,
