@@ -24,14 +24,16 @@ Notable changes to Libyears are documented here.
 
 ### Changed
 
-- JSON scans now use schema 4. Eligible unpinned Python requirements can contribute
-  **Fresh resolution preview** ages and totals after a static scan. Regular
-  installations in a CPython 3.11 macOS arm64 virtual environment include the
-  resolver. Use `--no-python-resolution` to suppress the automatic preview.
+- JSON consumers should accept **schema 4** for every scan. Python rows measured
+  from a fresh selection use `version_source: "fresh_resolution_preview"`.
+  Read `version_evidence.pypi.fresh_resolution_preview` for the outcome and
+  runtime. The Python and repository summaries set
+  `contains_fresh_resolution_preview: true` when their totals include these ages.
+  Schema 4 retains the ecosystem fields introduced in schema 3.
 
 - Keep ordinary directory reports focused on positively relevant ecosystems, with
   concise Maven/NuGet limitations and full discovery/evidence detail in verbose
-  output and unchanged schema-v3 JSON. Prefer ecosystem summaries when the repository
+  output. Prefer ecosystem summaries when the repository
   scalar is incomplete; retain discovery/absence qualifications in verbose and docs.
 - Document durable private storage for explicitly supplied approved CA bundles,
   without automatic certificate discovery or new trust defaults.
@@ -62,6 +64,22 @@ Notable changes to Libyears are documented here.
   prerequisites from optional event/content assurance.
 
 ### Added
+
+- A regular installation in a CPython 3.11 macOS arm64 virtual environment
+  automatically tries one **Fresh resolution preview** when static scanning
+  measures zero Python rows and every direct declaration is an eligible
+  unpinned name or simple numeric minimum. The preview measures hypothetical
+  wheel selections for that Python and platform. Installed, locked or deployed
+  versions require separate evidence. Public PyPI may receive direct and
+  transitive names, but only direct declarations count toward coverage and age.
+  An exact pin, an explicit `--resolved FILE`, or `--no-python-resolution`
+  keeps the Python source on its static path. A failed preview preserves static
+  findings. A source checkout still supports standard-library-only scanning.
+- On the public metrics checkout, static Python coverage was 0/7. The cold
+  installed preview measured 7/7 in 36.45 seconds on CPython 3.11.0, macOS
+  26.7.4 arm64. Pandas 2.3.3 versus 3.1.2 accounted for all 1.17 libyears.
+  Repository-wide coverage remained unknown because NuGet discovery was
+  incomplete and the Maven scalar projection was unavailable. [Live acceptance](specs/009-python-fresh-resolution/evidence.md#run-009-0033--cold-installed-live-acceptance)
 
 - Add an explicit extended SBOM metadata budget for larger local inventories,
   preserving finite execution limits, successful partial results and visible refusals.
@@ -143,10 +161,9 @@ Notable changes to Libyears are documented here.
 
 ### Changed
 
-- Upgrade JSON output from schema v2 to schema v3. This is an intentional
-  compatibility change for machine consumers: reports now identify ecosystems,
-  include per-ecosystem summaries and ecosystem-keyed version evidence, and
-  expose source errors separately.
+- Schema v3 introduced ecosystem identifiers, per-ecosystem summaries,
+  ecosystem-keyed version evidence and separate source errors in the migration
+  from schema v2. These fields carry forward into schema 4.
 
 ## [0.1.1] - 2026-10-07
 

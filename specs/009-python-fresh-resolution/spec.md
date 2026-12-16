@@ -14,8 +14,9 @@ automatically, with no separate resolver setup, interpreter selection,
 conversion, pin file, per-scan approval or installation prompt.
 Running directly from a source checkout still supports static scanning
 with only the standard library. The explicit `--resolved FILE` interface
-remains available. This revision is a candidate for review while
-Feature 009 remains deferred. The reviewed optional-tooling predecessor
+remains available. The maintainer [approved this installed slice for
+release](release-validation.md) after installed C2 and cold live acceptance.
+The reviewed optional-tooling predecessor
 is preserved at local commit `97516f9682372f574934ed738a99e95af620f443`.
 
 The [metrics demo](evidence.md#what-the-evidence-establishes) measured 0 of 7

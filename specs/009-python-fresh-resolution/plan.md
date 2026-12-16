@@ -2,7 +2,9 @@
 
 ## Run 009-0028 — Installed resolver slice
 
-**DEFER pending implementation authority.** The human selected a normal
+**Disposition at planning time: DEFER pending implementation authority.**
+For the subsequent approval of the implemented slice, see the
+[release decision](release-validation.md). The human selected a normal
 installation that includes the owned preview dependencies. The
 [reviewed 009-0027 design](reviews.md#run-009-0027--owned-resolver-contract-and-plan)
 governs the retrieval, safety and measurement path. This revision

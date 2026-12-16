@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Human release decision after successful cold installed acceptance |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | SELECTED (Feature 009 approved for release) | Static-first recovery of missing Python versions | Maintainer selects the public version and channel and authorizes publication |
 
 ### 3. Project-root discovery/listing
 
@@ -1308,11 +1308,15 @@ trust policy; documentation does not unify those policies. No helper implemented
 
 ### 25. Automatic Python fresh-resolution preview
 
-**State: DEFER.** In run 009-0014 the human declined the pinned pip 25.3
+**State: SELECTED — approved for release on 2026-12-16.** The maintainer
+accepted the installed preview after offline C2 and cold live validation.
+[Release decision](specs/009-python-fresh-resolution/release-validation.md)
+
+In run 009-0014 the human declined the pinned pip 25.3
 integration. Maintenance of private hooks across pip, Requests and urllib3
 costs too much for this feature. The pinned-worker proof is off the queue.
-Independent review approved the design record. No production mechanism
-was established or shipped.
+Independent review approved that design record. The installed preview uses the
+Libyears-owned resolver path developed in the subsequent runs.
 
 **Local implementation.** A normal installation in the qualified CPython 3.11
 macOS arm64 environment can try a metadata-only public PyPI preview when
@@ -1323,8 +1327,8 @@ predict a cold live scan.
 
 **Live acceptance passed.** The cold ordinary installed scan measured 7/7
 direct Python dependencies on the public metrics checkout in 36.45 seconds.
-Pandas accounted for all 1.17 libyears. The next gate is the human release
-decision. Publication requires separate authority.
+Pandas accounted for all 1.17 libyears. The remaining step is publication of
+the verified candidate to the maintainer-selected destination under a separate grant.
 [Live evidence](specs/009-python-fresh-resolution/evidence.md#run-009-0033--cold-installed-live-acceptance)
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
