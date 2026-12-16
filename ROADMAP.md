@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Separately authorize a cold installed preview on the public metrics fixture target |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Human release decision after successful cold installed acceptance |
 
 ### 3. Project-root discovery/listing
 
@@ -1321,11 +1321,11 @@ scanning with only the standard library. The retained metrics graph is the
 offline acceptance fixture. Its versions, request counts and timing do not
 predict a cold live scan.
 
-**Next operational gate after C2.** Separately authorize a cold ordinary
-installed scan of the read-only public metrics target on the qualified
-runtime. Record elapsed time, requests by role, direct selections, coverage,
-age attribution and any failure. Use that evidence for the human release
+**Live acceptance passed.** The cold ordinary installed scan measured 7/7
+direct Python dependencies on the public metrics checkout in 36.45 seconds.
+Pandas accounted for all 1.17 libyears. The next gate is the human release
 decision. Publication requires separate authority.
+[Live evidence](specs/009-python-fresh-resolution/evidence.md#run-009-0033--cold-installed-live-acceptance)
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
 · [Implementation plan](specs/009-python-fresh-resolution/plan.md)

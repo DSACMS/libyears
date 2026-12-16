@@ -1225,3 +1225,84 @@ sibling stayed separate at unknown coverage and 0/0 measured. The
 preview used CPython 3.11.0 on macOS 26.7.3 arm64, packaging 26.0 and
 resolvelib 1.2.1. This is one completed public wheel-only comparison
 using retained and newly fetched evidence. Feature 009 stays **DEFER**.
+
+## Run 009-0033 — Cold installed live acceptance
+
+**PASS on the public metrics checkout.** On December 16, 2026 the ordinary
+installed CLI automatically measured all seven direct Python declarations
+against live public PyPI in **36.45 seconds**. The preceding static control
+measured 0/7. The preview total was **1.1683695841194832 libyears** (1.17
+rounded). Only pandas contributed positive age.
+
+| Direct Python dependency | Live preview selection | Live latest stable | Libyears |
+| --- | --- | --- | ---: |
+| requests | 2.34.2 | 2.34.2 | 0.00 |
+| pygal | 3.1.3 | 3.1.3 | 0.00 |
+| pandas | 2.3.3 | 3.1.2 | 1.17 |
+| pytest | 9.2.0 | 9.2.0 | 0.00 |
+| pylint | 4.2.0 | 4.2.0 | 0.00 |
+| metrics-dash-backend-tools | 0.1.5 | 0.1.5 | 0.00 |
+| urllib3 | 2.8.1 | 2.8.1 | 0.00 |
+
+**Candidate and inputs.** A fresh non-editable source install from reviewed
+HEAD `bb6a95569f17d11ad0fdc1cc015e82ff1cc0532a` used the three verified
+local wheels, build isolation and normal dependency processing. The
+independently built wheel matched the C2 SHA-256
+`e4841fd491a90aae26d10cc8a81eb1cce19f0a63e2e6857a9d36030e65ef0bef`.
+All 65 installed Libyears modules matched the frozen source. The runtime was
+CPython 3.11.0, macOS 26.7.4 arm64, packaging 26.0 and resolvelib 1.2.1.
+The read-only DSACMS/metrics checkout was clean at
+`13b2cd48f7bce032351cb54cbba20cfe309a8df7` before and after both commands.
+The root requirements, npm manifest and npm lock matched their Git blobs
+at both command boundaries. The requirements SHA-256 was
+`224d1bddab44fe8d496ced15e1c9ea629038efa499544cea8dd05f3eebb6abc3`.
+Six declarations were bare names and the seventh was `urllib3>=2.6.3`.
+
+**Execution.** From private scratch outside either checkout, the installed
+`python -m libyears METRICS --json --no-python-resolution` control took
+0.213 seconds. All seven Python rows had reason `non_exact_version`.
+The single live command was `python -m libyears METRICS --json`, with a fresh
+process and empty private temporary directory. It used the normal trigger,
+installed worker, production transport and existing public source, address
+and verified TLS checks. An external read-only observer counted worker
+directories, parsed the atomically written reply before cleanup and retained
+selected fields. It observed one attempt, bound to the requirements digest.
+The worker reported **28 Simple listing GETs, 28 wheel-metadata sidecar GETs
+and seven direct age GETs**, 63 total. Request counts describe uncached
+attempts at the HTTP send boundary. There was no aggregate request limit,
+fixture injection or second live rendering. Both commands exited zero with
+empty stderr and cleaned their worker scratch.
+
+**Attribution and limits.** The schema 4 Python preview status was
+`complete` with the qualified runtime and `public_pypi` policy. All seven
+rows carried `fresh_resolution_preview`. The Python and repository summaries
+marked their inclusion. The Python denominator and seven measured names
+matched the seven declarations exactly. There were no Python row-local or
+terminal failures. The worker recorded 22 invalid index Requires-Python
+diagnostics and four legacy License-File diagnostics. npm stayed at 0/0.
+NuGet discovery was incomplete and the Maven scalar projection was unavailable
+in both scans. Repository-wide coverage therefore remained unknown.
+
+**Comparison with C2.** The live and offline Python runtime, coverage, total
+and six complete dependency rows matched. The captured urllib3 listing and
+age response used in C2 lacked 2.8.1. Live PyPI dated 2.8.1 to
+`2026-12-15T06:58:41.065839Z`, after the December 10 fixture capture and before the December 16 C2 replay. Its preview and latest
+stable versions both moved from 2.8.0 to 2.8.1, leaving its age at zero.
+The evidence supports a registry change. These comparisons describe
+hypothetical public selections for this runtime. Deployment and lock history
+require separate evidence. The elapsed time is one cold observation.
+
+The private 009-0033 handoff retains the two CLI reports, the observed worker
+counts, input and timing records, wheel receipt and offline comparison.
+Live JSON SHA-256 was
+`3d8ded2136d53f0aa204211e96dbddfa015ed3f9fe11f4d5cf567adaef1fc632`.
+The remaining gate is the human release decision. Publication requires
+separate authority.
+
+Independent review verified the installed bytes, request counters, seven row
+calculations and ledger append against frozen evidence tree
+`44a3ed37a24a54566f1e4e14aaee10d29457f33e`. A fresh reviewer verified the
+wording corrections on tree `95a525a42ed3e9d9377d3164083992b24170bdd4`
+against the observer, before/after receipts and dated urllib3 captures.
+Both reviews support live acceptance. All 53 focused scanner, output and
+observation-handoff tests passed offline.

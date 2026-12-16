@@ -12,8 +12,9 @@ T003 and installed checkpoint C1 are **COMPLETE** in
 [run 009-0031](reviews.md#run-009-0031--t003-installed-worker-and-c1).
 T004 and offline installed checkpoint C2 are **COMPLETE** in
 [run 009-0032](reviews.md#run-009-0032--t004-ordinary-cli-and-installed-c2).
-Feature 009 remains **DEFER**. A cold installed live scan requires a separate
-grant, followed by a human release decision and separate publication authority.
+The [cold installed live check](evidence.md#run-009-0033--cold-installed-live-acceptance)
+passed in run 009-0033. Feature 009 remains **DEFER** pending the human
+release decision. Publication requires separate authority.
 Use the [repository workflow](../../SDD_WORKFLOW.md) for focused tests,
 independent checkpoints, corrections and authorized local task commits.
 
