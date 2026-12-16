@@ -66,6 +66,19 @@ Never push the control clone or add real credentials. These experiments do not
 approve repository policy changes. Run 006-0018 retained this experiment and its
 redacted reports outside Git; [results and proposed policy gate](operational-smoke-006-0018.md).
 
+## Python preview parity for a release
+
+On the supported CPython 3.11 macOS arm64 runtime, build the wheel from the
+candidate commit and install that artifact into a fresh virtualenv. Replay
+the retained metrics fixture through the ordinary CLI in two environments:
+the candidate checkout with only the two resolver pins and no Libyears
+distribution, and the wheel installation from outside the checkout with
+the same pins. Compare schema 4 JSON byte for byte. Require seven of seven
+direct Python measurements, a displayed total of 1.17 libyears, and fresh
+preview attribution. Verify that a checkout with neither resolver library
+keeps its static zero-of-seven result. Record the commit and wheel digest
+with the results. [Fixture and acceptance evidence](../specs/009-python-fresh-resolution/reviews.md#run-009-0040--preview-from-a-trusted-checkout)
+
 ## Remote scope and hosted follow-up
 
 Only when publication is explicitly authorized under the linked actor policy,

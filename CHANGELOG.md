@@ -4,11 +4,16 @@ Notable changes to Libyears are documented here.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
 ### Added
 
 - Run the automatic Python fresh resolution preview directly from a trusted
   Libyears checkout when the active CPython 3.11 macOS arm64 virtual
-  environment contains the two pinned resolver libraries.
+  environment contains `packaging==26.0` and `resolvelib==1.2.1`.
+  Run `python3 -m libyears PATH` from the checkout root. The same preview
+  attribution is available as in a wheel installation. The checkout still
+  supports standard-library-only static scans.
 
 ## [0.2.0] - 2026-12-16
 
