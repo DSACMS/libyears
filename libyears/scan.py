@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections import defaultdict, deque
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+import os
 import re
+import stat
 from typing import Callable
 
 from .constraints import (
@@ -36,12 +38,17 @@ from .nuget_supervisor import PackageResult
 from .nuget_sources import (NuGetRepositoryRequestError, read_repository_sources,
                             validate_witnesses)
 from .pypi import PyPIAdapter, PyPIResult
+from .python_preview_protocol import INPUT_LIMIT, PreviewEvidence, PreviewFailure
+from .python_preview_supervisor import fresh_resolution
 from .requirements import (
+    CONFLICTING_VERSIONS,
+    NON_EXACT_VERSION,
     ExactRequirement,
     Requirements,
     UnmeasurableRequirement,
     discover_requirements,
     normalize_name,
+    parse_requirements,
 )
 from .rubygems import ruby_source_result, schedule_ruby_candidates, scoped_ruby_source_result
 from .rubygems_registry import RubyGemsAdapter
@@ -60,6 +67,7 @@ class ScanReport:
     snapshot_source: str | None = None
     diagnostics: tuple[tuple[str, str], ...] = ()
     tls_trust: str | None = None
+    fresh_resolution_preview: PreviewEvidence = PreviewEvidence()
 
     @property
     def dependencies(self) -> tuple[DependencyMeasurement, ...]:
@@ -266,6 +274,7 @@ class MixedScanReport:
     by_nuget_source: dict[str | None, MetricSummary] = field(default_factory=dict)
     maven: MavenScanReport | None = None
     sbom: SbomReport | None = None
+    fresh_resolution_preview: PreviewEvidence = PreviewEvidence()
 
     @property
     def dependencies(self) -> tuple[DependencyMeasurement, ...]:
@@ -273,12 +282,16 @@ class MixedScanReport:
 
 
 def _python_source_result(
-    path: str | Path, snapshot: Snapshot | None
+    requirements: Requirements, snapshot: Snapshot | None, *, source_present: bool,
+    preview_versions: dict[str, str] | None = None,
 ) -> SourceResult:
-    requirements = _discover(path)
-    snapshot_entries = {} if snapshot is None else {
-        entry.normalized_name: entry for entry in snapshot.entries
+    versions = {} if snapshot is None else {
+        entry.normalized_name: entry.version for entry in snapshot.entries
     }
+    version_source = "resolved_snapshot"
+    if preview_versions is not None:
+        versions = preview_versions
+        version_source = "fresh_resolution_preview"
     snapshot_conflicts = {} if snapshot is None else {
         conflict.normalized_name: conflict for conflict in snapshot.conflicts
     }
@@ -287,9 +300,9 @@ def _python_source_result(
 
     for requirement in requirements.exact:
         conflict = snapshot_conflicts.get(requirement.normalized_name)
-        entry = snapshot_entries.get(requirement.normalized_name)
+        version = versions.get(requirement.normalized_name)
         if snapshot is not None and (
-            conflict is not None or (entry is not None and entry.version != requirement.version)
+            conflict is not None or (version is not None and version != requirement.version)
         ):
             unmeasurable.append(
                 UnmeasurableDependency(
@@ -312,7 +325,7 @@ def _python_source_result(
         )
 
     for item in requirements.unmeasurable:
-        if snapshot is None or item.reason != "non_exact_version":
+        if (snapshot is None and preview_versions is None) or item.reason != NON_EXACT_VERSION:
             unmeasurable.append(
                 UnmeasurableDependency(
                     item.ecosystem, item.name, item.declared, item.reason
@@ -324,13 +337,12 @@ def _python_source_result(
         conflict = snapshot_conflicts.get(normalized_name)
         if conflict is not None:
             reason = SNAPSHOT_VERSION_CONFLICT
-            entry = None
         else:
-            entry = snapshot_entries.get(normalized_name)
-            if entry is None:
+            version = versions.get(normalized_name)
+            if version is None:
                 reason = "snapshot_version_missing"
             else:
-                compatibility = validate_snapshot_version(item.declared, entry.version)
+                compatibility = validate_snapshot_version(item.declared, version)
                 reason = compatibility.reason or SNAPSHOT_VERSION_INCOMPATIBLE
                 if compatibility.compatible:
                     candidates.append(
@@ -339,8 +351,8 @@ def _python_source_result(
                             item.name,
                             normalized_name,
                             item.declared,
-                            entry.version,
-                            "resolved_snapshot",
+                            version,
+                            version_source,
                         )
                     )
                     continue
@@ -359,8 +371,60 @@ def _python_source_result(
         SourceEvidence("requirements.txt", snapshot_source),
         dependencies_discovered=requirements.discovered,
         measurement_available=True,
-        source_present=_requirements_path(path) is not None,
+        source_present=source_present,
     )
+
+
+def _same_declarations(path, body):
+    # The source may have disappeared or become a FIFO while the worker ran.
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+        with os.fdopen(descriptor, "rb") as stream:
+            opened = os.fstat(stream.fileno())
+            return (stat.S_ISREG(opened.st_mode) and opened.st_size == len(body)
+                    and stream.read(INPUT_LIMIT + 1) == body)
+    except OSError:
+        return False
+
+
+def _python_scan(path, snapshot, disabled, ca_bundle):
+    requirements_path = _requirements_path(path)
+    body = b"" if requirements_path is None else requirements_path.read_bytes()
+    requirements = parse_requirements(body.decode("utf-8"))
+    baseline = _python_source_result(requirements, snapshot, source_present=requirements_path is not None)
+    # A static candidate (even one whose lookup later fails) is stronger evidence.
+    # With no candidates there can be no static measurements.
+    reasons = {row.reason for row in baseline.unmeasurable}
+    if (disabled or snapshot is not None or baseline.candidates
+            or CONFLICTING_VERSIONS in reasons or NON_EXACT_VERSION not in reasons):
+        return baseline, PreviewEvidence(), {}
+
+    try:
+        preview = fresh_resolution(body, ca_bundle=ca_bundle)
+    except PreviewFailure as error:
+        unavailable = error.runtime is None and error.reason in {
+            "resolver_unavailable", "resolver_boundary_unavailable"
+        }
+        status = "unavailable" if unavailable else "failed"
+        return baseline, PreviewEvidence(status, error.reason, error.runtime), {}
+
+    # The supervisor has validated the reply against these exact input bytes.
+    # A later edit or disappearance invalidates the entire direct selection.
+    if not _same_declarations(requirements_path, body):
+        return baseline, PreviewEvidence("failed", "resolver_input_changed", preview.runtime), {}
+
+    versions = {row.name: row.used_version for row in preview.rows}
+    source = _python_source_result(requirements, None, source_present=True, preview_versions=versions)
+    if len(source.candidates) != requirements.discovered:
+        # The conservative snapshot compatibility check applies to every direct pin.
+        return baseline, PreviewEvidence("failed", "resolver_source_refused", preview.runtime), {}
+    successful = sum(isinstance(row, RegistryResult) for row in preview.rows)
+    if not successful:
+        return baseline, PreviewEvidence("failed", "resolver_comparison_unavailable", preview.runtime), {}
+
+    status = "complete" if successful == len(preview.rows) else "partial"
+    comparisons = {(row.name, row.used_version): row for row in preview.rows}
+    return source, PreviewEvidence(status, runtime=preview.runtime), comparisons
 
 
 def _npm_source_result(root: Path | None) -> SourceResult:
@@ -468,6 +532,7 @@ def scan_mixed_repository(
     npm_lookup: Callable[[str, str], RegistryResult | RegistryFailure] | None = None,
     rubygems_lookup: Callable[[str, str], RegistryResult | RegistryFailure] | None = None,
     snapshot: Snapshot | None = None,
+    no_python_resolution: bool = False,
     ca_bundle: str | None = None,
     ruby_groups: tuple[str, ...] | None = None,
     nuget_request: NuGetRequest | None = None,
@@ -502,7 +567,9 @@ def scan_mixed_repository(
         ruby_groups = validate_ruby_groups(path, ruby_groups)
     if nuget_request is not None and not Path(path).is_dir():
         raise ValueError('NuGet selection requires a directory')
-    python_result = _python_source_result(path, snapshot)
+    python_result, preview_evidence, preview_rows = _python_scan(
+        path, snapshot, no_python_resolution, ca_bundle
+    )
     root = Path(path)
     npm_root = root if root.is_dir() else None
     npm_result = _npm_source_result(npm_root)
@@ -518,6 +585,9 @@ def scan_mixed_repository(
         None if npm_lookup is not None else NpmAdapter(ca_bundle=ca_bundle)
     )
     pypi_registry_lookup = pypi_lookup or pypi_adapter.lookup
+    if preview_rows:
+        def pypi_registry_lookup(name, version):
+            return preview_rows[(name, version)]
     npm_registry_lookup = npm_lookup or active_npm_adapter.lookup
 
     active_ruby_adapter = rubygems_adapter or (
@@ -692,6 +762,9 @@ def scan_mixed_repository(
             tls_trust = getattr(active_adapter, "tls_trust", None)
             break
 
+    if ca_bundle and preview_evidence.status != "not_attempted":
+        tls_trust = "explicit CA bundle"
+
     sbom = None
     if root.is_dir() and not request.disabled:
         from .maven_supervisor import MavenSupervisor
@@ -721,6 +794,7 @@ def scan_mixed_repository(
         by_nuget_source,
         maven,
         sbom,
+        preview_evidence,
     )
 
 __all__ = [

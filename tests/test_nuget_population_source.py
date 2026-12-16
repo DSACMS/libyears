@@ -230,7 +230,7 @@ class SnapshotSourceTests(unittest.TestCase):
     def test_positive_snapshot_namespace_age_has_no_acquisition_or_content_claim(self):
         report = self.scan(files_for(public=True))
         data = report_to_dict(report, 'PRIVATE_CANARY')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
         row, = data['dependencies']
         self.assertEqual((row['used_version'], row['libyears']), ('2.0.0', 0.0))
         evidence = row['nuget_evidence']

@@ -96,10 +96,15 @@ def _display_name(value: str) -> str:
 
 def discover_requirements(path: str | Path) -> Requirements:
     """Read *path* and discover direct exact pins without resolving them."""
+    return parse_requirements(Path(path).read_text(encoding="utf-8"))
+
+
+def parse_requirements(text: str) -> Requirements:
+    """Discover requirements from the same bytes retained for a possible preview."""
     exact_by_name: dict[str, list[ExactRequirement]] = {}
     unmeasurable: list[UnmeasurableRequirement] = []
 
-    for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
+    for raw_line in text.splitlines():
         line = _without_inline_comment(raw_line)
         if not line:
             continue

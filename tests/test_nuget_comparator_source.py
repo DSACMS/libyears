@@ -81,7 +81,7 @@ class ComparatorSourceTests(unittest.TestCase):
             if not unsupported:
                 self.assertIn('supplier_baseline_not_established',report.source_results[-1].evidence.population_limitations)
             data=report_to_dict(report,'')
-            self.assertEqual(data['schema_version'],3)
+            self.assertEqual(data['schema_version'],4)
             ev=data['dependencies'][0]['nuget_evidence']
             self.assertIn('namespace_correspondence_assumed_by_policy',ev['comparator_limitations'])
             self.assertIn('private_namesake_or_fork_not_excluded', ev['comparator_limitations'])

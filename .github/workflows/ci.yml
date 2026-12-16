@@ -53,7 +53,7 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as report_file:
               report = json.load(report_file)
 
-          assert report["schema_version"] == 3
+          assert report["schema_version"] == 4
           assert report["summary"]["dependencies_measured"] >= 1
           assert any(
               dependency["name"].lower() == "requests"

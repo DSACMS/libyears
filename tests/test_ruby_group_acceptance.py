@@ -126,7 +126,7 @@ class RubyGroupAcceptanceTests(unittest.TestCase):
                     data = json.loads(rendered)
                     human = self.invoke(*options)
                     verbose = self.invoke(*options, '--verbose')
-                    self.assertEqual(data['schema_version'], 3)
+                    self.assertEqual(data['schema_version'], 4)
                     self.assertEqual([row['reason'] for row in
                                      data['source_errors'] + data['unmeasurable']], [reason])
                     self.assertEqual(data['summary']['by_ecosystem']['rubygems']['dependencies_discovered'], count)

@@ -10,7 +10,10 @@ T002 is **COMPLETE** in
 [run 009-0030](reviews.md#run-009-0030--t002-pypi-boundary-verification).
 T003 and installed checkpoint C1 are **COMPLETE** in
 [run 009-0031](reviews.md#run-009-0031--t003-installed-worker-and-c1).
-T004 remains open and requires separate human authority. The graph authorizes neither live testing nor publication.
+T004 and offline installed checkpoint C2 are **COMPLETE** in
+[run 009-0032](reviews.md#run-009-0032--t004-ordinary-cli-and-installed-c2).
+Feature 009 remains **DEFER**. A cold installed live scan requires a separate
+grant, followed by a human release decision and separate publication authority.
 Use the [repository workflow](../../SDD_WORKFLOW.md) for focused tests,
 independent checkpoints, corrections and authorized local task commits.
 

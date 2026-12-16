@@ -140,6 +140,12 @@ zipp==4.1.0
         self.assertEqual(code, 0, output.getvalue())
         scan.assert_called_once_with("/tmp/repository")
 
+    def test_no_python_resolution_reaches_scanner(self):
+        with patch("libyears.cli.scan_mixed_repository", return_value=empty_report()) as scan:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main([".", "--no-python-resolution"]), 0)
+        scan.assert_called_once_with(".", nuget_repository=True, no_python_resolution=True)
+
     def test_resolved_snapshot_is_parsed_and_passed_to_scan(self):
         output = io.StringIO()
         with tempfile.TemporaryDirectory() as directory:
@@ -189,7 +195,7 @@ zipp==4.1.0
         with patch("libyears.cli.scan_mixed_repository", return_value=empty_report()), redirect_stdout(output):
             code = main(["--json"])
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(output.getvalue())["schema_version"], 3)
+        self.assertEqual(json.loads(output.getvalue())["schema_version"], 4)
 
     def test_verbose_registry_diagnostics_do_not_change_json(self):
         from libyears.requirements import UnmeasurableRequirement
@@ -480,7 +486,7 @@ class ScopedRubyCLITests(unittest.TestCase):
                 scan = Mock(return_value=empty_report())
                 code, output, errors = self.invoke(*options, scan=scan)
                 self.assertEqual((code, errors), (0, ''))
-                self.assertEqual(json.loads(output)['schema_version'], 3)
+                self.assertEqual(json.loads(output)['schema_version'], 4)
                 scan.assert_called_once_with(str(self.root), nuget_repository=True)
 
     def test_scoped_direct_file_and_invalid_paths_are_usage_errors(self):

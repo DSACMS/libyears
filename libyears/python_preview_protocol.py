@@ -35,9 +35,10 @@ _SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 class PreviewFailure(ValueError):
-    def __init__(self, reason):
+    def __init__(self, reason, runtime=None):
         super().__init__(reason)
         self.reason = reason
+        self.runtime = runtime
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +57,19 @@ class Runtime:
     def wire(self):
         return {"python": self.python, "system": self.system, "machine": self.machine,
                 "macos": self.macos, **TOOL_VERSIONS}
+
+
+@dataclass(frozen=True, slots=True)
+class PreviewEvidence:
+    """Public outcome of one static-first Python scan."""
+
+    status: str = "not_attempted"
+    reason: str | None = None
+    runtime: Runtime | None = None
+
+    @property
+    def contains_measurements(self):
+        return self.status in ("partial", "complete")
 
 
 @dataclass(frozen=True, slots=True)
@@ -217,7 +231,6 @@ def decode_reply(value, request, direct, runtime):
 
     expected = {item.name: item for item in direct}
     _require(type(value["rows"]) is list and len(value["rows"]) == len(expected))
-    _require(counts["age"] <= len(expected) <= counts["index"] and counts["sidecar"] >= len(expected))
     rows = {}
     for item in value["rows"]:
         _require(type(item) is dict)
@@ -237,6 +250,5 @@ def decode_reply(value, request, direct, runtime):
             used, latest = _timestamp(item["used_date"]), _timestamp(item["latest_date"])
             _require(item["latest_version"] != version or latest == used)
             rows[name] = RegistryResult(name, version, used, item["latest_version"], latest)
-    _require(sum(isinstance(row, RegistryResult) for row in rows.values()) <= counts["age"])
     return Preview(request["declaration_sha256"], runtime, tuple(rows[item.name] for item in direct),
                    counts, diagnostics)

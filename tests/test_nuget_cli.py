@@ -64,7 +64,7 @@ class NuGetCLITests(unittest.TestCase):
                 self.assertEqual((status, stderr), (0, ''))
                 if '--json' in extra:
                     data = json.loads(stdout)
-                    self.assertEqual(data['schema_version'], 3)
+                    self.assertEqual(data['schema_version'], 4)
                     self.assertEqual(data['ecosystems'], ['nuget'])
                     self.assertEqual(data['dependencies'][0]['version_source'], 'packages_lock')
                 else:

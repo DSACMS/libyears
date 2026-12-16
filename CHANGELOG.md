@@ -24,6 +24,11 @@ Notable changes to Libyears are documented here.
 
 ### Changed
 
+- JSON scans now use schema 4. Eligible unpinned Python requirements can contribute
+  **Fresh resolution preview** ages and totals after a static scan. Regular
+  installations in a CPython 3.11 macOS arm64 virtual environment include the
+  resolver. Use `--no-python-resolution` to suppress the automatic preview.
+
 - Keep ordinary directory reports focused on positively relevant ecosystems, with
   concise Maven/NuGet limitations and full discovery/evidence detail in verbose
   output and unchanged schema-v3 JSON. Prefer ecosystem summaries when the repository

@@ -13,9 +13,15 @@ For a regular installation, run this once from the trusted Libyears source:
 python3 -m pip install .
 ```
 
-Then run `python3 -m libyears /path/to/repository` with the same Python.
-The installation includes pinned resolver libraries for Feature 009, whose
-automatic preview is pending implementation.
+From outside the checkout, run `python3 -m libyears /path/to/repository` with
+the same Python. A regular installation in a CPython 3.11 macOS arm64 virtual
+environment includes everything needed for the **Fresh resolution preview**.
+When all direct Python declarations are eligible and lack exact versions,
+Libyears automatically tries one metadata-only resolution after the static scan.
+Eligible direct and transitive names may be sent to public PyPI by default.
+A private name can match a public namesake. Only direct selections contribute ages.
+Use `--no-python-resolution` for a static scan, or `--resolved FILE` for your
+own version evidence. [How to read the preview](ECOSYSTEMS.md#fresh-resolution-preview)
 
 For a static scan without installing Libyears or the resolver libraries,
 open a terminal in the checkout root and run:
@@ -74,7 +80,7 @@ explain declarations, exact versions and source failures.
 
 | Ecosystem | Direct scope and version evidence | Guide |
 | --- | --- | --- |
-| Python / PyPI | Root requirements.txt exact pins, or declarations plus a supplied resolved snapshot; direct-file scans supported | [Python](ECOSYSTEMS.md#python--pypi) |
+| Python / PyPI | Root requirements.txt or direct file, with exact pins, a supplied snapshot, or a labeled fresh resolution preview | [Python](ECOSYSTEMS.md#python--pypi) |
 | npm / Yarn Classic | Root package.json production dependencies excluding optional names; package-lock v2/v3 or Yarn Classic v1 | [npm and Yarn](ECOSYSTEMS.md#npm-and-yarn-classic) |
 | RubyGems | Root Gemfile.lock direct dependencies; optional static Gemfile group selection | [RubyGems](ECOSYSTEMS.md#rubygems) |
 | NuGet | Automatically attempted bounded .csproj sources with associated packages.lock.json evidence; precision interface also available | [NuGet](ECOSYSTEMS.md#nuget) |
@@ -147,7 +153,7 @@ JSON, offline behavior and date limitations. This capability is unreleased.
 
 ## Common usage
 
-Run these from the libyears source root; `PATH` is the target repository directory
+Use the installed Python, or run from the source root for static scanning. `PATH` is the target repository directory
 (or a Python requirements file for direct-file scans):
 
 ```bash
@@ -158,7 +164,7 @@ python3 -m libyears PATH --ruby-group default --ruby-group test
 python3 -m libyears --help
 ```
 
-- `--json` emits stable schema version 3 for automation. [Example and field guidance](ECOSYSTEMS.md#json-output).
+- `--json` emits schema version 4 for automation. [Example and field guidance](ECOSYSTEMS.md#json-output).
 - `--verbose` expands discovery, evidence, limitations and diagnostics without changing JSON.
 - `--resolved` supplies exact Python versions while repository declarations still
   define direct scope. [Snapshot workflow](ECOSYSTEMS.md#resolved-snapshot-workflow).
@@ -212,7 +218,7 @@ python3 -m libyears --help
 
 ## About the Project
 
-Libyears is a small local CLI implemented with the Python standard library. It
+Libyears is a small local Python CLI with a standard-library static scan. It
 measures direct Python, npm, RubyGems, bounded NuGet and Maven evidence, plus a
 separate local SBOM inventory, without
 requiring a repository host, database or server.

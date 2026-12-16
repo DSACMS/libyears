@@ -190,7 +190,7 @@ class RepositorySnapshotSourceTests(unittest.TestCase):
         self.assertEqual(row.nuget_evidence.population_basis, 'qualified_repository_snapshot')
         self.assertIn('snapshot minimum', row.declared)
         data = report_to_dict(report, 'PRIVATE_CANARY')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
         evidence = data['nuget_sources'][0]['version_evidence']
         self.assertEqual(evidence['trust_basis'], 'repository_snapshot_policy')
         self.assertIn('historical_producing_association_not_established', evidence['population_limitations'])

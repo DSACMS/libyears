@@ -28,7 +28,7 @@ class _ArgumentParser(argparse.ArgumentParser):
         # Exact options bypass this abbreviation hook. Keep ordinary option
         # abbreviations compatible while requiring exact scoped spellings.
         matches = super()._get_option_tuples(option_string)
-        if any(match[1] in ("--ruby-group", "--nuget-project", "--nuget-provenance", "--nuget-witness", "--maven-management", "--sbom", "--no-sbom", "--sbom-budget")
+        if any(match[1] in ("--ruby-group", "--nuget-project", "--nuget-provenance", "--nuget-witness", "--maven-management", "--sbom", "--no-sbom", "--sbom-budget", "--no-python-resolution")
                for match in matches):
             return []
         return matches
@@ -69,6 +69,8 @@ def build_parser() -> argparse.ArgumentParser:
                              'extended 600 requests/600 seconds; other limits unchanged')
     parser.add_argument('--no-sbom', action='store_true',
                         help='disable SBOM discovery, input and metadata work')
+    parser.add_argument("--no-python-resolution", action="store_true",
+                        help="skip automatic fresh resolution of unpinned Python dependencies")
     parser.add_argument("--resolved", metavar="FILE", help="exact dependency snapshot")
     parser.add_argument("--ca-bundle", metavar="FILE", help="explicit verified HTTPS CA bundle; see ecosystem trust rules")
     parser.add_argument("--verbose", action="store_true", help="show discovery, evidence, limitations and diagnostics")
@@ -193,6 +195,8 @@ def main(argv: Sequence[str] | None = None, *, scan=None) -> int:
             # Validate the supplied file even when this repository has no registry lookups.
             ssl.create_default_context(cafile=args.ca_bundle)
             kwargs["ca_bundle"] = args.ca_bundle
+        if args.no_python_resolution:
+            kwargs["no_python_resolution"] = True
         if args.resolved is not None:
             kwargs["snapshot"] = parse_snapshot(args.resolved)
         report = scan_function(args.path, **kwargs)

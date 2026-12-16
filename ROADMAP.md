@@ -76,7 +76,7 @@ An evidence-backed problem or learning opportunity is required.
 | [Human-centered agentic-development harness](#10-human-centered-agentic-development-harness) | EXPLORE (initial extraction published) | Methodology | Cross-project evidence and distribution study |
 | [Java ecosystem repodive](#11-java-ecosystem-repodive) | SELECTED work completed (published007/008) | Java contract | Future extensions need separate selection |
 | [Plural dependency-age views across ecosystems](#23-plural-dependency-age-views-across-ecosystems) | DEFER (deeper SBOM exploration tabled) | Evidence/output semantics | Separate future selection |
-| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Review the installed-preview task graph |
+| [Automatic Python fresh-resolution preview](#25-automatic-python-fresh-resolution-preview) | DEFER (Feature 009) | Static-first recovery of missing Python versions | Separately authorize a cold installed preview on the public metrics fixture target |
 
 ### 3. Project-root discovery/listing
 
@@ -1314,20 +1314,18 @@ costs too much for this feature. The pinned-worker proof is off the queue.
 Independent review approved the design record. No production mechanism
 was established or shipped.
 
-**Opportunity.** One ordinary invocation should recover missing Python
-versions when a maintainable resolver path is available. Today ordinary
-scans use static version evidence, and `--resolved` accepts a supplied
-snapshot. The historical metrics demo measured 0 of 7 direct dependencies
-from static inputs and 7 of 7 with an externally produced preview snapshot.
-The preview reflects selections in its resolver environment.
+**Local implementation.** A normal installation in the qualified CPython 3.11
+macOS arm64 environment can try a metadata-only public PyPI preview when
+static measurement lacks exact versions. The source checkout supports static
+scanning with only the standard library. The retained metrics graph is the
+offline acceptance fixture. Its versions, request counts and timing do not
+predict a cold live scan.
 
-**Candidate for review.** The owned prototype completed the public
-metrics preview in 009-0026. The first installable slice includes its
-resolver libraries in a normal Libyears installation and keeps checkout
-scans dependency-free. The metadata-only two-host PyPI boundary and
-direct measurement scope carry forward. Review the installation plan and
-task graph, then authorize implementation separately. Production
-preventive controls still require implementation and verification.
+**Next operational gate after C2.** Separately authorize a cold ordinary
+installed scan of the read-only public metrics target on the qualified
+runtime. Record elapsed time, requests by role, direct selections, coverage,
+age attribution and any failure. Use that evidence for the human release
+decision. Publication requires separate authority.
 
 [Specification](specs/009-python-fresh-resolution/spec.md)
 · [Implementation plan](specs/009-python-fresh-resolution/plan.md)

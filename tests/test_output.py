@@ -10,6 +10,7 @@ from libyears.model import (Dependency, DependencyMeasurement, GemfileEvidence, 
                             RegistryFailure, RegistryResult, RubyGemsEvidence,
                             RubyPublicationArtifact, SourceEvidence, SourceError, SourceResult)
 from libyears.requirements import UnmeasurableRequirement
+from libyears.python_preview_protocol import PreviewEvidence, Runtime
 from libyears.output import format_human, format_json, report_to_dict
 from libyears.scan import MixedScanReport, ScanReport, scan_mixed_repository
 from tests.scoped_ruby_fixtures import fixture_scoped_reads
@@ -42,11 +43,12 @@ class OutputTests(unittest.TestCase):
         report = report_with_data()
         rendered = format_json(report, ".")
         data = json.loads(rendered)
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertNotIn("repository", data)
         self.assertEqual(
             data["version_evidence"],
-            {"pypi": {"declaration_source": "requirements.txt", "snapshot_source": None}},
+            {"pypi": {"declaration_source": "requirements.txt", "snapshot_source": None,
+                      "fresh_resolution_preview": {"status": "not_attempted"}}},
         )
         self.assertEqual(data["summary"]["coverage"], 2 / 3)
         self.assertEqual(data["dependencies"][0]["used_release_time"], "2023-01-01T00:00:00Z")
@@ -74,14 +76,67 @@ class OutputTests(unittest.TestCase):
             "resolved.txt",
         )
         data = json.loads(format_json(report, "."))
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertEqual(
             data["version_evidence"]["pypi"]["snapshot_source"],
             {"format": "pip_freeze_exact", "path": "resolved.txt"},
         )
         self.assertEqual(data["dependencies"][0]["version_source"], "resolved_snapshot")
 
-    def test_schema_v3_supports_npm_and_mixed_source_evidence(self):
+    def test_preview_labels_only_participating_rows_and_summaries(self):
+        runtime = Runtime("3.11.0", "darwin", "arm64", "26.7.3")
+        evidence = PreviewEvidence("complete", runtime=runtime)
+        version_source = "fresh_resolution_preview"
+        first, second = report_with_data().measurements
+        python = replace(first, dependency=replace(first.dependency, version_source=version_source))
+        npm = replace(second, dependency=replace(second.dependency, ecosystem="npm",
+                                                  version_source="package_lock"))
+        sources = (
+            SourceResult("pypi", (), (), (), SourceEvidence("requirements.txt", None), 1, True),
+            SourceResult("npm", (), (), (), SourceEvidence("package.json", "package-lock.json"), 1, True),
+        )
+        metric = MetricSummary(1, 1, 1.0, 1.0, 1.0, 1.0, 1.0)
+        report = MixedScanReport(
+            (python, npm), (), (), sources, MetricSummary(2, 2, 1.0, 1.002, 0.501, 0.501, 1.0),
+            {"pypi": metric, "npm": replace(metric, total_libyears=0.002)},
+            fresh_resolution_preview=evidence,
+        )
+        data = report_to_dict(report, ".")
+        self.assertEqual(data["version_evidence"]["pypi"]["fresh_resolution_preview"], {
+            "status": "complete", "context": {**runtime.wire(), "index_policy": "public_pypi"},
+        })
+        self.assertIsNone(data["version_evidence"]["pypi"]["snapshot_source"])
+        self.assertNotIn(version_source, data["version_evidence"]["npm"])
+        self.assertTrue(data["summary"]["contains_fresh_resolution_preview"])
+        summaries = data["summary"]["by_ecosystem"]
+        self.assertTrue(summaries["pypi"]["contains_fresh_resolution_preview"])
+        self.assertNotIn("contains_fresh_resolution_preview", summaries["npm"])
+        self.assertEqual([row["version_source"] for row in data["dependencies"]],
+                         [version_source, "package_lock"])
+        for verbose in (False, True):
+            human = format_human(report, ".", verbose=verbose)
+            for label in ("Repository", "pypi"):
+                self.assertIn(f"{label} (Fresh resolution preview)", human)
+            self.assertNotIn("npm (Fresh resolution preview)", human)
+            for phrase in ("CPython 3.11.0", "macOS 26.7.3 arm64", "packaging 26.0",
+                           "resolvelib 1.2.1", "public PyPI", "private name",
+                           "Hypothetical", "direct and transitive"):
+                self.assertIn(phrase, human)
+            self.assertRegex(human, r"older\s+pypi\s+1\.0\s+2\.0\s+1\.00\s+Fresh resolution preview")
+
+    def test_unavailable_preview_preserves_visible_static_findings(self):
+        report = replace(report_with_unmeasurable("non_exact_version"),
+                         fresh_resolution_preview=PreviewEvidence("unavailable", "resolver_unavailable"))
+        human = format_human(report, ".")
+        self.assertIn("Fresh resolution preview unavailable (resolver_unavailable)", human)
+        self.assertIn("0 / 1 dependencies measured", human)
+        data = report_to_dict(report, ".")
+        self.assertEqual(data["version_evidence"]["pypi"]["fresh_resolution_preview"], {
+            "status": "unavailable", "reason": "resolver_unavailable",
+        })
+        self.assertNotIn("contains_fresh_resolution_preview", data["summary"])
+
+    def test_schema_v4_supports_npm_and_mixed_source_evidence(self):
         summary = MetricSummary(1, 0, 0.0, 0.0, None, None, None)
         npm = SourceResult(
             "npm", (), (), (), SourceEvidence("package.json", "package-lock.json"),
@@ -95,7 +150,7 @@ class OutputTests(unittest.TestCase):
             report = MixedScanReport((), (), (), sources, summary,
                                      {source.ecosystem: summary for source in sources})
             data = json.loads(format_json(report, "."))
-            self.assertEqual(data["schema_version"], 3)
+            self.assertEqual(data["schema_version"], 4)
             self.assertEqual(data["ecosystems"], expected)
             self.assertEqual(set(data["version_evidence"]), set(expected))
             self.assertEqual(set(data["summary"]["by_ecosystem"]), set(expected))
@@ -122,13 +177,15 @@ class OutputTests(unittest.TestCase):
                 )
                 data = report_to_dict(report, ".")
                 expected = {"declaration_source": declaration, "snapshot_source": snapshot}
+                if ecosystem == "pypi":
+                    expected["fresh_resolution_preview"] = {"status": "not_attempted"}
                 if include_format:
                     expected["format"] = evidence_format
                 self.assertEqual(data["version_evidence"], {ecosystem: expected})
                 self.assertNotIn("rubygems_evidence", data["dependencies"][0])
                 self.assertNotIn("scope", data["version_evidence"][ecosystem])
                 self.assertNotIn("publication_basis", data["version_evidence"][ecosystem])
-                self.assertEqual(data["schema_version"], 3)
+                self.assertEqual(data["schema_version"], 4)
                 self.assertEqual(data["dependencies"][0]["version_source"], version_source)
                 if version_source == "yarn_lock":
                     self.assertIn("yarn.lock", format_human(report, "."))
@@ -136,7 +193,7 @@ class OutputTests(unittest.TestCase):
                     mixed = replace(report, source_results=(source, python_source))
                     self.assertIn("yarn.lock", format_human(mixed, "."))
 
-    def test_schema_v3_keeps_source_failure_distinct_from_dependency_rows(self):
+    def test_schema_v4_keeps_source_failure_distinct_from_dependency_rows(self):
         summary = MetricSummary(None, 0, None, 0.0, None, None, None)
         source = SourceResult(
             "npm", (), (), (SourceError("npm", "package.json", "invalid_manifest"),),
@@ -299,7 +356,7 @@ class RubyPublicOutputTests(unittest.TestCase):
 
     def test_explicit_artifact_serialization_preserves_precision_and_unknown_yank(self):
         data = report_to_dict(self.ruby_report(), '.')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
         evidence = data['dependencies'][0]['rubygems_evidence']
         self.assertEqual(evidence['used_publication_artifacts'], [{
             'version': '1.0', 'platform': 'java',
@@ -389,7 +446,7 @@ class ScopedRubyJsonTests(unittest.TestCase):
             with self.subTest(reason=reason, count=count):
                 report, lookup = self.scan(gemfile, lock, groups=groups)
                 data = json.loads(format_json(report, '.'))
-                self.assertEqual(data['schema_version'], 3)
+                self.assertEqual(data['schema_version'], 4)
                 self.assertEqual(data['version_evidence'], {
                     'rubygems': self.evidence(groups, False)})
                 self.assertEqual(data['ecosystems'], ['rubygems'])
@@ -469,7 +526,7 @@ class ScopedRubyJsonTests(unittest.TestCase):
             },
         }])
         lookup.assert_called_once_with('rack', '1')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
 
     def test_known_absent_requirement_is_null_on_success_local_and_registry_failure(self):
         cases = (

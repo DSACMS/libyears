@@ -927,3 +927,109 @@ No model or effort override was requested. Reviewer resource telemetry
 is unavailable. T004 with installed checkpoint C2 is next under separate
 authority. Ordinary CLI behavior and Feature 009's **DEFER** status
 remain in place.
+
+## Run 009-0032 — T004 ordinary CLI and installed C2
+
+The baseline was T003 at `e3604f4e3502057c4a2e3f2c69ef6d983f6a2b14`,
+with its approved installed C1 worker and preventive-effect evidence. The
+ordinary scanner now uses static Python declarations first. Only a source
+without exact evidence can supply direct preview pins to the existing
+compatibility, release-date and measurement path. Explicit snapshots and
+the static-only option suppress the attempt. Schema 4 identifies each
+preview age, its runtime and both affected summary populations.
+
+### Installed fixture and results
+
+A clean, non-editable source install in a fresh CPython 3.11.0 venv on
+macOS 26.7.4 arm64 used the three hash-verified T001 wheelhouse artifacts.
+The isolated build used setuptools 77.0.3. Normal dependency processing
+installed packaging 26.0 and resolvelib 1.2.1. A separate wheel build
+matched the installation digest. All 65 Libyears modules matched the
+frozen source and installed bytes. The wheel contained the expected
+distribution metadata and three license files. `pip check` passed.
+
+| Retained metrics comparison | Direct rows measured | Total libyears |
+| --- | ---: | ---: |
+| Static Python | 0 / 7 | 0.00 (empty measured subset) |
+| Fresh resolution preview | 7 / 7 | 1.1683695841194832 |
+
+Only pandas contributed age, from selected 2.3.3 to latest stable 3.1.2.
+Requests, pygal, pytest, pylint, metrics-dash-backend-tools and urllib3
+each compared equal to latest stable. The observed graph matched all
+28 retained selections. The worker made 28 listing, 28 wheel-metadata and
+seven direct age requests against verified 009-0026 fixture bodies.
+The seven declarations matched the retained input bytes. A synthetic empty
+npm manifest supplied the independent 0/0 sibling. No real network request
+or access to the metrics checkout was needed.
+
+**Fixture seam.** Outside the checkout, the installed interpreter ran
+`python -m libyears PATH` for ordinary text and added `--json` for schema 4.
+A test-only parent startup hook checked the supervisor's launch arguments,
+private working directory and empty child environment and substituted an
+external worker launcher. It entered the actual installed worker with
+instrumented DNS, socket and TLS wire effects. The harness verified the
+checked numeric dial and hostname-verification settings before returning
+HTTP bytes. Both processes denied real networking. Installed CLI parsing,
+source discovery, trigger, admission, qualification, trust selection,
+timeout and cleanup, request/reply files, provider traversal, reply binding,
+declaration reread, measurement and rendering all ran. No completed selection
+was injected. The wheel and production interfaces expose no fixture route.
+
+Uninstrumented invocations exercised the installed static-only scan, installed
+missing and incompatible tools, and a plain source checkout with neither
+library. Each kept the static 0/7 and its original rows. The fixed production
+worker command with its original process factory safely rejected a malformed
+request. Successful resolution used the external fixture launcher. Additional
+installed cases verified direct-file and directory inputs, exact and explicit
+snapshot precedence, source mutation, timeout, protocol and metadata errors,
+and all three TLS trust selections. One ordinary missing pandas comparison
+left six measured rows. A terminal age refusal and the all-ages-unavailable
+case restored the original seven static findings. The public outputs labeled
+the direct selections and totals with their Python/platform basis.
+
+### Frozen review and correction
+
+The initial Git tree was `7a4024e41a12793f364a042f605c6e93bd5a0b7e`.
+Independent implementation and installed-evidence reviews identified a
+verbose explicit-CA path disclosure. The installed review also identified
+two current schema descriptions that could be read as still prescribing
+schema 3. The initial installation was independently reproduced from the
+full source tree. A separate portability run found new tests that assumed
+a known repository denominator when sibling discovery was unavailable.
+
+The corrected code/test tree `25cf249fe71124e45760114c81cc16700f1b0095`
+reports only the explicit trust category with a preview and tests the
+Python and npm denominators independently. The final review tree
+`05386dda4e21c66330fab570f19d26b6a0312d65` also clarifies the historical
+schema fields. Its build inputs match the corrected code tree. The corrected
+verification wheel SHA-256 is
+`e4841fd491a90aae26d10cc8a81eb1cce19f0a63e2e6857a9d36030e65ef0bef`.
+The retained NuGet v3 fixture is byte-identical to T003. Its current comparison
+checks both schema markers and the historical fields. Only the marker assertion
+changed in the existing exact-pin CI smoke.
+
+All three final deterministic runs executed 1,309 tests. With the pinned
+tools there was one filesystem skip. The library-free source run had eight
+skips. Simulating unavailable directory-descriptor support in the source
+suite produced 130 skips. Each suite passed.
+
+**Independent disposition — COMPLETE / APPROVE.** A fresh non-author verified
+the corrections against the final review tree, including ten direct-file and
+mixed scan cases across complete, partial, failed, unavailable and static
+outcomes. The reviewer matched all wheel modules and license members, all
+26 C2 output digests and the 63 metrics response bodies. Their focused
+120-test runs passed with and without the pinned libraries, and all eight
+scanner checks passed with directory-descriptor support disabled. A separate
+non-author made another clean install from the final review tree, reproduced
+the corrected wheel digest and all 26 C2 fixtures and uninstrumented checks,
+and verified all 71 retained receipt/body pairs. Both returned approval.
+Fresh reviewer contexts were requested without model or effort overrides.
+Reviewer-specific model, effort and credit telemetry was unavailable.
+
+**T004 and offline installed C2 are complete. Feature 009 stays DEFER.**
+The next operational gate requires separate authority for a cold ordinary
+installed scan of the read-only public metrics target on the qualified runtime.
+Record elapsed time, requests by role, direct selections, coverage, attribution
+and any failure for the human release decision. Publication requires its own
+grant. The run's local 009-0032 handoff retains the private reproduction
+harness, reviewed freezes, wheel, receipts and restart note.

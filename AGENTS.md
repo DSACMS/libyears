@@ -456,7 +456,7 @@ The current implementation supports direct Python packages from PyPI and
 direct npm production dependencies under Feature 002, Yarn Classic evidence under
 Feature 003, direct RubyGems lock snapshots under Feature 004, and bounded NuGet project
 snapshots under Feature 006 and its repository-source correction. Public JSON output uses
-schema version 3, with ecosystem-keyed evidence and repository plus
+schema version 4, with attributed Python fresh resolution previews, ecosystem-keyed evidence and repository plus
 per-ecosystem summaries. Keep source-discovery failures in `source_errors` and
 dependency-level failures in `unmeasurable`.
 

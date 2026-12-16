@@ -1,4 +1,4 @@
-"""Schema-v3 NuGet evidence snapshots; no public CLI activation (T011)."""
+"""NuGet JSON evidence snapshots."""
 
 import base64
 from dataclasses import asdict, replace
@@ -99,7 +99,7 @@ class NuGetJSONTests(unittest.TestCase):
             self.assertNotIn(secret, encoded)
         return json.loads(encoded)
 
-    def test_full_schema_v3_snapshot(self):
+    def test_full_schema_v4_snapshot(self):
         data = self.data(self.scan())
         summary = {'dependencies_discovered': 1, 'dependencies_measured': 1,
                    'coverage': 1.0, 'total_libyears': 1.0, 'mean_libyears': 1.0,
@@ -109,7 +109,7 @@ class NuGetJSONTests(unittest.TestCase):
                         latest_publication=LATEST_PUBLICATION)
         evidence = admitted_evidence(evidence)
         self.assertEqual(data, {
-            'schema_version': 3, 'metric': 'libyears', 'dependency_scope': 'direct',
+            'schema_version': 4, 'metric': 'libyears', 'dependency_scope': 'direct',
             'ecosystems': ['nuget'], 'version_evidence': {'nuget': SOURCE},
             'summary': dict(summary, by_ecosystem={'nuget': summary}),
             'dependencies': [{'ecosystem': 'nuget', 'name': 'alpha', 'used_version': '1.0.0',
@@ -265,7 +265,8 @@ class NuGetJSONTests(unittest.TestCase):
         self.assertEqual(sibling['ecosystem'], 'pypi')
         self.assertNotIn('nuget_evidence', sibling)
         self.assertEqual(data['version_evidence']['pypi'],
-                         {'declaration_source': 'requirements.txt', 'snapshot_source': None})
+                         {'declaration_source': 'requirements.txt', 'snapshot_source': None,
+                          'fresh_resolution_preview': {'status': 'not_attempted'}})
 
     def assert_human_row(self, human, row, *, verbose=True):
         evidence = row['nuget_evidence']

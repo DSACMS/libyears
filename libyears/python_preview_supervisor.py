@@ -223,7 +223,7 @@ def fresh_resolution(declaration_bytes, *, ca_bundle=None, _process_factory=None
                     timeout=WORKER_SECONDS if _timeout is None else min(_timeout, WORKER_SECONDS))
             reply = read_message(directory / "reply.json")
             return decode_reply(reply, request, direct, runtime)
-    except PreviewFailure:
-        raise
+    except PreviewFailure as error:
+        raise PreviewFailure(error.reason, runtime) from None
     except (OSError, ValueError, TypeError, AttributeError, ImportError, RecursionError):
-        raise PreviewFailure("resolver_protocol_error") from None
+        raise PreviewFailure("resolver_protocol_error", runtime) from None

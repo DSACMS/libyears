@@ -41,15 +41,14 @@ requests
 urllib3>=2.6.3
 ```
 
-Libyears does not silently resolve those declarations against today's registry:
-that would measure what might install now, not what the repository evidence
-records. An exact repository pin or a resolved snapshot can provide version
-evidence.
+An exact repository pin or a supplied snapshot can establish versions for
+those declarations. A qualified installation can also measure hypothetical
+selections and label their ages **Fresh resolution preview**.
 
 
 | Ecosystem | Population | Exact version evidence | Public comparison / date basis |
 | --- | --- | --- | --- |
-| Python / PyPI | Root requirements.txt (or direct file) | Exact pin or supplied resolved snapshot | PyPI metadata; canonical earliest valid file upload per release |
+| Python / PyPI | Root requirements.txt (or direct file) | Exact pin, supplied snapshot or hypothetical fresh resolution preview | PyPI metadata; canonical earliest valid file upload per release |
 | npm | Root package.json production dependencies, excluding optional names | Root package-lock v2/v3 or Yarn Classic v1 | npm registry version publication times; not dist-tags.latest alone |
 | RubyGems | Root lock DEPENDENCIES; optionally statically selected Gemfile groups | Supported associated Gemfile.lock specs | Independently supported public source; earliest admissible supported observable artifact creation |
 | NuGet | Each bounded project independently; declarations or qualified/accepted snapshot | Associated schema1 packages.lock.json Direct records | Accepted testimony, closed public mapping or disclosed ordinary-mode convention; nuget.org first receipt |
@@ -109,24 +108,26 @@ explicit precision interface retains its own established summary structure.
 
 ### JSON output
 
-JSON schema version 3 reports ecosystem-keyed version evidence, repository and
+JSON schema version 4 reports ecosystem-keyed version evidence, repository and
 per-ecosystem summaries, and source discovery errors separately from
 dependency-level failures. Maven adds an independent plural subtree and deliberately
 unavailable legacy scalar projection; see [Maven output](#maven-output-and-coverage).
-The schema v2 to v3 change is intentional. A
-synthetic Python-only example (versions and dates illustrate the format; they
+Schema 4 adds Python preview status and identifies aggregates that include preview ages.
+It retains the fields introduced in schema 3 for npm, RubyGems, NuGet, Maven and SBOM.
+A synthetic Python-only example (versions and dates illustrate the format; they
 are not a live registry observation):
 
 ```json
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "metric": "libyears",
   "dependency_scope": "direct",
   "ecosystems": ["pypi"],
   "version_evidence": {
     "pypi": {
       "declaration_source": "requirements.txt",
-      "snapshot_source": null
+      "snapshot_source": null,
+      "fresh_resolution_preview": {"status": "not_attempted"}
     }
   },
   "summary": {
@@ -234,6 +235,31 @@ provide versions; unconstrained/ranged declarations need supported exact evidenc
 are outside current support. The CLI never inspects the active environment to
 infer versions. [SPEC](SPEC.md#6-dependency-source-precedence) governs Python policy.
 
+### Fresh resolution preview
+
+A regular installation in a CPython 3.11 macOS arm64 virtual environment can
+try one public, wheel-metadata-only resolution after a static Python scan
+measures zero rows. Each declaration must be a distinct bare package name
+or a name with a simple numeric minimum such as `pandas>=2.0`.
+One exact pin, any supplied `--resolved FILE`, or `--no-python-resolution`
+keeps the whole source on the static path. A source checkout needs only the
+standard library for that path. [Installation](README.md#quick-start)
+
+The preview may disclose eligible direct and transitive names to public PyPI
+by default, and a private name can match a public namesake. **Fresh resolution
+preview** identifies what the provider selected for the displayed Python and
+platform. Installed, locked or deployed versions require separate evidence.
+Only direct declarations receive ages. A missing comparison leaves that row
+unmeasurable, while a failed preview preserves the original static findings.
+A displayed zero age means a comparison succeeded.
+
+In schema 4, inspect `version_evidence.pypi.fresh_resolution_preview` for the
+status, reason when unavailable or failed, and qualified attempt context.
+`complete` means every direct comparison succeeded and `partial` means some
+succeeded. Rows measured this way carry `version_source: "fresh_resolution_preview"`.
+The Python and repository summaries carry `contains_fresh_resolution_preview: true`
+when they include a preview age.
+
 ### Exact-pinned requirements
 
 Exact pins in `requirements.txt` can be measured directly:
@@ -296,7 +322,7 @@ Missing, unsupported-source, conflicting, or ambiguous dependency evidence
 appears in `unmeasurable`, preserves the original declaration, and reduces
 ordinary measured/discovered coverage without blocking other dependencies.
 Human output identifies `yarn.lock` evidence and explains source failures.
-JSON remains schema v3: Yarn measurements use `version_source: "yarn_lock"`,
+Yarn measurements use `version_source: "yarn_lock"`,
 and `version_evidence.npm` includes `format: "yarn_lock_v1"` and
 `snapshot_source: "yarn.lock"`. Rejected unsupported/unclassifiable formats have
 null format; simultaneous lockfiles have null format and snapshot source.
@@ -348,7 +374,7 @@ ties. These dates are observable evidence, not complete historical knowledge.
 Missing public records prove neither yanking nor never-existence. Disappearing
 records may change future measurements.
 
-JSON stays schema v3. `version_evidence.rubygems` identifies `Gemfile.lock`,
+`version_evidence.rubygems` identifies `Gemfile.lock`,
 `format: "gemfile_lock"` (null on source rejection), `scope: "all_direct_locked"`,
 and `publication_basis: "earliest_admissible_supported_observable"`.
 Ruby rows use `version_source: "gemfile_lock"` and additive `rubygems_evidence`
@@ -1275,11 +1301,10 @@ switch exists; `--no-sbom` disables this source. Explicit `--ca-bundle` uses the
 
 `--verbose` and `--json` retain exact document digest, safe subject/producer assertion
 statuses, multiplicities, opaque graph/reference IDs, exact compared versions,
-retrieval/POM timestamps, reasons and limitations. Schema 3 gains only an optional
+retrieval/POM timestamps, reasons and limitations. Schema 4 retains the optional
 `sbom` section (`format_version:1`), with its own scope and
 `legacy_fields_exclude_sbom:true`. Legacy direct fields and Maven Declared/Observed
-values retain their meanings. Strict closed-world consumers may need to allow the
-new key. No totals across these independent populations are combined.
+values retain their meanings. Schema 3 introduced the optional `sbom` key. No totals across these independent populations are combined.
 
 Current-checkout association, resolved direct scope, installed/runtime/deployment
 state, acquisition/content and first-publication history remain unestablished.

@@ -1,4 +1,4 @@
-"""T010 ordinary dispatch and additive schema3 / paired presentation contracts."""
+"""Ordinary Maven dispatch and paired presentation contracts."""
 
 from contextlib import redirect_stdout
 from dataclasses import replace
@@ -38,7 +38,7 @@ class MavenOutputTests(unittest.TestCase):
     def test_maven_only_has_separate_views_and_all_null_legacy_projection(self):
         report = self.report()
         data = report_to_dict(report, '/private/absolute-root')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
         self.assertEqual(data['ecosystems'], ['maven'])
         self.assertEqual(data['dependencies'], [])
         self.assertEqual(data['unmeasurable'], [])

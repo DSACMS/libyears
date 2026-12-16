@@ -19,11 +19,15 @@ It must work equally well for public repositories, private repositories, source 
 
 The repository host is irrelevant.
 
-The tool performs static analysis of dependency metadata present in the repository. It does not construct, install, or resolve a new runtime environment.
+The tool first analyzes dependency metadata present in the repository. For
+eligible Python declarations, the installed CLI can then obtain a hypothetical
+selection from public wheel metadata. Section 6 defines this preview. No target
+environment is constructed or installed.
 
 ## 2. Core Principle: Measure Repository Evidence
 
-Libyears measures dependency versions that can be established from repository evidence.
+Libyears measures dependency versions established from repository evidence. The
+Python preview labels hypothetical selections separately wherever they contribute.
 
 Use the strongest available accepted evidence, but require only evidence necessary
 for the claim actually being made. The measurement claim concerns attributable
@@ -84,7 +88,7 @@ The MVP does not:
 - support private package registries
 - support ecosystems beyond the explicitly approved PyPI, npm, RubyGems, bounded NuGet and Maven scope
 
-The tool MUST NOT turn an unresolved dependency declaration into an exact version by resolving it against the package registry at scan time.
+Only the explicitly labeled Python preview may supply a resolver-time selection during a scan. Repository-evidenced versions retain their existing meaning.
 
 For example, given:
 
@@ -106,9 +110,11 @@ Repository cumulative libyears is the sum of dependency libyears.
 
 All calculations use UTC timestamps.
 
-"Used version" means the exact dependency version established from supported repository evidence.
+For repository-based measurements, "used version" means the exact dependency
+version established from supported repository evidence. On a Fresh resolution
+preview row, `used_version` records the provider’s hypothetical direct selection.
 
-It does not mean:
+For repository-based measurements, it does not mean:
 
 - the newest version satisfying a declared constraint
 - the version currently installed on the machine running libyears
@@ -168,6 +174,19 @@ If multiple supported dependency sources eventually establish the same normalize
 If equally authoritative supported sources declare conflicting exact versions, mark the dependency unmeasurable rather than selecting one.
 
 Lockfile support is ecosystem-specific as defined in section 26.
+
+After static measurement, a qualified installation tries one **Fresh resolution
+preview** when all direct Python declarations lack exact versions and the source
+contains only distinct bare names or supported numeric minimums. Any exact pin,
+`--resolved FILE` (including partial or empty evidence), or `--no-python-resolution`
+suppresses the preview. The provider uses public wheel metadata for the
+selected interpreter and platform. Eligible direct and transitive names may
+be sent to public PyPI by default, and a private name can match a public namesake.
+Accept only a complete graph bound to the original declaration bytes. Compare
+only its direct versions, using the existing release-date and measurement rules.
+An unavailable or failed preview preserves the static results. After graph
+closure, individual missing comparisons remain unmeasurable. See the
+[Feature 009 contract](specs/009-python-fresh-resolution/spec.md).
 
 ## 7. Package Name Normalization
 
@@ -406,8 +425,10 @@ may be displayed as:
 ## 17. JSON Output
 
 JSON is intended for automation and SHOULD remain factual rather than advisory.
-The current stable machine-readable contract is schema version 3. The v2 to v3
-change is intentional.
+The current machine-readable contract is schema version 4 for every scan.
+An ordinary aggregate can now include ages based on a fresh Python selection.
+Schema 4 retains the ecosystem fields introduced under schema 3 in section 26
+and the later ecosystem extensions.
 
 The top-level object includes `schema_version`, `metric`, `dependency_scope`,
 `ecosystems`, ecosystem-keyed `version_evidence`, `summary`, `dependencies`,
@@ -419,10 +440,21 @@ contains source-level failures; dependency-level failures remain in
 and deliberately unavailable legacy projection, as specified below.
 
 Each measurable or unmeasurable dependency carries its `ecosystem`. Measurable
-dependencies carry `version_source`; Python values remain `requirements_exact`
-and `resolved_snapshot`. npm uses `package_lock`. Python evidence is nested
+dependencies carry `version_source`. Python values are `requirements_exact`,
+`resolved_snapshot` and `fresh_resolution_preview`. npm uses `package_lock`. Python evidence is nested
 under `version_evidence.pypi`; npm evidence is nested under
 `version_evidence.npm` and identifies `package.json` and `package-lock.json`.
+
+When Python is present, `version_evidence.pypi.fresh_resolution_preview` has
+a `status` of `not_attempted`, `unavailable`, `failed`, `complete` or `partial`.
+Unavailable and failed attempts include a sanitized reason. Qualified attempts
+include the Python, platform, packaging and resolvelib versions and public index
+policy in `context` (`python`, `system`, `machine`, `macos`, `packaging`,
+`resolvelib`, and `index_policy: "public_pypi"`). With a complete graph, all direct rows measured means
+`complete`, some means `partial`, and none means `failed`. The Python and
+repository summaries include `contains_fresh_resolution_preview: true` when
+they incorporate any recovered age, including a genuine zero. Ordinary output
+labels these rows and totals **Fresh resolution preview**.
 
 A malformed npm manifest produces a source error with ecosystem `npm`, source
 `package.json`, and reason `invalid_manifest`, without synthetic npm rows.
@@ -512,7 +544,7 @@ The CLI SHOULD NOT:
 - imply that an unmeasurable dependency is erroneous
 - imply that an old dependency is vulnerable
 - recommend upgrading solely because a dependency has high libyears
-- resolve dependencies merely to improve coverage
+- count a preview selection as a repository-evidenced version
 
 Where useful, the CLI MAY provide neutral next-step guidance such as:
 
@@ -972,7 +1004,7 @@ invalid, sentinel-1900 or conflicting dates never use published/commit/local tim
 or an older dated comparator. Missing records are not reconstructed from archives.
 Used=latest is exactly 0.0; negative deltas clamp to zero and remain flagged.
 
-Schema 3/direct scope is retained. Explicitly selected NuGet adds required
+Schema 4 retains the direct scope defined in schema 3. Explicitly selected NuGet requires
 version_evidence.nuget source keys (including null witness/framework/format where
 specified), packages_lock version_source on measured rows and staged safe
 nuget_evidence on measured/unmeasurable rows. Unmeasurable rows retain name,

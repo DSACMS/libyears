@@ -166,7 +166,7 @@ class MixedScanTests(unittest.TestCase):
         self.assertIsNone(report.source_results[1].dependencies_discovered)
         self.assertFalse(report.source_results[1].measurement_available)
         data = json.loads(format_json(report, str(self.root)))
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertEqual(data["source_errors"][0]["reason"], "invalid_manifest")
         self.assertEqual([item["ecosystem"] for item in data["dependencies"]], ["pypi"])
         self.assertIsNone(data["summary"]["dependencies_discovered"])
@@ -253,7 +253,7 @@ class MixedScanTests(unittest.TestCase):
             (6.0, 3.0, 3.0, 4.0),
         )
         payload = json.loads(format_json(report, str(self.root)))
-        self.assertEqual(payload["schema_version"], 3)
+        self.assertEqual(payload["schema_version"], 4)
         self.assertEqual(payload["summary"]["dependencies_discovered"], 5)
         self.assertEqual(payload["summary"]["dependencies_measured"], 3)
         self.assertAlmostEqual(payload["summary"]["coverage"], 0.6)
@@ -396,7 +396,7 @@ class MixedScanTests(unittest.TestCase):
         self.assertEqual(report.measurements[0].libyears, 0.0)
         self.assertEqual(report.summary.coverage, 1.0)
         data = json.loads(format_json(report, "."))
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertEqual(data["dependencies"][0]["version_source"], "yarn_lock")
         self.assertEqual(data["version_evidence"]["npm"], {
             "declaration_source": "package.json", "snapshot_source": "yarn.lock",
@@ -438,7 +438,7 @@ class MixedScanTests(unittest.TestCase):
         self.assertEqual(report.by_ecosystem["pypi"].coverage, 1.0)
 
         data = json.loads(format_json(report, str(fixture)))
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertEqual(data["ecosystems"], ["npm", "pypi"])
         self.assertEqual(data["version_evidence"]["npm"], {
             "declaration_source": "package.json",
@@ -447,6 +447,7 @@ class MixedScanTests(unittest.TestCase):
         })
         self.assertEqual(data["version_evidence"]["pypi"], {
             "declaration_source": "requirements.txt", "snapshot_source": None,
+            "fresh_resolution_preview": {"status": "not_attempted"},
         })
         self.assertEqual(
             [(item["ecosystem"], item["name"], item["used_version"],
@@ -538,7 +539,7 @@ class MixedScanTests(unittest.TestCase):
         previous_report = replace(report, diagnostics=(("yarn.lock", explanation),))
         self.assertEqual(machine, format_json(previous_report, "."))
         data = json.loads(machine)
-        self.assertEqual(data["schema_version"], 3)
+        self.assertEqual(data["schema_version"], 4)
         self.assertEqual(data["source_errors"], [{
             "ecosystem": "npm", "source": "yarn.lock", "reason": "invalid_lockfile",
         }])
@@ -660,7 +661,8 @@ class RubyPublicScanTests(unittest.TestCase):
         self.assertEqual(report.summary, MetricSummary(3, 3, 1.0, 3.0, 1.0, 1.0, 1.0))
         data = json.loads(format_json(report, '.'))
         self.assertEqual(data['version_evidence']['pypi'], {
-            'declaration_source': 'requirements.txt', 'snapshot_source': None})
+            'declaration_source': 'requirements.txt', 'snapshot_source': None,
+            'fresh_resolution_preview': {'status': 'not_attempted'}})
         self.assertEqual(data['version_evidence']['npm'], {
             'declaration_source': 'package.json', 'snapshot_source': 'package-lock.json'})
         for row in data['dependencies'][:2]:

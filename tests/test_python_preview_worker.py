@@ -186,6 +186,11 @@ class ReplyTests(unittest.TestCase):
         )
         result = decode_reply(response, request, direct, RUNTIME)
         self.assertEqual(result.rows[1], RegistryFailure("other", "1", "release_date_missing"))
+        # Counts describe observed effects, independent of row acceptance.
+        for counts in ({"index": 0, "sidecar": 0, "age": 0},
+                       {"index": 500, "sidecar": 700, "age": 3}):
+            self.assertEqual(decode_reply({**response, "request_counts": counts},
+                                          request, direct, RUNTIME).rows, result.rows)
         first, second = response["rows"]
         for changes in (
             {"rows": [first]}, {"rows": [first, first]}, {"rows": [first, {**second, "name": "transitive"}]},
@@ -195,7 +200,7 @@ class ReplyTests(unittest.TestCase):
             {"rows": [first, {**second, "reason": "off-policy: extra details"}]},
             {"rows": [first, {**second, "used_date": None}]},
             {"declaration_sha256": "0" * 64}, {"runtime": {**RUNTIME.wire(), "packaging": "25.0"}},
-            {"request_counts": {"index": 4, "sidecar": 5, "age": 3}}, {"diagnostics": {"raw": 1}},
+            {"request_counts": {"index": 4, "sidecar": 5, "age": -1}}, {"diagnostics": {"raw": 1}},
         ):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 decode_reply({**response, **changes}, request, direct, RUNTIME)

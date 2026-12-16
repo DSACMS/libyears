@@ -216,7 +216,7 @@ class CascadeMeasurementTests(unittest.TestCase):
         from libyears.output import report_to_dict, format_human
         report = self.scan(self.files())
         data = report_to_dict(report, '')
-        self.assertEqual(data['schema_version'], 3)
+        self.assertEqual(data['schema_version'], 4)
         self.assertEqual(data['summary']['coverage'], 1.0)
         row, = data['dependencies']
         self.assertEqual((row['used_version'], row['latest_stable_version'], row['libyears']),

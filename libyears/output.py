@@ -9,6 +9,7 @@ from typing import Any
 
 from .model import DependencyMeasurement, GemfileEvidence, NuGetEvidence, RubyGemsEvidence
 from .nuget_discovery import NuGetRecognition
+from .python_preview_protocol import PreviewEvidence
 from .scan import MixedScanReport, ScanReport
 from .snapshot import SNAPSHOT_FORMAT
 
@@ -47,6 +48,38 @@ def _timestamp(value: datetime) -> str:
 
 def _summary_dict(summary: Any) -> dict[str, Any]:
     return asdict(summary)
+
+
+_PREVIEW_LABEL = "Fresh resolution preview"
+
+
+def _preview_evidence_dict(preview: PreviewEvidence) -> dict[str, Any]:
+    evidence = {"status": preview.status}
+    if preview.reason is not None:
+        evidence["reason"] = preview.reason
+    if preview.runtime is not None:
+        evidence["context"] = {**preview.runtime.wire(), "index_policy": "public_pypi"}
+    return evidence
+
+
+def _preview_lines(preview: PreviewEvidence) -> list[str]:
+    if preview.status == "not_attempted":
+        return []
+    if preview.reason is not None:
+        lines = [f"{_PREVIEW_LABEL} {preview.status} ({preview.reason}). Showing static Python findings."]
+    else:
+        lines = [f"{_PREVIEW_LABEL} ({preview.status})."]
+    if preview.runtime is not None:
+        context = preview.runtime.wire()
+        lines.extend([
+            f"Hypothetical wheel selections by Libyears for CPython {context['python']} "
+            f"on macOS {context['macos']} {context['machine']} "
+            f"(packaging {context['packaging']}, resolvelib {context['resolvelib']}).",
+            "Eligible direct and transitive names may be sent to public PyPI by default. "
+            "A private name can match a public namesake.",
+            "Installed, deployed and locked versions require separate evidence.",
+        ])
+    return [*lines, ""]
 
 
 def _source_evidence_dict(source) -> dict[str, Any]:
@@ -182,7 +215,7 @@ def _nuget_assurance(evidence: NuGetEvidence) -> dict[str, Any]:
 
 
 def report_to_dict(report: ScanReport | MixedScanReport, path: str) -> dict[str, Any]:
-    """Convert a scan report to the stable schema-v3 JSON data shape."""
+    """Convert a scan report to the stable schema-v4 JSON data shape."""
     summary, version_evidence, ecosystems, measurements, unmeasurable, source_errors, by_ecosystem = _report_parts(report)
     dependencies = []
     for measurement in measurements:
@@ -229,7 +262,7 @@ def report_to_dict(report: ScanReport | MixedScanReport, path: str) -> dict[str,
             row["source_id"] = error.source_id
         errors.append(row)
     result = {
-        "schema_version": 3,
+        "schema_version": 4,
         "metric": "libyears",
         "dependency_scope": "direct",
         "ecosystems": ecosystems,
@@ -239,6 +272,12 @@ def report_to_dict(report: ScanReport | MixedScanReport, path: str) -> dict[str,
         "unmeasurable": failures,
         "source_errors": errors,
     }
+    if "pypi" in version_evidence:
+        preview = report.fresh_resolution_preview
+        version_evidence["pypi"]["fresh_resolution_preview"] = _preview_evidence_dict(preview)
+        if preview.contains_measurements:
+            result["summary"]["contains_fresh_resolution_preview"] = True
+            by_ecosystem["pypi"]["contains_fresh_resolution_preview"] = True
     if isinstance(report, MixedScanReport) and report.maven is not None:
         from .maven_output import maven_to_dict
         result['maven'] = maven_to_dict(report.maven)
@@ -352,7 +391,8 @@ def format_human(report: ScanReport | MixedScanReport, path: str, *, verbose: bo
     evidence = "Version evidence: requirements.txt"
     if report.snapshot_source is not None:
         evidence += f"; resolved snapshot: {report.snapshot_source}"
-    lines = [f"Libyears: {path}", evidence, ""]
+    preview = report.fresh_resolution_preview
+    lines = [f"Libyears: {path}", evidence, "", *_preview_lines(preview)]
     lines.extend(_nuget_recognition_lines(nuget_recognition))
     if summary.dependencies_discovered == 0:
         lines.extend(
@@ -412,9 +452,11 @@ def format_human(report: ScanReport | MixedScanReport, path: str, *, verbose: bo
     mixed_sources = {
         measurement.dependency.version_source for measurement in report.measurements
     }
-    source_column = len(mixed_sources) > 1
+    source_column = len(mixed_sources) > 1 or preview.contains_measurements
     ordered = sorted(report.measurements, key=lambda item: item.libyears, reverse=True)
     lines.extend(["", *_measurement_table(ordered, source_column=source_column)])
+    if preview.contains_measurements:
+        lines.extend(["", f"Python and repository totals ({_PREVIEW_LABEL})"])
     lines.extend(
         [
             "",
@@ -521,6 +563,7 @@ def _format_scalar_human(report: MixedScanReport, path: str, *, verbose: bool,
     labels = ", ".join(ecosystems) if ecosystems else "none"
     recognition_lines = _nuget_recognition_lines(nuget_recognition)
     summary = report.summary
+    preview = report.fresh_resolution_preview
     yarn_evidence = any(
         source.evidence.snapshot_source == "yarn.lock"
         for source in report.source_results
@@ -557,13 +600,14 @@ def _format_scalar_human(report: MixedScanReport, path: str, *, verbose: bool,
         ecosystem_label = 'Ecosystem scanned for measurement' if recognition_lines else 'Ecosystem'
         lines = [heading, f"{ecosystem_label}: {ecosystem}", ""]
         lines.extend(recognition_lines)
+        lines.extend(_preview_lines(preview))
         lines.extend(ruby_disclosure)
         lines.extend(nuget_disclosure)
         if yarn_evidence:
             lines.append("Version evidence: yarn.lock")
         if report.measurements:
             ordered = sorted(report.measurements, key=lambda item: item.libyears, reverse=True)
-            table = _measurement_table(ordered)
+            table = _measurement_table(ordered, source_column=preview.contains_measurements)
             lines.append(table[0])
             for measurement, row in zip(ordered, table[1:]):
                 dependency = measurement.dependency
@@ -572,6 +616,8 @@ def _format_scalar_human(report: MixedScanReport, path: str, *, verbose: bool,
                 lines.extend(_nuget_detail_lines(dependency.nuget_evidence, verbose=verbose))
                 if dependency.nuget_evidence is not None and (verbose or measurement.timestamp_anomaly):
                     lines.append(_nuget_anomaly_line(measurement.timestamp_anomaly))
+        if preview.contains_measurements:
+            lines.extend(["", f"Python and repository totals ({_PREVIEW_LABEL})"])
         lines.extend([
             "", f"Measured: {summary.dependencies_measured} / {summary.dependencies_discovered} dependencies",
             f"Coverage: {_coverage(summary.coverage)}",
@@ -601,19 +647,26 @@ def _format_scalar_human(report: MixedScanReport, path: str, *, verbose: bool,
     ecosystem_label = 'Ecosystems scanned for measurement' if recognition_lines else 'Ecosystems'
     lines = [heading, f"{ecosystem_label}: {labels}", ""]
     lines.extend(recognition_lines)
+    lines.extend(_preview_lines(preview))
     lines.extend(ruby_disclosure)
     lines.extend(nuget_disclosure)
+
+    def summary_label(name):
+        if preview.contains_measurements and name in ("Repository", "pypi"):
+            return f"{name} ({_PREVIEW_LABEL})"
+        return name
+
     if concise_summary:
         # An incomplete scalar adds no repository-wide answer to the independent
         # ecosystem summaries. Keep it in verbose/JSON without changing its values.
         if not incomplete_scalar and summary.dependencies_discovered is not None:
-            lines.append(_summary_line('Repository', summary))
+            lines.append(_summary_line(summary_label('Repository'), summary))
         for ecosystem in sorted(report.by_ecosystem):
-            lines.append(_summary_line(ecosystem, report.by_ecosystem[ecosystem]))
+            lines.append(_summary_line(summary_label(ecosystem), report.by_ecosystem[ecosystem]))
     else:
         for label, item in [('Repository', summary), *sorted(report.by_ecosystem.items())]:
             lines.append(
-                f"{label}: {_coverage(item.coverage)} coverage; "
+                f"{summary_label(label)}: {_coverage(item.coverage)} coverage; "
                 f"{item.dependencies_measured} / {item.dependencies_discovered} measured; "
                 f"total {_number(item.total_libyears)}, mean {_number(item.mean_libyears)}, "
                 f"median {_number(item.median_libyears)}, max {_number(item.max_libyears)} libyears")
@@ -961,6 +1014,7 @@ def _source_text(source: str) -> str:
     return {
         "requirements_exact": "requirements.txt",
         "resolved_snapshot": "snapshot",
+        "fresh_resolution_preview": _PREVIEW_LABEL,
         "yarn_lock": "yarn.lock",
         "gemfile_lock": "Gemfile.lock",
         "packages_lock": "packages.lock.json",
